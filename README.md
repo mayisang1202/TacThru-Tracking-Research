@@ -63,6 +63,22 @@ We provide two examples of our marker tracking algorithms:
 uv run scripts/marker_test.py
 ```
 
+## Standalone Sensor
+
+For one USB/OpenCV sensor, use the [中文入门指南](docs/standalone_sensor_zh.md).
+The supplied `cfg/sensor/standalone.yaml` targets a 640×480 camera with **12 markers**.
+Capture an unloaded reference once, then run live tracking:
+
+```shell
+uv run scripts/capture_reference.py --config cfg/sensor/standalone.yaml
+uv run scripts/sensor_live.py --config cfg/sensor/standalone.yaml
+```
+
+The capture window uses **Space** to collect and **S** to save. Live tracking uses
+**R** to toggle CSV recording and **Q** to exit. Outputs are 2D pixel displacements
+with per-marker validity, not calibrated forces. Camera calibration, crop, resize
+and tracking rotation must match the saved reference; the scripts check this automatically.
+
 ---
 
 ## Download Datasets

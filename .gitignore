@@ -19,3 +19,6 @@ htmlcov
 # Training dataset and result files
 data/tasks/*/*.zarr.zip
 data/tasks/*/train
+
+# Local standalone sensor reference captures and recordings
+data/standalone/
