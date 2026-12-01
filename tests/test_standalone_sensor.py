@@ -146,6 +146,51 @@ class StandaloneTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             collector.finish()
 
+    def test_reference_sample_count_requires_positive_integer(self):
+        for count in (0, -1, 1.5, True):
+            with self.subTest(count=count):
+                self.payload["reference"]["sample_frames"] = count
+                with self.assertRaises(ValueError):
+                    self.reload()
+        self.payload["reference"]["sample_frames"] = 1
+        self.reload()
+        self.assertEqual(self.config.data["reference"]["sample_frames"], 1)
+
+    def test_single_frame_capture_saves_twenty_points(self):
+        self.payload["num_kpts"] = 20
+        self.payload["reference"]["sample_frames"] = 1
+        self.reload()
+        expected = np.array(
+            [(x, y) for y in (30, 70, 110, 150, 190) for x in (50, 110, 170, 230)],
+            dtype=np.float32,
+        )
+        frame = np.full((240, 320, 3), 255, dtype=np.uint8)
+        for x, y in expected:
+            cv2.circle(frame, (int(x), int(y)), 5, (0, 0, 0), -1)
+        capture = load_script("capture_reference")
+        camera = mock.MagicMock()
+        camera.__enter__.return_value = camera
+        # Preview, reject a twelve-point frame, then save one valid twenty-point frame.
+        camera.read.side_effect = [frame, marker_frame(), frame]
+        with (
+            mock.patch.object(capture, "SensorCamera", return_value=camera),
+            mock.patch.object(capture, "ensure_gui"),
+            mock.patch.object(capture.cv2, "imshow"),
+            mock.patch.object(capture.cv2, "destroyAllWindows"),
+            mock.patch.object(capture.cv2, "getWindowProperty", return_value=1),
+            mock.patch.object(capture.cv2, "waitKey", side_effect=[32, -1, ord("s")]),
+            mock.patch.object(sys, "argv", ["capture_reference.py", "--config", str(self.config_path)]),
+        ):
+            capture.main()
+        self.assertEqual(camera.read.call_count, 3)
+        points, metadata = load_reference(self.config, self.preprocess)
+        np.testing.assert_allclose(points, expected, atol=0.1)
+        self.assertEqual(metadata["sample_frames"], 1)
+        self.assertFalse(metadata["jitter_measured"])
+        with np.load(self.config.reference_path, allow_pickle=False) as archive:
+            np.testing.assert_array_equal(archive["jitter_px"], np.zeros(20))
+        self.assertTrue(self.config.reference_path.with_suffix(".png").exists())
+
     def test_reference_roundtrip_preserves_ids_and_checks_geometry(self):
         path = self.save()
         points, metadata = load_reference(self.config, self.preprocess)
@@ -205,10 +250,11 @@ class StandaloneTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "OpenCV 顺序"):
             FramePreprocessor(self.config)
 
-    def test_supplied_twelve_marker_config_and_rational_calibration(self):
+    def test_supplied_twenty_marker_single_frame_config_and_rational_calibration(self):
         config = SensorConfig(ROOT / "cfg/sensor/standalone.yaml")
         preprocess = FramePreprocessor(config)
-        self.assertEqual(config.num_kpts, 12)
+        self.assertEqual(config.num_kpts, 20)
+        self.assertEqual(config.data["reference"]["sample_frames"], 1)
         self.assertEqual(preprocess.output_size, (640, 480))
         self.assertEqual(len(preprocess.geometry["D"]), 14)
 

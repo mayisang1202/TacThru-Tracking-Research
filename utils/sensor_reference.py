@@ -95,6 +95,7 @@ def save_reference(config, preprocessor, points, jitter, frame, *, overwrite=Fal
         "signature": preprocessor.signature,
         "geometry": preprocessor.geometry,
         "sample_frames": config.data["reference"]["sample_frames"],
+        "jitter_measured": config.data["reference"]["sample_frames"] > 1,
         "config": config.data,
         "opencv_version": cv2.__version__,
     }

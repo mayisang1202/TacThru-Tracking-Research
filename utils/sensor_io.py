@@ -2,6 +2,7 @@
 
 import json
 import warnings
+import sys
 from pathlib import Path
 
 import cv2
@@ -106,8 +107,6 @@ class SensorConfig:
             self.data[section]["rotation"] = rotation
         for key in ("sample_frames", "max_attempts"):
             positive(self.data["reference"][key], f"reference.{key}", True)
-        if self.data["reference"]["sample_frames"] < 2:
-            raise ValueError("reference.sample_frames 至少为 2")
         if self.data["reference"]["max_attempts"] < self.data["reference"]["sample_frames"]:
             raise ValueError("reference.max_attempts 不得小于 sample_frames")
         for key in ("match_distance", "max_jitter"):
@@ -275,12 +274,18 @@ class SensorCamera:
         self.cap = None
 
     def __enter__(self):
-        self.cap = cv2.VideoCapture(self.source)
+        backend = (
+            cv2.CAP_V4L2
+            if sys.platform.startswith("linux") and not self.is_video
+            else cv2.CAP_ANY
+        )
+        self.cap = cv2.VideoCapture(self.source, backend)
         if not self.cap.isOpened():
             self.cap.release()
             raise OSError(f"无法打开相机 {self.source}；请检查设备路径、权限及是否被其他程序占用")
         try:
             if not self.is_video:
+                self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
                 self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.config.raw_size[0])
                 self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.config.raw_size[1])
                 self.cap.set(cv2.CAP_PROP_FPS, self.config.fps)

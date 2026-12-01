@@ -66,7 +66,10 @@ def main():
                             else:
                                 frozen_frame, frozen_threshold = frame.copy(), threshold.copy()
                                 status = "READY: check IDs, S to save; SPACE to recapture"
-                                print(f"采集完成，最大偏差 {jitter.max():.2f}px。请检查编号，按 S 保存。")
+                                if config.data["reference"]["sample_frames"] == 1:
+                                    print("单帧采集完成；未进行跨帧抖动评估。请检查编号，按 S 保存。")
+                                else:
+                                    print(f"采集完成，最大偏差 {jitter.max():.2f}px。请检查编号，按 S 保存。")
                         elif collector.exhausted:
                             print(f"采集超时：{collector.reason}。检查数量、阈值和照明，按空格重试。")
                             status = "Capture timed out. Check detections; SPACE to retry"
