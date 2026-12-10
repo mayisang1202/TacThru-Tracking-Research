@@ -44,6 +44,44 @@ def make_phases(frames, events, start_seconds=0):
     return phase_names, pools
 
 
+def visual_phase_plan(frames, spec, seed):
+    """Use independently inspected frame boundaries, then sample each time stratum."""
+    start, end = spec.get("start_index"), spec.get("end_index")
+    if (spec.get("version") != 1 or type(start) is not int or type(end) is not int
+            or not 0 < start < end < len(frames)):
+        raise ValueError("图像边界必须满足 0 < 开始帧 < 结束帧 < 总帧数")
+    counts = spec.get("phase_counts", [5, 20, 5])
+    if (not isinstance(counts, list) or len(counts) != 3
+            or any(type(n) is not int or n < 1 for n in counts)):
+        raise ValueError("三个阶段的抽样数量必须为正整数")
+    if not spec.get("definition"):
+        raise ValueError("图像边界必须说明判定口径")
+    times = [int(f["monotonic_ns"]) for f in frames]
+    if any(b <= a for a, b in zip(times, times[1:])):
+        raise ValueError("时间分层抽样需要严格递增的帧时间")
+    names, pools, selected, bins = [], {}, [], []
+    rng = random.Random(seed)
+    for label, left, right, count in zip(
+            ["干扰前", "干扰1", "干扰1结束后"], [0, start, end],
+            [start, end, len(frames)], counts):
+        pool = list(range(left, right))
+        names.extend([label] * len(pool))
+        pools[label] = pool
+        lo = times[left]
+        hi = times[right] if right < len(times) else times[-1] + 1
+        for j in range(count):
+            a = lo + (hi - lo) * j // count
+            b = lo + (hi - lo) * (j + 1) // count
+            candidates = [i for i in pool if a <= times[i] < b]
+            if not candidates:
+                raise ValueError(f"{label}第 {j + 1} 个时间小段无帧，无法按要求抽样")
+            index = rng.choice(candidates)
+            selected.append(index)
+            bins.append({"phase": label, "bin": j + 1, "record_index": index,
+                         "start_s": (a - times[0]) / 1e9, "end_s": (b - times[0]) / 1e9})
+    return names, pools, sorted(selected), bins
+
+
 def metrics(items):
     counts = {label: sum(row["label"] == label for row in items) for label in LABELS}
     pending = sum(row["label"] is None for row in items)
@@ -63,7 +101,8 @@ def metrics(items):
 
 
 class ReviewSession:
-    def __init__(self, recording, output=None, *, per_phase=None, seed=None, frames=None, start_seconds=None):
+    def __init__(self, recording, output=None, *, per_phase=None, seed=None, frames=None, start_seconds=None,
+                 phase_spec=None):
         self.recording = Path(recording).resolve()
         self.output = Path(output).resolve() if output else self.recording.with_name(self.recording.name + "_review")
         if self.output == self.recording or self.output.is_relative_to(self.recording):
@@ -85,17 +124,27 @@ class ReviewSession:
             if self.state.get("version") != 1 or self.state.get("fingerprint") != identity:
                 raise ValueError("核对记录版本或原始记录校验不一致，拒绝混用标注")
             plan = self.state["plan"]
+            if phase_spec is not None and phase_spec != plan.get("visual_phase_spec"):
+                raise ValueError("已有图像边界计划不可改变；请使用新的核对目录")
             for key, value in (("per_phase", per_phase), ("seed", seed), ("manual_frames", frames), ("start_seconds", start_seconds)):
                 if value is not None and value != plan[key]:
                     raise ValueError("已有抽帧计划不可改变；请省略抽帧参数以继续，或指定新的 --output 目录")
         else:
+            if phase_spec is not None and (per_phase is not None or frames is not None
+                                           or start_seconds not in (None, 0)):
+                raise ValueError("图像边界计划不能与手选帧、每阶段固定数量或跳过开头同时使用")
             per_phase = 10 if per_phase is None else per_phase
             seed = 42 if seed is None else seed
             start_seconds = 0.0 if start_seconds is None else start_seconds
             if per_phase < 1 or not np.isfinite(start_seconds) or start_seconds < 0:
                 raise ValueError("每阶段帧数必须大于零，起始秒数必须非负且有限")
-            names, pools = make_phases(self.frames, self.events, start_seconds)
-            if frames is None:
+            if phase_spec is not None:
+                names, pools, selected, bins = visual_phase_plan(self.frames, phase_spec, seed)
+            else:
+                names, pools = make_phases(self.frames, self.events, start_seconds)
+            if phase_spec is not None:
+                pass
+            elif frames is None:
                 rng = random.Random(seed)
                 selected = sorted(i for pool in pools.values() for i in rng.sample(pool, min(per_phase, len(pool))))
             else:
@@ -115,6 +164,22 @@ class ReviewSession:
                                    "selected": selected, "phase_by_frame": names,
                                    "population_frames_by_phase": {k: len(v) for k, v in pools.items()}},
                           "labels": {}}
+            if phase_spec is not None:
+                self.state["plan"].update({"visual_phase_spec": phase_spec,
+                                           "method": "visual_boundary_time_stratified_random",
+                                           "per_phase": None, "time_bins": bins})
+        spec = self.state["plan"].get("visual_phase_spec")
+        if spec is not None:
+            if (spec.get("recording") != self.recording.name
+                    or spec.get("frames_csv_sha256") != hashlib.sha256(
+                        (self.recording / "frames.csv").read_bytes()).hexdigest()):
+                raise ValueError("图像边界与原始录像不匹配")
+            names, pools, selected, bins = visual_phase_plan(self.frames, spec, self.state["plan"]["seed"])
+            plan = self.state["plan"]
+            if (plan["phase_by_frame"] != names or plan["selected"] != selected
+                    or plan["population_frames_by_phase"] != {k: len(v) for k, v in pools.items()}
+                    or plan["time_bins"] != bins):
+                raise ValueError("已保存的抽帧计划与图像边界不一致")
         expected = {f"{i}:{j}" for i in self.state["plan"]["selected"] for j in range(self.n)}
         for key, label in self.state["labels"].items():
             if key not in expected or label not in LABELS:
@@ -172,7 +237,9 @@ class ReviewSession:
                                 "待确认属于已核对但未判定，不可见时宣称有效也不直接等同于位置错误。",
                                 "进行中的统计是暂存结果；手选失败帧用于诊断，不能估计全段失败率。",
                                 "当前不标精确中心，不计算定位像素误差；抽帧不能确定连续正确恢复时间。",
-                                "阶段边界使用主机按键时间；正确率差异是描述性结果，不证明干扰因果效应。"]}
+                                ("阶段采用图像判读边界，存在渐变和判读不确定性；不是接触力传感器测得的时刻。"
+                                 if self.state["plan"].get("visual_phase_spec") else
+                                 "阶段边界使用主机按键时间；正确率差异是描述性结果，不证明干扰因果效应。")]}
 
     def save(self):
         write_json(self.state_path, self.state)
@@ -188,6 +255,11 @@ class ReviewSession:
             return "不可计算" if value is None else f"{value:.2%}"
         lines = ["人工追踪核对报告", f"状态：{'已完成' if report['status'] == 'complete' else '未完成（暂存统计）'}",
                  f"抽取 {len(self.state['plan']['selected'])} 帧；待标注 {report['sample_overall']['pending']} 个点帧"]
+        spec = self.state["plan"].get("visual_phase_spec")
+        if spec:
+            lines.append(f"图像边界（record_index，从 0 起）：开始 {spec['start_index']}，"
+                         f"结束 {spec['end_index']}；干扰区间左闭右开。")
+            lines.append("判定口径：" + spec["definition"])
         for phase, values in report["by_phase"].items():
             lines.append(f"{phase}：可判断可见点 {values['eligible_visible_point_frames']}；正确 {percent(values['correct_tracking_rate'])}；"
                          f"跟错 {percent(values['wrong_tracking_rate'])}；漏跟踪 {percent(values['missed_tracking_rate'])}；"

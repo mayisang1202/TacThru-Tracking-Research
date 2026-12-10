@@ -1,0 +1,39 @@
+id,recording,frames,duration_s,event_start_s,event_end_s,before_s,operation_window_s,after_s,integrity_passed,strict_replay_matches,strict_replay_error,config_sha256
+P01-1,20261210T141232_421600Z,508,31.648152819,7.226742766,25.317609789,7.226742766,18.090867022999998,6.330543030000001,True,False,"
+Not equal to tolerance rtol=0, atol=0.0001
+Replay positions differ at 290
+Mismatched elements: 2 / 40 (5%)
+Max absolute difference among violations: 0.00274909
+Max relative difference among violations: 8.83330141e-06
+ ACTUAL: array([[441.08563, 160.81703],
+       [265.0218 , 163.52065],
+       [308.88022, 165.20427],...
+ DESIRED: array([[441.08563, 160.81703],
+       [265.0218 , 163.52065],
+       [308.88022, 165.20427],...",3b1cb2c2fb90c64c81c78a842bbf656c3f5891f870c8e4e3ebea0f0dd10f6770
+P01-2,20261210T141437_674068Z,391,24.475473848,5.241151531,19.935663097,5.241151531,14.694511566,4.539810751000001,True,True,,3b1cb2c2fb90c64c81c78a842bbf656c3f5891f870c8e4e3ebea0f0dd10f6770
+P01-3,20261210T141628_201767Z,401,25.176194079,4.982359496,19.866455627,4.982359496,14.884096131,5.309738451999998,True,True,,3b1cb2c2fb90c64c81c78a842bbf656c3f5891f870c8e4e3ebea0f0dd10f6770
+P01-4,20261210T141853_351342Z,359,22.687763432,4.926064002,18.37079867,4.926064002,13.444734667999999,4.316964762000001,True,False,"
+Not equal to tolerance rtol=0, atol=0.0001
+Replay positions differ at 139
+Mismatched elements: 2 / 40 (5%)
+Max absolute difference among violations: 0.00264043
+Max relative difference among violations: 7.5379188e-06
+ ACTUAL: array([[441.56842, 159.8589 ],
+       [265.164  , 163.46828],
+       [308.65976, 165.17917],...
+ DESIRED: array([[441.56842, 159.8589 ],
+       [265.164  , 163.46828],
+       [308.65976, 165.17917],...",3b1cb2c2fb90c64c81c78a842bbf656c3f5891f870c8e4e3ebea0f0dd10f6770
+P01-5,20261210T142113_193947Z,358,22.68875077,3.452571786,18.049209981,3.452571786,14.596638195,4.639540788999998,True,False,"
+Not equal to tolerance rtol=0, atol=0.0001
+Replay positions differ at 202
+Mismatched elements: 2 / 40 (5%)
+Max absolute difference among violations: 0.00305138
+Max relative difference among violations: 8.72258465e-06
+ ACTUAL: array([[440.07275, 161.55899],
+       [265.054  , 163.72105],
+       [308.82053, 165.60345],...
+ DESIRED: array([[440.07275, 161.55899],
+       [265.054  , 163.72105],
+       [308.82053, 165.60345],...",3b1cb2c2fb90c64c81c78a842bbf656c3f5891f870c8e4e3ebea0f0dd10f6770

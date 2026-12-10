@@ -1,0 +1,79 @@
+{
+  "recording": "20261210T142113_193947Z",
+  "purpose": "Replay consistency diagnostics, not tracking accuracy evaluation",
+  "validity_matches_all_frames": true,
+  "strict_tolerance_px": 0.0001,
+  "differences": [
+    {
+      "check": "Replay positions differ at 202",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.003051376953123963
+    },
+    {
+      "check": "Replay candidates differ at 202",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.013610605468727499
+    },
+    {
+      "check": "Replay positions differ at 203",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0023689453125257387
+    },
+    {
+      "check": "Replay positions differ at 204",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0018357226562670803
+    },
+    {
+      "check": "Replay positions differ at 205",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0014017871093869871
+    },
+    {
+      "check": "Replay positions differ at 206",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0010649609375263935
+    },
+    {
+      "check": "Replay positions differ at 207",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.000825615234361976
+    },
+    {
+      "check": "Replay positions differ at 208",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0006443554687507458
+    },
+    {
+      "check": "Replay positions differ at 209",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00048517578125029104
+    },
+    {
+      "check": "Replay positions differ at 210",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00036439453123193744
+    },
+    {
+      "check": "Replay positions differ at 211",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00027268554686088464
+    },
+    {
+      "check": "Replay positions differ at 212",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00021456054685131676
+    },
+    {
+      "check": "Replay positions differ at 213",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00014759765622329724
+    },
+    {
+      "check": "Replay positions differ at 214",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00012001953126627996
+    }
+  ],
+  "note": "Original tolerance and source code unchanged. Cause not established."
+}

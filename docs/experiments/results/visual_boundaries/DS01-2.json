@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "experiment_id": "DS01-2",
+  "recording": "20261210T134711_036436Z",
+  "frames_csv_sha256": "61b108a8ef98274e9602f4a846f99824318ba19a5cedd964b184591a118f2a84",
+  "original_events_sha256": "975ea1c3014890ebb2642970fe21ac5d0814dd71734436301c1aa12f6a2986c7",
+  "start_index": 90,
+  "end_index": 456,
+  "phase_counts": [
+    5,
+    20,
+    5
+  ],
+  "definition": "开始：标记区域出现明确的移动阴影/局部变暗；结束：主要移动阴影消退、恢复较均匀照明的首个判定帧。包括进入和消退过渡；不等待算法恢复，不以有效点数判定。",
+  "notes": "照明为渐变；所选帧是统一视觉口径下的估计节点，不能从内部图像确定灯带物理开始/停止运动的精确时刻。末段轻微亮度/色温变化不等同于移动阴影仍在。",
+  "boundary_source": "assistant_visual_review_of_processed_original_images",
+  "review_date": "2026-12-10",
+  "index_convention": "zero-based record_index; intervention [start_index,end_index); end_index is first post frame",
+  "start_elapsed_s": 5.304383653,
+  "end_elapsed_s": 26.470572096,
+  "start_transition_range_indices": [
+    88,
+    90
+  ],
+  "end_transition_range_indices": [
+    454,
+    458
+  ],
+  "uncertainty_note": "视觉判断的相邻候选范围，非统计置信区间，不代表逐帧物理接触真值。",
+  "start_key_s": 6.730826483,
+  "end_key_s": 27.845054654,
+  "start_minus_key_s": -1.42644283,
+  "end_minus_key_s": -1.3744825579999969,
+  "seed": 42,
+  "evidence": "evidence/DS01-2.jpg"
+}

@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 from scripts.review_recording import ReviewImages, handler_for
-from utils.sensor_review import ReviewSession, make_phases, metrics
+from utils.sensor_review import ReviewSession, make_phases, metrics, visual_phase_plan
 
 
 class ReviewTests(unittest.TestCase):
@@ -44,6 +44,51 @@ class ReviewTests(unittest.TestCase):
         self.assertNotIn(f'{i}:0', resumed.state['labels'])
         with self.assertRaisesRegex(ValueError, '计划'):
             ReviewSession(self.recording, self.output, per_phase=3)
+
+    def test_visual_boundaries_override_keypresses_and_resume_without_mutating_source(self):
+        original_events = (self.recording / 'events.csv').read_bytes()
+        spec = {'version': 1, 'recording': self.recording.name,
+                'frames_csv_sha256': hashlib.sha256((self.recording / 'frames.csv').read_bytes()).hexdigest(),
+                'start_index': 2, 'end_index': 9, 'phase_counts': [1, 3, 2],
+                'definition': 'Test independently inspected image boundaries'}
+        session = ReviewSession(self.recording, self.output, phase_spec=spec)
+        plan = session.state['plan']
+        self.assertEqual(plan['phase_by_frame'][1:3], ['干扰前', '干扰1'])
+        self.assertEqual(plan['phase_by_frame'][8:10], ['干扰1', '干扰1结束后'])
+        self.assertEqual(plan['population_frames_by_phase'], {'干扰前': 2, '干扰1': 7, '干扰1结束后': 3})
+        self.assertEqual([session.report()['by_phase'][p]['sampled_point_frames']
+                          for p in ['干扰前', '干扰1', '干扰1结束后']], [20, 60, 40])
+        i = plan['selected'][0]
+        session.annotate(i, 0, 'unsure')
+        resumed = ReviewSession(self.recording, self.output)
+        self.assertEqual(resumed.state, session.state)
+        self.assertEqual((self.recording / 'events.csv').read_bytes(), original_events)
+        self.assertIn('图像边界', (self.output / 'report.txt').read_text())
+        with self.assertRaisesRegex(ValueError, '边界计划'):
+            ReviewSession(self.recording, self.output, phase_spec={**spec, 'end_index': 8})
+        with self.assertRaisesRegex(ValueError, '不匹配'):
+            ReviewSession(self.recording, self.fixture.folder / 'wrong_recording',
+                          phase_spec={**spec, 'recording': 'different'})
+        with self.assertRaisesRegex(ValueError, '不能'):
+            ReviewSession(self.recording, self.fixture.folder / 'conflict', phase_spec=spec, frames=[0])
+
+    def test_time_strata_cover_corrected_phases_and_reject_empty_bins(self):
+        frames = [{'monotonic_ns': str(i * 60000000 + (i % 3) * 1000000)} for i in range(100)]
+        spec = {'version': 1, 'start_index': 20, 'end_index': 80,
+                'phase_counts': [5, 20, 5], 'definition': 'Visible intervention'}
+        names, pools, selected, bins = visual_phase_plan(frames, spec, 42)
+        self.assertEqual(len(set(selected)), 30)
+        self.assertEqual([sum(i in pool for i in selected) for pool in pools.values()], [5, 20, 5])
+        self.assertEqual(selected, visual_phase_plan(frames, spec, 42)[2])
+        for bucket in bins:
+            self.assertEqual(names[bucket['record_index']], bucket['phase'])
+            time = int(frames[bucket['record_index']]['monotonic_ns']) / 1e9
+            self.assertTrue(bucket['start_s'] <= time < bucket['end_s'])
+        for change in [{'start_index': 0}, {'end_index': 100}, {'start_index': True}, {'phase_counts': [5, 0, 5]}]:
+            with self.assertRaises(ValueError):
+                visual_phase_plan(frames, {**spec, **change}, 42)
+        with self.assertRaisesRegex(ValueError, '无帧'):
+            visual_phase_plan(frames, {**spec, 'phase_counts': [30, 20, 5]}, 42)
 
     def test_classification_denominators_and_completion(self):
         session = ReviewSession(self.recording, self.output, frames=[0, 4, 8])

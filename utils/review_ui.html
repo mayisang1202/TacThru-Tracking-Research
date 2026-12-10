@@ -12,6 +12,7 @@ button:disabled{opacity:.4;cursor:default}button.active{outline:3px solid #246bc
 </style>
 <h1>Marker 人工核对</h1>
 <p>先根据参考图确认物理点身份，再判断当前输出。绿色为程序有效，红色为空心的无效保持位置，黄色框表示选中点。显示使用追踪坐标系。</p>
+<p id="phaseBasis" class="small"></p>
 <div id="message" role="alert"></div><div id="progress" aria-live="polite">加载中……</div>
 <div class="toolbar">
 <button id="prev">← 上一抽样帧</button><select id="samples" aria-label="抽样帧"></select><button id="next">下一抽样帧 →</button>
@@ -42,6 +43,8 @@ function draw(canvas, im, points, reference=false){
 }
 function render(){
  const i=selected(), context=displayed!==i, keys=data.state.labels, reviewed=Object.keys(keys).length,total=data.state.plan.selected.length*data.markers;
+ const spec=data.state.plan.visual_phase_spec;
+ $('phaseBasis').textContent=spec?`按图像边界分段：开始帧 ${spec.start_index}，结束帧 ${spec.end_index}（从 0 编号；结束帧属于干扰后）。${spec.definition}`:'按录制时的按键事件分段。';
  $('progress').textContent=`已核对 ${reviewed} / ${total} 个点帧 · ${reviewed===total?'已完成，报告已自动保存':'进度自动保存，可退出后继续'}`;
  $('samples').value=sample;$('prev').disabled=busy||sample===0;$('next').disabled=busy||sample===data.state.plan.selected.length-1;
  $('back').disabled=busy||displayed===0;$('forward').disabled=busy||displayed===data.frames.length-1;

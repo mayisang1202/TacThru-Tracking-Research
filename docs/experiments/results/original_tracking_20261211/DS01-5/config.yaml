@@ -1,0 +1,53 @@
+# 快速指南：docs/standalone_sensor_zh.md
+# 所有相对文件路径均相对于本 YAML 所在目录，不受启动目录影响。
+name: standalone
+camera_path: /dev/video0 # 可改为稳定的 /dev/v4l/by-id/... 路径或整数相机编号
+raw_w: 640
+raw_h: 480
+fps: 30
+num_kpts: 20
+intrinsics_path: ./intrinsics_rational.yaml
+
+camera:
+  undistort: true
+  alpha: 0.0 # 0 减少去畸变黑边；1 保留更大视野。改变后须重新采集参考点。
+  crop: [0, 0, 640, 480] # 去畸变后的 [x1, y1, x2, y2]，右/下边界不含在内
+  resize: null # 可设 [宽, 高]；null 保持裁剪后的尺寸
+  rotation: none # 跟踪坐标的旋转，区别于下面仅用于显示的旋转
+  auto_exposure: null # 驱动相关；null 不修改。确认相机支持的值后再填写。
+  exposure: null
+  brightness: null
+
+detection:
+  threshold: 200 # 先检查窗口右侧的检测图；这些是原算法的起始值，需实机检查
+  threshold_mode: tozero # tozero（原算法）或 binary
+  polarity: black # black 或 white
+  min_area: 30 # 处理后图像中的像素面积
+  max_area: 400
+  min_distance: 0.5
+  min_circularity: null # null 禁用；启用时取 (0, 1]
+  min_inertia_ratio: 0.1
+  roi: null # 可设处理后跟踪图像中的 [x1, y1, x2, y2]，排除硅胶以外误检
+
+tracking:
+  reference_path: ../../data/standalone/reference.npz
+  max_distance: 10 # 与上一帧滤波位置的最大匹配距离，像素
+  sort_tolerance: 25 # 仅建立参考点编号时使用，像素
+  state_noise_std: 0.105
+  observation_noise_std: 0.421
+
+reference:
+  sample_frames: 1 # 一张合格帧建立参考；保持无接触，检查编号后保存
+  max_attempts: 300
+  match_distance: 5 # 采集帧与第一帧的最大匹配距离，像素
+  max_jitter: 1.5 # 仅多帧模式检查抖动；单帧无法评估跨帧稳定性
+
+viewer:
+  image_width: 960
+  rotation: counterclockwise_90 # 仅旋转显示，保存的坐标仍为跟踪图像坐标
+  arrow_scale: 4.0 # 仅放大显示箭头，不改变记录的位移
+
+recording:
+  output_dir: ../../data/standalone/recordings
+
+# OpenCV 脚本不控制串口 LED；请在运行前用现有硬件工具打开并固定照明。

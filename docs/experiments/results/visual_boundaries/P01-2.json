@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "experiment_id": "P01-2",
+  "recording": "20261210T141437_674068Z",
+  "frames_csv_sha256": "011a24039208788410fb310b4e771cac2e18f1d371416720325f68681c592b16",
+  "original_events_sha256": "3c8a3dfc9164ab8a1bc2ccf65f9c49d6d334393e7d3409388d4194b2278d85b9",
+  "start_index": 52,
+  "end_index": 299,
+  "phase_counts": [
+    5,
+    20,
+    5
+  ],
+  "definition": "开始：手指接近引入可辨认的局部阴影或手指入画；结束：手指退出且明显伴随阴影消退的首个判定帧。覆盖整段手指操作，含中途松开间隔；不是精确接触力起止。",
+  "notes": "可见操作边界不等于首次受力/最后卸载。开始前若仅有整体缓慢亮度漂移不单独计为按压。采用首末边界包围整段操作，不把中途间隔另列为基线。",
+  "boundary_source": "assistant_visual_review_of_processed_original_images",
+  "review_date": "2026-12-10",
+  "index_convention": "zero-based record_index; intervention [start_index,end_index); end_index is first post frame",
+  "start_elapsed_s": 3.323329681,
+  "end_elapsed_s": 18.843252209,
+  "start_transition_range_indices": [
+    50,
+    54
+  ],
+  "end_transition_range_indices": [
+    298,
+    301
+  ],
+  "uncertainty_note": "视觉判断的相邻候选范围，非统计置信区间，不代表逐帧物理接触真值。",
+  "start_key_s": 5.241151531,
+  "end_key_s": 19.935663097,
+  "start_minus_key_s": -1.9178218499999997,
+  "end_minus_key_s": -1.0924108879999999,
+  "seed": 42,
+  "evidence": "evidence/P01-2.jpg"
+}

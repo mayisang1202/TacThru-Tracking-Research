@@ -1,0 +1,3657 @@
+{
+  "evaluation_date": "2026-12-11",
+  "recordings": 13,
+  "human_point_frames": 6600,
+  "rows": [
+    {
+      "id": "B01-1",
+      "group": "B01",
+      "split": "baseline",
+      "scope": "全段",
+      "frames": 296,
+      "span_s": 17.209771312,
+      "point_frames": 5920,
+      "program_valid_rate": 1.0,
+      "all_markers_valid_frame_rate": 1.0,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 5920,
+      "invalid_point_frames": 0,
+      "loss_episode_count": 0,
+      "longest_invalid_frames": 0,
+      "longest_observed_loss_s": 0.0,
+      "host_read_fps": 17.14142475526696,
+      "candidate_count_mean": 20.71283783783784,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.7128378378378378,
+      "candidate_below_reference_frame_rate": 0.0,
+      "valid_displacement_mean_px": 2.3913923832435056,
+      "preprocess_ms_mean": 0.8186721385135135,
+      "preprocess_ms_p95": 1.1765815,
+      "tracking_ms_mean": 5.198118641891892,
+      "tracking_ms_p95": 7.4902935,
+      "processing_ms_mean": 6.0167907804054055,
+      "processing_ms_p95": 8.47756525,
+      "write_ms_mean": 14.036562513513513,
+      "write_ms_p95": 18.18399075,
+      "human_sampled_point_frames": 200,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 200,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 200,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "stationary_rms_mean_px": 0.03482864918145419
+    },
+    {
+      "id": "B01-2",
+      "group": "B01",
+      "split": "baseline",
+      "scope": "全段",
+      "frames": 289,
+      "span_s": 17.020962756,
+      "point_frames": 5780,
+      "program_valid_rate": 1.0,
+      "all_markers_valid_frame_rate": 1.0,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 5780,
+      "invalid_point_frames": 0,
+      "loss_episode_count": 0,
+      "longest_invalid_frames": 0,
+      "longest_observed_loss_s": 0.0,
+      "host_read_fps": 16.92031197815048,
+      "candidate_count_mean": 20.06228373702422,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.06228373702422145,
+      "candidate_below_reference_frame_rate": 0.0,
+      "valid_displacement_mean_px": 2.4096873135500574,
+      "preprocess_ms_mean": 0.79585076816609,
+      "preprocess_ms_p95": 1.1780054,
+      "tracking_ms_mean": 5.04597917301038,
+      "tracking_ms_p95": 7.141789599999999,
+      "processing_ms_mean": 5.841829941176471,
+      "processing_ms_p95": 8.0288732,
+      "write_ms_mean": 14.031734366782008,
+      "write_ms_p95": 18.6676946,
+      "human_sampled_point_frames": 200,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 200,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 200,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "stationary_rms_mean_px": 0.031708033790422994
+    },
+    {
+      "id": "B01-3",
+      "group": "B01",
+      "split": "baseline",
+      "scope": "全段",
+      "frames": 300,
+      "span_s": 17.387658327,
+      "point_frames": 6000,
+      "program_valid_rate": 1.0,
+      "all_markers_valid_frame_rate": 1.0,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 6000,
+      "invalid_point_frames": 0,
+      "loss_episode_count": 0,
+      "longest_invalid_frames": 0,
+      "longest_observed_loss_s": 0.0,
+      "host_read_fps": 17.196105098045614,
+      "candidate_count_mean": 20.013333333333332,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.013333333333333334,
+      "candidate_below_reference_frame_rate": 0.0,
+      "valid_displacement_mean_px": 2.406393737183754,
+      "preprocess_ms_mean": 0.7451545066666667,
+      "preprocess_ms_p95": 1.06696225,
+      "tracking_ms_mean": 4.788372066666667,
+      "tracking_ms_p95": 6.97224155,
+      "processing_ms_mean": 5.533526573333334,
+      "processing_ms_p95": 7.82367225,
+      "write_ms_mean": 13.716444383333334,
+      "write_ms_p95": 18.8598196,
+      "human_sampled_point_frames": 200,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 200,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 200,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "stationary_rms_mean_px": 0.03478820081759746
+    },
+    {
+      "id": "DS01-1",
+      "group": "DS01",
+      "split": "development",
+      "scope": "全段",
+      "frames": 521,
+      "span_s": 30.433579127,
+      "point_frames": 10420,
+      "program_valid_rate": 0.8891554702495201,
+      "all_markers_valid_frame_rate": 0.36084452975047987,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 9265,
+      "invalid_point_frames": 1155,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 333,
+      "longest_observed_loss_s": 19.579765713,
+      "host_read_fps": 17.086389932318788,
+      "candidate_count_mean": 17.98848368522073,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.16506717850287908,
+      "candidate_below_reference_frame_rate": 0.6372360844529751,
+      "valid_displacement_mean_px": 2.3582753670172796,
+      "preprocess_ms_mean": 0.8282071554702495,
+      "preprocess_ms_p95": 0.979885,
+      "tracking_ms_mean": 5.24642094049904,
+      "tracking_ms_p95": 7.066807,
+      "processing_ms_mean": 6.07462809596929,
+      "processing_ms_p95": 7.9131409999999995,
+      "write_ms_mean": 15.553004214971208,
+      "write_ms_p95": 20.145452,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.8883333333333333,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.11166666666666666,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 533,
+      "human_wrong_count": 0,
+      "human_missed_count": 67,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "DS01-1",
+      "group": "DS01",
+      "split": "development",
+      "scope": "干扰前",
+      "frames": 100,
+      "span_s": 5.866714978,
+      "point_frames": 2000,
+      "program_valid_rate": 0.999,
+      "all_markers_valid_frame_rate": 0.98,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1998,
+      "invalid_point_frames": 2,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 2,
+      "longest_observed_loss_s": 0.058508515999999844,
+      "host_read_fps": 16.874861037436954,
+      "candidate_count_mean": 20.91,
+      "candidate_count_p95": 22.0,
+      "candidate_above_reference_frame_rate": 0.85,
+      "candidate_below_reference_frame_rate": 0.02,
+      "valid_displacement_mean_px": 2.270662326161694,
+      "preprocess_ms_mean": 0.8307711699999999,
+      "preprocess_ms_p95": 0.9864410499999999,
+      "tracking_ms_mean": 5.795209,
+      "tracking_ms_p95": 7.440245249999999,
+      "processing_ms_mean": 6.625980169999999,
+      "processing_ms_p95": 8.58382765,
+      "write_ms_mean": 15.52336536,
+      "write_ms_p95": 19.9894806,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "DS01-1",
+      "group": "DS01",
+      "split": "development",
+      "scope": "干扰1",
+      "frames": 328,
+      "span_s": 19.223247788,
+      "point_frames": 6560,
+      "program_valid_rate": 0.8246951219512195,
+      "all_markers_valid_frame_rate": 0.0,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 5410,
+      "invalid_point_frames": 1150,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 328,
+      "longest_observed_loss_s": 19.223247788,
+      "host_read_fps": 17.01065312200407,
+      "candidate_count_mean": 16.533536585365855,
+      "candidate_count_p95": 18.0,
+      "candidate_above_reference_frame_rate": 0.0,
+      "candidate_below_reference_frame_rate": 0.9969512195121951,
+      "valid_displacement_mean_px": 2.405545696740702,
+      "preprocess_ms_mean": 0.8303425518292682,
+      "preprocess_ms_p95": 0.9788931,
+      "tracking_ms_mean": 5.06799356707317,
+      "tracking_ms_p95": 6.6583916499999996,
+      "processing_ms_mean": 5.8983361189024395,
+      "processing_ms_p95": 7.531785949999998,
+      "write_ms_mean": 15.76234842682927,
+      "write_ms_p95": 20.22352795,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.8325,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.1675,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 333,
+      "human_wrong_count": 0,
+      "human_missed_count": 67,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 17.430487804878048,
+      "human_correct_drop_from_pre_pp": 16.75
+    },
+    {
+      "id": "DS01-1",
+      "group": "DS01",
+      "split": "development",
+      "scope": "干扰1结束后",
+      "frames": 93,
+      "span_s": 5.223504862,
+      "point_frames": 1860,
+      "program_valid_rate": 0.9983870967741936,
+      "all_markers_valid_frame_rate": 0.967741935483871,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1857,
+      "invalid_point_frames": 3,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 3,
+      "longest_observed_loss_s": 0.17789791,
+      "host_read_fps": 17.612695389504164,
+      "candidate_count_mean": 19.978494623655912,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.010752688172043012,
+      "candidate_below_reference_frame_rate": 0.03225806451612903,
+      "valid_displacement_mean_px": 2.314828071285316,
+      "preprocess_ms_mean": 0.8179188602150536,
+      "preprocess_ms_p95": 0.9619769999999999,
+      "tracking_ms_mean": 5.285618494623656,
+      "tracking_ms_p95": 7.168367799999999,
+      "processing_ms_mean": 6.10353735483871,
+      "processing_ms_p95": 8.0093246,
+      "write_ms_mean": 14.846541677419355,
+      "write_ms_p95": 19.2326094,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.06129032258064271,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "DS01-2",
+      "group": "DS01",
+      "split": "development",
+      "scope": "全段",
+      "frames": 560,
+      "span_s": 32.486393809,
+      "point_frames": 11200,
+      "program_valid_rate": 0.9028571428571428,
+      "all_markers_valid_frame_rate": 0.32142857142857145,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 10112,
+      "invalid_point_frames": 1088,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 380,
+      "longest_observed_loss_s": 21.970761346,
+      "host_read_fps": 17.207203830827638,
+      "candidate_count_mean": 18.164285714285715,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.07857142857142857,
+      "candidate_below_reference_frame_rate": 0.675,
+      "valid_displacement_mean_px": 2.3727386136627415,
+      "preprocess_ms_mean": 0.8260183375000001,
+      "preprocess_ms_p95": 0.99433045,
+      "tracking_ms_mean": 5.180287003571429,
+      "tracking_ms_p95": 7.2915757,
+      "processing_ms_mean": 6.006305341071429,
+      "processing_ms_p95": 8.215387049999999,
+      "write_ms_mean": 15.46712037857143,
+      "write_ms_p95": 19.8511623,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.9,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.1,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 540,
+      "human_wrong_count": 0,
+      "human_missed_count": 60,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "DS01-2",
+      "group": "DS01",
+      "split": "development",
+      "scope": "干扰前",
+      "frames": 90,
+      "span_s": 5.24394012,
+      "point_frames": 1800,
+      "program_valid_rate": 0.9961111111111111,
+      "all_markers_valid_frame_rate": 0.9333333333333333,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1793,
+      "invalid_point_frames": 7,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 6,
+      "longest_observed_loss_s": 0.3038167440000006,
+      "host_read_fps": 16.971971068197476,
+      "candidate_count_mean": 20.244444444444444,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.32222222222222224,
+      "candidate_below_reference_frame_rate": 0.06666666666666667,
+      "valid_displacement_mean_px": 2.326093229525241,
+      "preprocess_ms_mean": 0.8424043999999998,
+      "preprocess_ms_p95": 1.0127549,
+      "tracking_ms_mean": 5.7366877222222215,
+      "tracking_ms_p95": 7.859239499999999,
+      "processing_ms_mean": 6.579092122222222,
+      "processing_ms_p95": 8.780068449999998,
+      "write_ms_mean": 15.656734611111109,
+      "write_ms_p95": 19.746269899999998,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "DS01-2",
+      "group": "DS01",
+      "split": "development",
+      "scope": "干扰1",
+      "frames": 366,
+      "span_s": 21.106628352,
+      "point_frames": 7320,
+      "program_valid_rate": 0.8539617486338797,
+      "all_markers_valid_frame_rate": 0.0,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 6251,
+      "invalid_point_frames": 1069,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 366,
+      "longest_observed_loss_s": 21.106628352,
+      "host_read_fps": 17.293145731891077,
+      "candidate_count_mean": 17.120218579234972,
+      "candidate_count_p95": 18.0,
+      "candidate_above_reference_frame_rate": 0.0,
+      "candidate_below_reference_frame_rate": 0.994535519125683,
+      "valid_displacement_mean_px": 2.398034384911525,
+      "preprocess_ms_mean": 0.822164786885246,
+      "preprocess_ms_p95": 0.9822457499999999,
+      "tracking_ms_mean": 5.070458601092896,
+      "tracking_ms_p95": 7.0784322500000005,
+      "processing_ms_mean": 5.892623387978142,
+      "processing_ms_p95": 7.7154620000000005,
+      "write_ms_mean": 15.532688106557375,
+      "write_ms_p95": 19.83571425,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.855,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.145,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 342,
+      "human_wrong_count": 0,
+      "human_missed_count": 58,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 14.21493624772313,
+      "human_correct_drop_from_pre_pp": 14.500000000000002
+    },
+    {
+      "id": "DS01-2",
+      "group": "DS01",
+      "split": "development",
+      "scope": "干扰1结束后",
+      "frames": 104,
+      "span_s": 6.015821713,
+      "point_frames": 2080,
+      "program_valid_rate": 0.9942307692307693,
+      "all_markers_valid_frame_rate": 0.9230769230769231,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 2068,
+      "invalid_point_frames": 12,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 8,
+      "longest_observed_loss_s": 0.440312626,
+      "host_read_fps": 17.121518042567693,
+      "candidate_count_mean": 20.03846153846154,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.14423076923076922,
+      "candidate_below_reference_frame_rate": 0.07692307692307693,
+      "valid_displacement_mean_px": 2.3367189365265704,
+      "preprocess_ms_mean": 0.825399625,
+      "preprocess_ms_p95": 0.9643680499999999,
+      "tracking_ms_mean": 5.085297875,
+      "tracking_ms_p95": 7.28497655,
+      "processing_ms_mean": 5.9106974999999995,
+      "processing_ms_p95": 8.08209245,
+      "write_ms_mean": 15.072283173076922,
+      "write_ms_p95": 20.297773449999994,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 0.98,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.02,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 98,
+      "human_wrong_count": 0,
+      "human_missed_count": 2,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.1880341880341807,
+      "human_correct_drop_from_pre_pp": 2.0000000000000018
+    },
+    {
+      "id": "DS01-3",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "全段",
+      "frames": 555,
+      "span_s": 32.305471356,
+      "point_frames": 11100,
+      "program_valid_rate": 0.9080180180180181,
+      "all_markers_valid_frame_rate": 0.3261261261261261,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 10079,
+      "invalid_point_frames": 1021,
+      "loss_episode_count": 2,
+      "longest_invalid_frames": 370,
+      "longest_observed_loss_s": 21.597295619999997,
+      "host_read_fps": 17.148797920173582,
+      "candidate_count_mean": 18.263063063063065,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.06486486486486487,
+      "candidate_below_reference_frame_rate": 0.6666666666666666,
+      "valid_displacement_mean_px": 2.3529743773090117,
+      "preprocess_ms_mean": 0.8316680576576577,
+      "preprocess_ms_p95": 1.1398105999999992,
+      "tracking_ms_mean": 4.987605504504504,
+      "tracking_ms_p95": 7.374323399999999,
+      "processing_ms_mean": 5.819273562162162,
+      "processing_ms_p95": 8.294143299999998,
+      "write_ms_mean": 15.184622715315315,
+      "write_ms_p95": 19.724120399999993,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.905,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.095,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 543,
+      "human_wrong_count": 0,
+      "human_missed_count": 57,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "DS01-3",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰前",
+      "frames": 78,
+      "span_s": 4.517789158,
+      "point_frames": 1560,
+      "program_valid_rate": 0.9993589743589744,
+      "all_markers_valid_frame_rate": 0.9871794871794872,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1559,
+      "invalid_point_frames": 1,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 1,
+      "longest_observed_loss_s": 0.0,
+      "host_read_fps": 17.043734735528798,
+      "candidate_count_mean": 20.44871794871795,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.44871794871794873,
+      "candidate_below_reference_frame_rate": 0.01282051282051282,
+      "valid_displacement_mean_px": 2.271880675678221,
+      "preprocess_ms_mean": 0.8493618205128206,
+      "preprocess_ms_p95": 1.0957014499999984,
+      "tracking_ms_mean": 5.908469205128205,
+      "tracking_ms_p95": 7.947005999999999,
+      "processing_ms_mean": 6.757831025641026,
+      "processing_ms_p95": 8.801091549999999,
+      "write_ms_mean": 14.958051923076923,
+      "write_ms_p95": 18.515205849999997,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "DS01-3",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰1",
+      "frames": 371,
+      "span_s": 21.588749932,
+      "point_frames": 7420,
+      "program_valid_rate": 0.8632075471698113,
+      "all_markers_valid_frame_rate": 0.0026954177897574125,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 6405,
+      "invalid_point_frames": 1015,
+      "loss_episode_count": 2,
+      "longest_invalid_frames": 367,
+      "longest_observed_loss_s": 21.354385949999998,
+      "host_read_fps": 17.138556014842074,
+      "candidate_count_mean": 17.32075471698113,
+      "candidate_count_p95": 18.0,
+      "candidate_above_reference_frame_rate": 0.0026954177897574125,
+      "candidate_below_reference_frame_rate": 0.9865229110512129,
+      "valid_displacement_mean_px": 2.3800132178810673,
+      "preprocess_ms_mean": 0.8285567008086252,
+      "preprocess_ms_p95": 1.1579290000000002,
+      "tracking_ms_mean": 4.83689828032345,
+      "tracking_ms_p95": 7.0192225,
+      "processing_ms_mean": 5.6654549811320765,
+      "processing_ms_p95": 7.864654,
+      "write_ms_mean": 15.240227735849057,
+      "write_ms_p95": 19.921287999999997,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.8625,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.1375,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 345,
+      "human_wrong_count": 0,
+      "human_missed_count": 55,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 13.615142718916307,
+      "human_correct_drop_from_pre_pp": 13.749999999999996
+    },
+    {
+      "id": "DS01-3",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰1结束后",
+      "frames": 106,
+      "span_s": 6.079029379,
+      "point_frames": 2120,
+      "program_valid_rate": 0.9976415094339622,
+      "all_markers_valid_frame_rate": 0.9716981132075472,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 2115,
+      "invalid_point_frames": 5,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 3,
+      "longest_observed_loss_s": 0.182160761,
+      "host_read_fps": 17.272494250928016,
+      "candidate_count_mean": 19.952830188679247,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.0,
+      "candidate_below_reference_frame_rate": 0.02830188679245283,
+      "valid_displacement_mean_px": 2.330866248220778,
+      "preprocess_ms_mean": 0.8295378679245282,
+      "preprocess_ms_p95": 1.035865,
+      "tracking_ms_mean": 4.837464103773585,
+      "tracking_ms_p95": 6.94455825,
+      "processing_ms_mean": 5.667001971698114,
+      "processing_ms_p95": 7.7951690000000005,
+      "write_ms_mean": 15.156727047169811,
+      "write_ms_p95": 19.634396000000002,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 0.98,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.02,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 98,
+      "human_wrong_count": 0,
+      "human_missed_count": 2,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.17174649250121243,
+      "human_correct_drop_from_pre_pp": 2.0000000000000018
+    },
+    {
+      "id": "DS01-4",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "全段",
+      "frames": 546,
+      "span_s": 32.546688761,
+      "point_frames": 10920,
+      "program_valid_rate": 0.8886446886446886,
+      "all_markers_valid_frame_rate": 0.336996336996337,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 9704,
+      "invalid_point_frames": 1216,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 362,
+      "longest_observed_loss_s": 21.744438308,
+      "host_read_fps": 16.74517503153998,
+      "candidate_count_mean": 17.873626373626372,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.08058608058608059,
+      "candidate_below_reference_frame_rate": 0.663003663003663,
+      "valid_displacement_mean_px": 2.3756011952284624,
+      "preprocess_ms_mean": 0.8972448058608059,
+      "preprocess_ms_p95": 1.343275,
+      "tracking_ms_mean": 5.0747698498168505,
+      "tracking_ms_p95": 7.05620125,
+      "processing_ms_mean": 5.972014655677656,
+      "processing_ms_p95": 8.04607575,
+      "write_ms_mean": 15.739328990842493,
+      "write_ms_p95": 20.51783775,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.89,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.11,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 534,
+      "human_wrong_count": 0,
+      "human_missed_count": 66,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "DS01-4",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰前",
+      "frames": 90,
+      "span_s": 5.235588974,
+      "point_frames": 1800,
+      "program_valid_rate": 0.9944444444444445,
+      "all_markers_valid_frame_rate": 0.9333333333333333,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1790,
+      "invalid_point_frames": 10,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 6,
+      "longest_observed_loss_s": 0.27084964300000003,
+      "host_read_fps": 16.999042599022786,
+      "candidate_count_mean": 20.1,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.18888888888888888,
+      "candidate_below_reference_frame_rate": 0.06666666666666667,
+      "valid_displacement_mean_px": 2.318743897172322,
+      "preprocess_ms_mean": 0.8899813666666667,
+      "preprocess_ms_p95": 1.3601928999999997,
+      "tracking_ms_mean": 5.577595033333333,
+      "tracking_ms_p95": 7.27819385,
+      "processing_ms_mean": 6.4675764,
+      "processing_ms_p95": 8.18185025,
+      "write_ms_mean": 15.487908155555555,
+      "write_ms_p95": 20.00439065,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "DS01-4",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰1",
+      "frames": 349,
+      "span_s": 20.946533475,
+      "point_frames": 6980,
+      "program_valid_rate": 0.8283667621776505,
+      "all_markers_valid_frame_rate": 0.0,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 5782,
+      "invalid_point_frames": 1198,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 349,
+      "longest_observed_loss_s": 20.946533475,
+      "host_read_fps": 16.613727537081168,
+      "candidate_count_mean": 16.593123209169054,
+      "candidate_count_p95": 18.0,
+      "candidate_above_reference_frame_rate": 0.0,
+      "candidate_below_reference_frame_rate": 1.0,
+      "valid_displacement_mean_px": 2.410356280957829,
+      "preprocess_ms_mean": 0.9109700286532951,
+      "preprocess_ms_p95": 1.3748718,
+      "tracking_ms_mean": 4.981138570200573,
+      "tracking_ms_p95": 6.9555712,
+      "processing_ms_mean": 5.892108598853868,
+      "processing_ms_p95": 7.885378999999999,
+      "write_ms_mean": 15.945753504297995,
+      "write_ms_p95": 20.613119599999997,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.8375,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.1625,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 335,
+      "human_wrong_count": 0,
+      "human_missed_count": 65,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 16.607768226679397,
+      "human_correct_drop_from_pre_pp": 16.249999999999996
+    },
+    {
+      "id": "DS01-4",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰1结束后",
+      "frames": 107,
+      "span_s": 6.247842858,
+      "point_frames": 2140,
+      "program_valid_rate": 0.9962616822429906,
+      "all_markers_valid_frame_rate": 0.9345794392523364,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 2132,
+      "invalid_point_frames": 8,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 7,
+      "longest_observed_loss_s": 0.410331736,
+      "host_read_fps": 16.965855641563255,
+      "candidate_count_mean": 20.177570093457945,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.2523364485981308,
+      "candidate_below_reference_frame_rate": 0.06542056074766354,
+      "valid_displacement_mean_px": 2.3290818039682795,
+      "preprocess_ms_mean": 0.858586925233645,
+      "preprocess_ms_p95": 1.20369,
+      "tracking_ms_mean": 4.957228261682243,
+      "tracking_ms_p95": 7.0506392,
+      "processing_ms_mean": 5.815815186915887,
+      "processing_ms_p95": 8.038237199999998,
+      "write_ms_mean": 15.277513289719625,
+      "write_ms_p95": 20.335705999999995,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 0.99,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.01,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 99,
+      "human_wrong_count": 0,
+      "human_missed_count": 1,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": -0.18172377985461452,
+      "human_correct_drop_from_pre_pp": 1.0000000000000009
+    },
+    {
+      "id": "DS01-5",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "全段",
+      "frames": 588,
+      "span_s": 33.703676822,
+      "point_frames": 11760,
+      "program_valid_rate": 0.8994897959183673,
+      "all_markers_valid_frame_rate": 0.3469387755102041,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 10578,
+      "invalid_point_frames": 1182,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 384,
+      "longest_observed_loss_s": 22.088223131,
+      "host_read_fps": 17.41649740769046,
+      "candidate_count_mean": 18.1343537414966,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.10204081632653061,
+      "candidate_below_reference_frame_rate": 0.6513605442176871,
+      "valid_displacement_mean_px": 2.361261625417084,
+      "preprocess_ms_mean": 0.8006460697278912,
+      "preprocess_ms_p95": 0.9721361000000001,
+      "tracking_ms_mean": 4.840186454081633,
+      "tracking_ms_p95": 6.997223799999999,
+      "processing_ms_mean": 5.640832523809523,
+      "processing_ms_p95": 7.8229856,
+      "write_ms_mean": 15.219769753401359,
+      "write_ms_p95": 19.77711045,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.8983333333333333,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.10166666666666667,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 539,
+      "human_wrong_count": 0,
+      "human_missed_count": 61,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "DS01-5",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰前",
+      "frames": 95,
+      "span_s": 5.30971795,
+      "point_frames": 1900,
+      "program_valid_rate": 0.9973684210526316,
+      "all_markers_valid_frame_rate": 0.9578947368421052,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1895,
+      "invalid_point_frames": 5,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 4,
+      "longest_observed_loss_s": 0.14700860699999918,
+      "host_read_fps": 17.70338855757866,
+      "candidate_count_mean": 20.54736842105263,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.5894736842105263,
+      "candidate_below_reference_frame_rate": 0.042105263157894736,
+      "valid_displacement_mean_px": 2.294334459864472,
+      "preprocess_ms_mean": 0.8050168315789473,
+      "preprocess_ms_p95": 1.1176166999999997,
+      "tracking_ms_mean": 5.469896284210526,
+      "tracking_ms_p95": 8.0125463,
+      "processing_ms_mean": 6.274913115789474,
+      "processing_ms_p95": 8.810302400000001,
+      "write_ms_mean": 14.89063597894737,
+      "write_ms_p95": 18.944422,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "DS01-5",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰1",
+      "frames": 372,
+      "span_s": 21.383983569,
+      "point_frames": 7440,
+      "program_valid_rate": 0.8428763440860215,
+      "all_markers_valid_frame_rate": 0.0,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 6271,
+      "invalid_point_frames": 1169,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 372,
+      "longest_observed_loss_s": 21.383983569,
+      "host_read_fps": 17.349433458124818,
+      "candidate_count_mean": 16.922043010752688,
+      "candidate_count_p95": 18.0,
+      "candidate_above_reference_frame_rate": 0.0,
+      "candidate_below_reference_frame_rate": 0.9973118279569892,
+      "valid_displacement_mean_px": 2.397670562803515,
+      "preprocess_ms_mean": 0.7975526397849462,
+      "preprocess_ms_p95": 0.9565327,
+      "tracking_ms_mean": 4.588529661290323,
+      "tracking_ms_p95": 6.599220949999999,
+      "processing_ms_mean": 5.386082301075269,
+      "processing_ms_p95": 7.4429131,
+      "write_ms_mean": 15.16248187096774,
+      "write_ms_p95": 19.96772305,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.8475,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.1525,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 339,
+      "human_wrong_count": 0,
+      "human_missed_count": 61,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 15.449207696661006,
+      "human_correct_drop_from_pre_pp": 15.249999999999996
+    },
+    {
+      "id": "DS01-5",
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰1结束后",
+      "frames": 121,
+      "span_s": 6.892788392,
+      "point_frames": 2420,
+      "program_valid_rate": 0.996694214876033,
+      "all_markers_valid_frame_rate": 0.9338842975206612,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 2412,
+      "invalid_point_frames": 8,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 8,
+      "longest_observed_loss_s": 0.440044044,
+      "host_read_fps": 17.409500071012772,
+      "candidate_count_mean": 19.96694214876033,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.03305785123966942,
+      "candidate_below_reference_frame_rate": 0.06611570247933884,
+      "valid_displacement_mean_px": 2.3191830733324603,
+      "preprocess_ms_mean": 0.8067248595041321,
+      "preprocess_ms_p95": 0.945291,
+      "tracking_ms_mean": 5.11947482644628,
+      "tracking_ms_p95": 7.293385,
+      "processing_ms_mean": 5.926199685950414,
+      "processing_ms_p95": 8.085564,
+      "write_ms_mean": 15.654305297520661,
+      "write_ms_p95": 19.502311,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.06742061765985241,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "P01-1",
+      "group": "P01",
+      "split": "development",
+      "scope": "全段",
+      "frames": 508,
+      "span_s": 31.648152819,
+      "point_frames": 10160,
+      "program_valid_rate": 0.7296259842519685,
+      "all_markers_valid_frame_rate": 0.4389763779527559,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 7413,
+      "invalid_point_frames": 2747,
+      "loss_episode_count": 5,
+      "longest_invalid_frames": 147,
+      "longest_observed_loss_s": 9.279880803,
+      "host_read_fps": 16.019892310922554,
+      "candidate_count_mean": 14.992125984251969,
+      "candidate_count_p95": 22.0,
+      "candidate_above_reference_frame_rate": 0.2618110236220472,
+      "candidate_below_reference_frame_rate": 0.5511811023622047,
+      "valid_displacement_mean_px": 2.1486846758186067,
+      "preprocess_ms_mean": 0.8848437499999999,
+      "preprocess_ms_p95": 1.06145145,
+      "tracking_ms_mean": 6.969747368110236,
+      "tracking_ms_p95": 9.38814875,
+      "processing_ms_mean": 7.854591118110236,
+      "processing_ms_p95": 10.3692716,
+      "write_ms_mean": 19.11387967913386,
+      "write_ms_p95": 23.64315715,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.7133333333333334,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.2866666666666667,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 428,
+      "human_wrong_count": 0,
+      "human_missed_count": 172,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "P01-1",
+      "group": "P01",
+      "split": "development",
+      "scope": "干扰前",
+      "frames": 69,
+      "span_s": 4.256794432,
+      "point_frames": 1380,
+      "program_valid_rate": 0.9971014492753624,
+      "all_markers_valid_frame_rate": 0.9565217391304348,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1376,
+      "invalid_point_frames": 4,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 3,
+      "longest_observed_loss_s": 0.1918483209999997,
+      "host_read_fps": 15.974461789560994,
+      "candidate_count_mean": 19.942028985507246,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.0,
+      "candidate_below_reference_frame_rate": 0.043478260869565216,
+      "valid_displacement_mean_px": 2.345351799407458,
+      "preprocess_ms_mean": 0.908736304347826,
+      "preprocess_ms_p95": 1.0666474,
+      "tracking_ms_mean": 6.031989884057971,
+      "tracking_ms_p95": 7.2690632,
+      "processing_ms_mean": 6.9407261884057965,
+      "processing_ms_p95": 8.214800799999999,
+      "write_ms_mean": 18.85135723188406,
+      "write_ms_p95": 22.4938096,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "P01-1",
+      "group": "P01",
+      "split": "development",
+      "scope": "干扰1",
+      "frames": 324,
+      "span_s": 20.383141559,
+      "point_frames": 6480,
+      "program_valid_rate": 0.5766975308641975,
+      "all_markers_valid_frame_rate": 0.12962962962962962,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 3737,
+      "invalid_point_frames": 2743,
+      "loss_episode_count": 4,
+      "longest_invalid_frames": 147,
+      "longest_observed_loss_s": 9.279880803000001,
+      "host_read_fps": 15.846428729597973,
+      "candidate_count_mean": 11.67283950617284,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.05864197530864197,
+      "candidate_below_reference_frame_rate": 0.8549382716049383,
+      "valid_displacement_mean_px": 2.1785632753489503,
+      "preprocess_ms_mean": 0.8825635648148149,
+      "preprocess_ms_p95": 1.04778735,
+      "tracking_ms_mean": 7.017003753086421,
+      "tracking_ms_p95": 9.464673849999997,
+      "processing_ms_mean": 7.899567317901234,
+      "processing_ms_p95": 10.3964911,
+      "write_ms_mean": 19.235161290123457,
+      "write_ms_p95": 23.991433249999996,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.57,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.43,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 228,
+      "human_wrong_count": 0,
+      "human_missed_count": 172,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 42.04039184111649,
+      "human_correct_drop_from_pre_pp": 43.00000000000001
+    },
+    {
+      "id": "P01-1",
+      "group": "P01",
+      "split": "development",
+      "scope": "干扰1结束后",
+      "frames": 115,
+      "span_s": 6.87971175,
+      "point_frames": 2300,
+      "program_valid_rate": 1.0,
+      "all_markers_valid_frame_rate": 1.0,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 2300,
+      "invalid_point_frames": 0,
+      "loss_episode_count": 0,
+      "longest_invalid_frames": 0,
+      "longest_observed_loss_s": 0.0,
+      "host_read_fps": 16.570461691218384,
+      "candidate_count_mean": 21.37391304347826,
+      "candidate_count_p95": 22.299999999999997,
+      "candidate_above_reference_frame_rate": 0.991304347826087,
+      "candidate_below_reference_frame_rate": 0.0,
+      "valid_displacement_mean_px": 1.9824802025563653,
+      "preprocess_ms_mean": 0.8769323913043477,
+      "preprocess_ms_p95": 1.0851578999999998,
+      "tracking_ms_mean": 7.399262130434783,
+      "tracking_ms_p95": 9.613768,
+      "processing_ms_mean": 8.27619452173913,
+      "processing_ms_p95": 10.6175662,
+      "write_ms_mean": 18.929695391304342,
+      "write_ms_p95": 23.2432341,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": -0.28985507246376274,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "P01-2",
+      "group": "P01",
+      "split": "development",
+      "scope": "全段",
+      "frames": 391,
+      "span_s": 24.475473848,
+      "point_frames": 7820,
+      "program_valid_rate": 0.7324808184143222,
+      "all_markers_valid_frame_rate": 0.0639386189258312,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 5728,
+      "invalid_point_frames": 2092,
+      "loss_episode_count": 6,
+      "longest_invalid_frames": 264,
+      "longest_observed_loss_s": 16.511324426,
+      "host_read_fps": 15.934318674360155,
+      "candidate_count_mean": 14.672634271099744,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.0025575447570332483,
+      "candidate_below_reference_frame_rate": 0.9258312020460358,
+      "valid_displacement_mean_px": 2.238779230548956,
+      "preprocess_ms_mean": 0.9707932327365729,
+      "preprocess_ms_p95": 1.4834475,
+      "tracking_ms_mean": 6.411462260869566,
+      "tracking_ms_p95": 8.3845815,
+      "processing_ms_mean": 7.382255493606138,
+      "processing_ms_p95": 9.514285999999998,
+      "write_ms_mean": 19.230520061381075,
+      "write_ms_p95": 23.161841000000003,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.7183333333333334,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.2816666666666667,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 431,
+      "human_wrong_count": 0,
+      "human_missed_count": 169,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "P01-2",
+      "group": "P01",
+      "split": "development",
+      "scope": "干扰前",
+      "frames": 52,
+      "span_s": 3.259159685,
+      "point_frames": 1040,
+      "program_valid_rate": 0.9596153846153846,
+      "all_markers_valid_frame_rate": 0.3076923076923077,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 998,
+      "invalid_point_frames": 42,
+      "loss_episode_count": 2,
+      "longest_invalid_frames": 29,
+      "longest_observed_loss_s": 1.883323735,
+      "host_read_fps": 15.648205344071688,
+      "candidate_count_mean": 19.23076923076923,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.0,
+      "candidate_below_reference_frame_rate": 0.6730769230769231,
+      "valid_displacement_mean_px": 2.327015882135296,
+      "preprocess_ms_mean": 0.9692140576923076,
+      "preprocess_ms_p95": 1.43896955,
+      "tracking_ms_mean": 6.185608211538462,
+      "tracking_ms_p95": 7.91627965,
+      "processing_ms_mean": 7.154822269230768,
+      "processing_ms_p95": 8.80994735,
+      "write_ms_mean": 19.10091092307692,
+      "write_ms_p95": 22.23703135,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 0.96,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.04,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 96,
+      "human_wrong_count": 0,
+      "human_missed_count": 4,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "P01-2",
+      "group": "P01",
+      "split": "development",
+      "scope": "干扰1",
+      "frames": 247,
+      "span_s": 15.456012653,
+      "point_frames": 4940,
+      "program_valid_rate": 0.6074898785425101,
+      "all_markers_valid_frame_rate": 0.008097165991902834,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 3001,
+      "invalid_point_frames": 1939,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 245,
+      "longest_observed_loss_s": 15.328131472,
+      "host_read_fps": 15.916136038634233,
+      "candidate_count_mean": 12.165991902834008,
+      "candidate_count_p95": 17.0,
+      "candidate_above_reference_frame_rate": 0.004048582995951417,
+      "candidate_below_reference_frame_rate": 0.9919028340080972,
+      "valid_displacement_mean_px": 2.159813851355437,
+      "preprocess_ms_mean": 0.9678644817813765,
+      "preprocess_ms_p95": 1.5080595999999997,
+      "tracking_ms_mean": 6.507829105263157,
+      "tracking_ms_p95": 8.284442999999998,
+      "processing_ms_mean": 7.475693587044535,
+      "processing_ms_p95": 9.536534099999999,
+      "write_ms_mean": 19.484151311740888,
+      "write_ms_p95": 23.23967,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.6025,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.3975,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 241,
+      "human_wrong_count": 0,
+      "human_missed_count": 159,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 35.212550607287454,
+      "human_correct_drop_from_pre_pp": 35.74999999999999
+    },
+    {
+      "id": "P01-2",
+      "group": "P01",
+      "split": "development",
+      "scope": "干扰1结束后",
+      "frames": 92,
+      "span_s": 5.632221639,
+      "point_frames": 1840,
+      "program_valid_rate": 0.9396739130434782,
+      "all_markers_valid_frame_rate": 0.07608695652173914,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1729,
+      "invalid_point_frames": 111,
+      "loss_episode_count": 4,
+      "longest_invalid_frames": 57,
+      "longest_observed_loss_s": 3.5523090219999998,
+      "host_read_fps": 16.157034618431144,
+      "candidate_count_mean": 18.82608695652174,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.0,
+      "candidate_below_reference_frame_rate": 0.8913043478260869,
+      "valid_displacement_mean_px": 2.324907006533098,
+      "preprocess_ms_mean": 0.9795488695652175,
+      "preprocess_ms_p95": 1.3506923,
+      "tracking_ms_mean": 6.2803948695652165,
+      "tracking_ms_p95": 8.5100757,
+      "processing_ms_mean": 7.259943739130434,
+      "processing_ms_p95": 9.51071055,
+      "write_ms_mean": 18.622832630434782,
+      "write_ms_p95": 22.6517373,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 0.94,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.06,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 94,
+      "human_wrong_count": 0,
+      "human_missed_count": 6,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 1.99414715719064,
+      "human_correct_drop_from_pre_pp": 2.0000000000000018
+    },
+    {
+      "id": "P01-3",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "全段",
+      "frames": 401,
+      "span_s": 25.176194079,
+      "point_frames": 8020,
+      "program_valid_rate": 0.7935162094763092,
+      "all_markers_valid_frame_rate": 0.3790523690773067,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 6364,
+      "invalid_point_frames": 1656,
+      "loss_episode_count": 9,
+      "longest_invalid_frames": 220,
+      "longest_observed_loss_s": 14.015059634,
+      "host_read_fps": 15.888024962980746,
+      "candidate_count_mean": 15.917705735660848,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.022443890274314215,
+      "candidate_below_reference_frame_rate": 0.6209476309226932,
+      "valid_displacement_mean_px": 2.2488848171869593,
+      "preprocess_ms_mean": 0.9106567905236908,
+      "preprocess_ms_p95": 1.078555,
+      "tracking_ms_mean": 6.4966510099750625,
+      "tracking_ms_p95": 8.231865,
+      "processing_ms_mean": 7.407307800498754,
+      "processing_ms_p95": 9.289777,
+      "write_ms_mean": 19.026362882793016,
+      "write_ms_p95": 22.980474,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.7616666666666667,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.23833333333333334,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 457,
+      "human_wrong_count": 0,
+      "human_missed_count": 143,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "P01-3",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰前",
+      "frames": 70,
+      "span_s": 4.184645342,
+      "point_frames": 1400,
+      "program_valid_rate": 0.98,
+      "all_markers_valid_frame_rate": 0.7142857142857143,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1372,
+      "invalid_point_frames": 28,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 20,
+      "longest_observed_loss_s": 1.247866132,
+      "host_read_fps": 16.488852545631097,
+      "candidate_count_mean": 19.67142857142857,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.07142857142857142,
+      "candidate_below_reference_frame_rate": 0.2857142857142857,
+      "valid_displacement_mean_px": 2.316209968796939,
+      "preprocess_ms_mean": 0.8827887142857144,
+      "preprocess_ms_p95": 1.04625075,
+      "tracking_ms_mean": 6.528578214285714,
+      "tracking_ms_p95": 8.522488699999998,
+      "processing_ms_mean": 7.411366928571428,
+      "processing_ms_p95": 9.419203149999998,
+      "write_ms_mean": 18.2103507,
+      "write_ms_p95": 22.45458775,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 0.97,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.03,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 97,
+      "human_wrong_count": 0,
+      "human_missed_count": 3,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "P01-3",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰1",
+      "frames": 223,
+      "span_s": 14.143841757,
+      "point_frames": 4460,
+      "program_valid_rate": 0.6369955156950673,
+      "all_markers_valid_frame_rate": 0.013452914798206279,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 2841,
+      "invalid_point_frames": 1619,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 220,
+      "longest_observed_loss_s": 14.015059634,
+      "host_read_fps": 15.695876962857623,
+      "candidate_count_mean": 12.79372197309417,
+      "candidate_count_p95": 16.899999999999977,
+      "candidate_above_reference_frame_rate": 0.008968609865470852,
+      "candidate_below_reference_frame_rate": 0.9865470852017937,
+      "valid_displacement_mean_px": 2.153638098667564,
+      "preprocess_ms_mean": 0.9146021121076234,
+      "preprocess_ms_p95": 1.0784797,
+      "tracking_ms_mean": 6.590440103139013,
+      "tracking_ms_p95": 8.265686,
+      "processing_ms_mean": 7.505042215246639,
+      "processing_ms_p95": 9.400114299999998,
+      "write_ms_mean": 19.35402961883408,
+      "write_ms_p95": 23.118026599999997,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.65,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.35,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 260,
+      "human_wrong_count": 0,
+      "human_missed_count": 140,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 34.30044843049327,
+      "human_correct_drop_from_pre_pp": 31.999999999999996
+    },
+    {
+      "id": "P01-3",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰1结束后",
+      "frames": 108,
+      "span_s": 6.719957623,
+      "point_frames": 2160,
+      "program_valid_rate": 0.9958333333333333,
+      "all_markers_valid_frame_rate": 0.9166666666666666,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 2151,
+      "invalid_point_frames": 9,
+      "loss_episode_count": 7,
+      "longest_invalid_frames": 3,
+      "longest_observed_loss_s": 0.19643458600000052,
+      "host_read_fps": 15.922719457899177,
+      "candidate_count_mean": 19.935185185185187,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.018518518518518517,
+      "candidate_below_reference_frame_rate": 0.08333333333333333,
+      "valid_displacement_mean_px": 2.3317420088674394,
+      "preprocess_ms_mean": 0.9205730740740741,
+      "preprocess_ms_p95": 1.0828434999999998,
+      "tracking_ms_mean": 6.282300342592593,
+      "tracking_ms_p95": 7.817529049999999,
+      "processing_ms_mean": 7.202873416666667,
+      "processing_ms_p95": 8.73242305,
+      "write_ms_mean": 18.878688537037032,
+      "write_ms_p95": 22.8282301,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": -1.5833333333333366,
+      "human_correct_drop_from_pre_pp": -3.0000000000000027
+    },
+    {
+      "id": "P01-4",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "全段",
+      "frames": 359,
+      "span_s": 22.687763432,
+      "point_frames": 7180,
+      "program_valid_rate": 0.7182451253481894,
+      "all_markers_valid_frame_rate": 0.3398328690807799,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 5157,
+      "invalid_point_frames": 2023,
+      "loss_episode_count": 2,
+      "longest_invalid_frames": 232,
+      "longest_observed_loss_s": 14.816039067999998,
+      "host_read_fps": 15.77943110492144,
+      "candidate_count_mean": 14.47632311977716,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.06406685236768803,
+      "candidate_below_reference_frame_rate": 0.6601671309192201,
+      "valid_displacement_mean_px": 2.197939789034853,
+      "preprocess_ms_mean": 0.9468138189415042,
+      "preprocess_ms_p95": 1.297575199999999,
+      "tracking_ms_mean": 6.672452114206128,
+      "tracking_ms_p95": 8.5877362,
+      "processing_ms_mean": 7.619265933147632,
+      "processing_ms_p95": 9.5767625,
+      "write_ms_mean": 19.274612002785513,
+      "write_ms_p95": 23.196076199999993,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.7133333333333334,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.2866666666666667,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 428,
+      "human_wrong_count": 0,
+      "human_missed_count": 172,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "P01-4",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰前",
+      "frames": 46,
+      "span_s": 2.815647013,
+      "point_frames": 920,
+      "program_valid_rate": 0.9826086956521739,
+      "all_markers_valid_frame_rate": 0.8913043478260869,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 904,
+      "invalid_point_frames": 16,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 5,
+      "longest_observed_loss_s": 0.2561782629999998,
+      "host_read_fps": 15.982117002675576,
+      "candidate_count_mean": 20.065217391304348,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.41304347826086957,
+      "candidate_below_reference_frame_rate": 0.10869565217391304,
+      "valid_displacement_mean_px": 2.103215072004284,
+      "preprocess_ms_mean": 0.9440899130434781,
+      "preprocess_ms_p95": 1.15766875,
+      "tracking_ms_mean": 6.878851173913044,
+      "tracking_ms_p95": 8.02003375,
+      "processing_ms_mean": 7.822941086956522,
+      "processing_ms_p95": 8.940183,
+      "write_ms_mean": 18.46342395652174,
+      "write_ms_p95": 21.90099575,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "P01-4",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰1",
+      "frames": 228,
+      "span_s": 14.495915604,
+      "point_frames": 4560,
+      "program_valid_rate": 0.5609649122807018,
+      "all_markers_valid_frame_rate": 0.0043859649122807015,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 2558,
+      "invalid_point_frames": 2002,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 227,
+      "longest_observed_loss_s": 14.495915604,
+      "host_read_fps": 15.659583444136613,
+      "candidate_count_mean": 11.293859649122806,
+      "candidate_count_p95": 18.0,
+      "candidate_above_reference_frame_rate": 0.0,
+      "candidate_below_reference_frame_rate": 0.9956140350877193,
+      "valid_displacement_mean_px": 2.279070119389173,
+      "preprocess_ms_mean": 0.9461963508771928,
+      "preprocess_ms_p95": 1.2922927,
+      "tracking_ms_mean": 6.590411815789474,
+      "tracking_ms_p95": 8.68026615,
+      "processing_ms_mean": 7.536608166666666,
+      "processing_ms_p95": 9.6305365,
+      "write_ms_mean": 19.491965355263154,
+      "write_ms_p95": 23.628607549999998,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.57,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.43,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 228,
+      "human_wrong_count": 0,
+      "human_missed_count": 172,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 42.16437833714721,
+      "human_correct_drop_from_pre_pp": 43.00000000000001
+    },
+    {
+      "id": "P01-4",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰1结束后",
+      "frames": 85,
+      "span_s": 5.2477306,
+      "point_frames": 1700,
+      "program_valid_rate": 0.9970588235294118,
+      "all_markers_valid_frame_rate": 0.9411764705882353,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1695,
+      "invalid_point_frames": 5,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 5,
+      "longest_observed_loss_s": 0.32692574500000005,
+      "host_read_fps": 16.0069192576311,
+      "candidate_count_mean": 19.988235294117647,
+      "candidate_count_p95": 20.0,
+      "candidate_above_reference_frame_rate": 0.047058823529411764,
+      "candidate_below_reference_frame_rate": 0.058823529411764705,
+      "valid_displacement_mean_px": 2.126022242810242,
+      "preprocess_ms_mean": 0.9499442000000001,
+      "preprocess_ms_p95": 1.3536253999999999,
+      "tracking_ms_mean": 6.780814835294119,
+      "tracking_ms_p95": 8.4090578,
+      "processing_ms_mean": 7.730759035294118,
+      "processing_ms_p95": 9.359440199999998,
+      "write_ms_mean": 19.13058948235294,
+      "write_ms_p95": 22.916248,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": -1.4450127877237873,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "P01-5",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "全段",
+      "frames": 358,
+      "span_s": 22.68875077,
+      "point_frames": 7160,
+      "program_valid_rate": 0.6755586592178771,
+      "all_markers_valid_frame_rate": 0.36312849162011174,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 4837,
+      "invalid_point_frames": 2323,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 228,
+      "longest_observed_loss_s": 14.496225444,
+      "host_read_fps": 15.734669732105308,
+      "candidate_count_mean": 14.089385474860336,
+      "candidate_count_p95": 22.0,
+      "candidate_above_reference_frame_rate": 0.2541899441340782,
+      "candidate_below_reference_frame_rate": 0.6368715083798883,
+      "valid_displacement_mean_px": 2.3015511970122695,
+      "preprocess_ms_mean": 0.9139291927374301,
+      "preprocess_ms_p95": 1.09146125,
+      "tracking_ms_mean": 6.6027658575418995,
+      "tracking_ms_p95": 8.5406843,
+      "processing_ms_mean": 7.5166950502793295,
+      "processing_ms_p95": 9.469996799999997,
+      "write_ms_mean": 19.35620549162011,
+      "write_ms_p95": 23.7484705,
+      "human_sampled_point_frames": 600,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 600,
+      "human_correct_tracking_rate": 0.6683333333333333,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.33166666666666667,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 401,
+      "human_wrong_count": 0,
+      "human_missed_count": 199,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0
+    },
+    {
+      "id": "P01-5",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰前",
+      "frames": 36,
+      "span_s": 2.208581466,
+      "point_frames": 720,
+      "program_valid_rate": 0.9958333333333333,
+      "all_markers_valid_frame_rate": 0.9444444444444444,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 717,
+      "invalid_point_frames": 3,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 2,
+      "longest_observed_loss_s": 0.06401182000000016,
+      "host_read_fps": 15.847275972748745,
+      "candidate_count_mean": 20.36111111111111,
+      "candidate_count_p95": 21.0,
+      "candidate_above_reference_frame_rate": 0.4444444444444444,
+      "candidate_below_reference_frame_rate": 0.05555555555555555,
+      "valid_displacement_mean_px": 2.0239790455430158,
+      "preprocess_ms_mean": 0.9440415277777778,
+      "preprocess_ms_p95": 1.16422025,
+      "tracking_ms_mean": 6.736255000000001,
+      "tracking_ms_p95": 8.6510875,
+      "processing_ms_mean": 7.680296527777778,
+      "processing_ms_p95": 9.56929775,
+      "write_ms_mean": 18.960953083333337,
+      "write_ms_p95": 22.79996675,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 0.0,
+      "human_correct_drop_from_pre_pp": 0.0
+    },
+    {
+      "id": "P01-5",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰1",
+      "frames": 228,
+      "span_s": 14.431540824,
+      "point_frames": 4560,
+      "program_valid_rate": 0.49122807017543857,
+      "all_markers_valid_frame_rate": 0.008771929824561403,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 2240,
+      "invalid_point_frames": 2320,
+      "loss_episode_count": 1,
+      "longest_invalid_frames": 226,
+      "longest_observed_loss_s": 14.368041417,
+      "host_read_fps": 15.72943615434975,
+      "candidate_count_mean": 10.236842105263158,
+      "candidate_count_p95": 18.0,
+      "candidate_above_reference_frame_rate": 0.008771929824561403,
+      "candidate_below_reference_frame_rate": 0.9912280701754386,
+      "valid_displacement_mean_px": 2.545599323595388,
+      "preprocess_ms_mean": 0.9146164605263157,
+      "preprocess_ms_p95": 1.1031792999999996,
+      "tracking_ms_mean": 6.447220605263158,
+      "tracking_ms_p95": 8.444889749999998,
+      "processing_ms_mean": 7.361837065789473,
+      "processing_ms_p95": 9.41041245,
+      "write_ms_mean": 19.756112232456136,
+      "write_ms_p95": 24.193524849999996,
+      "human_sampled_point_frames": 400,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 400,
+      "human_correct_tracking_rate": 0.5025,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.4975,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 201,
+      "human_wrong_count": 0,
+      "human_missed_count": 199,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": 50.46052631578948,
+      "human_correct_drop_from_pre_pp": 49.75000000000001
+    },
+    {
+      "id": "P01-5",
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰1结束后",
+      "frames": 94,
+      "span_s": 5.920437051,
+      "point_frames": 1880,
+      "program_valid_rate": 1.0,
+      "all_markers_valid_frame_rate": 1.0,
+      "no_markers_valid_frame_rate": 0.0,
+      "valid_point_frames": 1880,
+      "invalid_point_frames": 0,
+      "loss_episode_count": 0,
+      "longest_invalid_frames": 0,
+      "longest_observed_loss_s": 0.0,
+      "host_read_fps": 15.708299775654517,
+      "candidate_count_mean": 21.03191489361702,
+      "candidate_count_p95": 22.0,
+      "candidate_above_reference_frame_rate": 0.776595744680851,
+      "candidate_below_reference_frame_rate": 0.0,
+      "valid_displacement_mean_px": 2.1166317443831564,
+      "preprocess_ms_mean": 0.900729819148936,
+      "preprocess_ms_p95": 1.0543064500000001,
+      "tracking_ms_mean": 6.928922329787233,
+      "tracking_ms_p95": 8.567487,
+      "processing_ms_mean": 7.829652148936169,
+      "processing_ms_p95": 9.432038649999999,
+      "write_ms_mean": 18.537592191489356,
+      "write_ms_p95": 21.98858985,
+      "human_sampled_point_frames": 100,
+      "human_pending": 0,
+      "human_eligible_visible_point_frames": 100,
+      "human_correct_tracking_rate": 1.0,
+      "human_wrong_tracking_rate": 0.0,
+      "human_missed_tracking_rate": 0.0,
+      "human_correct_among_judged_visible_valid_outputs": 1.0,
+      "human_excluded_or_pending_rate": 0.0,
+      "human_invisible_but_program_valid_rate": null,
+      "human_correct_count": 100,
+      "human_wrong_count": 0,
+      "human_missed_count": 0,
+      "human_invisible_count": 0,
+      "human_unsure_count": 0,
+      "program_valid_drop_from_pre_pp": -0.4166666666666652,
+      "human_correct_drop_from_pre_pp": 0.0
+    }
+  ],
+  "groups": [
+    {
+      "group": "B01",
+      "split": "all",
+      "scope": "全段",
+      "recordings": 3,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 3,
+          "mean": 1.0,
+          "sample_sd": 0.0
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 3,
+          "mean": 1.0,
+          "sample_sd": 0.0
+        },
+        "human_correct_tracking_rate": {
+          "n": 3,
+          "mean": 1.0,
+          "sample_sd": 0.0
+        },
+        "human_wrong_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "tracking_ms_mean": {
+          "n": 3,
+          "mean": 5.010823293856313,
+          "sample_sd": 0.2071231900500805
+        },
+        "processing_ms_mean": {
+          "n": 3,
+          "mean": 5.797382431638403,
+          "sample_sd": 0.24467889015473315
+        },
+        "host_read_fps": {
+          "n": 3,
+          "mean": 17.08594727715435,
+          "sample_sd": 0.14602662147250492
+        }
+      },
+      "human_counts": {
+        "correct": 600,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 600
+    },
+    {
+      "group": "DS01",
+      "split": "all",
+      "scope": "全段",
+      "recordings": 5,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 5,
+          "mean": 0.8976330231375474,
+          "sample_sd": 0.008532968571905032
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 5,
+          "mean": 0.33846686796234365,
+          "sample_sd": 0.015947514569413426
+        },
+        "human_correct_tracking_rate": {
+          "n": 5,
+          "mean": 0.8963333333333333,
+          "sample_sd": 0.007011894655987558
+        },
+        "human_wrong_tracking_rate": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 5,
+          "mean": 0.10366666666666666,
+          "sample_sd": 0.0070118946559875415
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "tracking_ms_mean": {
+          "n": 5,
+          "mean": 5.065853950494691,
+          "sample_sd": 0.160333631074109
+        },
+        "processing_ms_mean": {
+          "n": 5,
+          "mean": 5.902610835738012,
+          "sample_sd": 0.17366085068259984
+        },
+        "host_read_fps": {
+          "n": 5,
+          "mean": 17.12081282451009,
+          "sample_sd": 0.24390809298620694
+        }
+      },
+      "human_counts": {
+        "correct": 2689,
+        "wrong": 0,
+        "missed": 311,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 3000
+    },
+    {
+      "group": "DS01",
+      "split": "all",
+      "scope": "干扰前",
+      "recordings": 5,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 5,
+          "mean": 0.9972565901934323,
+          "sample_sd": 0.0020428098978988187
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 5,
+          "mean": 0.9583481781376518,
+          "sample_sd": 0.025257356854991093
+        },
+        "human_correct_tracking_rate": {
+          "n": 5,
+          "mean": 1.0,
+          "sample_sd": 0.0
+        },
+        "human_wrong_tracking_rate": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "tracking_ms_mean": {
+          "n": 5,
+          "mean": 5.697571448978858,
+          "sample_sd": 0.17447876569522733
+        },
+        "processing_ms_mean": {
+          "n": 5,
+          "mean": 6.541078566730545,
+          "sample_sd": 0.1815775019594463
+        },
+        "host_read_fps": {
+          "n": 5,
+          "mean": 17.118599599552937,
+          "sample_sd": 0.33271052077585234
+        }
+      },
+      "human_counts": {
+        "correct": 500,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 500
+    },
+    {
+      "group": "DS01",
+      "split": "all",
+      "scope": "干扰1",
+      "recordings": 5,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 5,
+          "mean": 0.8426215048037164,
+          "sample_sd": 0.016408870337379203
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 5,
+          "mean": 0.0005390835579514825,
+          "sample_sd": 0.0012054274811319622
+        },
+        "human_correct_tracking_rate": {
+          "n": 5,
+          "mean": 0.8469999999999999,
+          "sample_sd": 0.012298373876248846
+        },
+        "human_wrong_tracking_rate": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 5,
+          "mean": 0.153,
+          "sample_sd": 0.012298373876248846
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 15.3,
+          "sample_sd": 1.2298373876248845
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 15.463508538971578,
+          "sample_sd": 1.5932616821109407
+        },
+        "tracking_ms_mean": {
+          "n": 5,
+          "mean": 4.909003735996082,
+          "sample_sd": 0.20276322611073416
+        },
+        "processing_ms_mean": {
+          "n": 5,
+          "mean": 5.746921077588359,
+          "sample_sd": 0.22476456672904213
+        },
+        "host_read_fps": {
+          "n": 5,
+          "mean": 17.08110317278864,
+          "sample_sd": 0.2931156821409569
+        }
+      },
+      "human_counts": {
+        "correct": 1694,
+        "wrong": 0,
+        "missed": 306,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 2000
+    },
+    {
+      "group": "DS01",
+      "split": "all",
+      "scope": "干扰1结束后",
+      "recordings": 5,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 5,
+          "mean": 0.9966430545115899,
+          "sample_sd": 0.0015815955639770687
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 5,
+          "mean": 0.9461961417082678,
+          "sample_sd": 0.02199772336597778
+        },
+        "human_correct_tracking_rate": {
+          "n": 5,
+          "mean": 0.99,
+          "sample_sd": 0.010000000000000009
+        },
+        "human_wrong_tracking_rate": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 5,
+          "mean": 0.01,
+          "sample_sd": 0.01
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 1.0000000000000009,
+          "sample_sd": 1.0000000000000009
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 0.06135356818425475,
+          "sample_sd": 0.14778192328881629
+        },
+        "tracking_ms_mean": {
+          "n": 5,
+          "mean": 5.057016712305153,
+          "sample_sd": 0.16964720588280527
+        },
+        "processing_ms_mean": {
+          "n": 5,
+          "mean": 5.884650339880625,
+          "sample_sd": 0.1600198569573172
+        },
+        "host_read_fps": {
+          "n": 5,
+          "mean": 17.27641267911518,
+          "sample_sd": 0.25062506422559194
+        }
+      },
+      "human_counts": {
+        "correct": 495,
+        "wrong": 0,
+        "missed": 5,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 500
+    },
+    {
+      "group": "DS01",
+      "split": "development",
+      "scope": "全段",
+      "recordings": 2,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 2,
+          "mean": 0.8960063065533315,
+          "sample_sd": 0.009688545614447958
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 2,
+          "mean": 0.34113655058952563,
+          "sample_sd": 0.02787129141638777
+        },
+        "human_correct_tracking_rate": {
+          "n": 2,
+          "mean": 0.8941666666666667,
+          "sample_sd": 0.008249579113843088
+        },
+        "human_wrong_tracking_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 2,
+          "mean": 0.10583333333333333,
+          "sample_sd": 0.008249579113843048
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "tracking_ms_mean": {
+          "n": 2,
+          "mean": 5.213353972035234,
+          "sample_sd": 0.046763755268077044
+        },
+        "processing_ms_mean": {
+          "n": 2,
+          "mean": 6.04046671852036,
+          "sample_sd": 0.04831148329762384
+        },
+        "host_read_fps": {
+          "n": 2,
+          "mean": 17.146796881573213,
+          "sample_sd": 0.08542832689719088
+        }
+      },
+      "human_counts": {
+        "correct": 1073,
+        "wrong": 0,
+        "missed": 127,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 1200
+    },
+    {
+      "group": "DS01",
+      "split": "development",
+      "scope": "干扰前",
+      "recordings": 2,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 2,
+          "mean": 0.9975555555555555,
+          "sample_sd": 0.002042752923427841
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 2,
+          "mean": 0.9566666666666667,
+          "sample_sd": 0.03299831645537219
+        },
+        "human_correct_tracking_rate": {
+          "n": 2,
+          "mean": 1.0,
+          "sample_sd": 0.0
+        },
+        "human_wrong_tracking_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "tracking_ms_mean": {
+          "n": 2,
+          "mean": 5.765948361111111,
+          "sample_sd": 0.0413807923603687
+        },
+        "processing_ms_mean": {
+          "n": 2,
+          "mean": 6.6025361461111105,
+          "sample_sd": 0.03315485654026518
+        },
+        "host_read_fps": {
+          "n": 2,
+          "mean": 16.923416052817217,
+          "sample_sd": 0.06866716127199929
+        }
+      },
+      "human_counts": {
+        "correct": 200,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 200
+    },
+    {
+      "group": "DS01",
+      "split": "development",
+      "scope": "干扰1",
+      "recordings": 2,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 2,
+          "mean": 0.8393284352925496,
+          "sample_sd": 0.020694630189764196
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_correct_tracking_rate": {
+          "n": 2,
+          "mean": 0.84375,
+          "sample_sd": 0.015909902576697294
+        },
+        "human_wrong_tracking_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 2,
+          "mean": 0.15625,
+          "sample_sd": 0.015909902576697336
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 15.625,
+          "sample_sd": 1.5909902576697306
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 15.82271202630059,
+          "sample_sd": 2.273738311319204
+        },
+        "tracking_ms_mean": {
+          "n": 2,
+          "mean": 5.0692260840830325,
+          "sample_sd": 0.0017430422712035357
+        },
+        "processing_ms_mean": {
+          "n": 2,
+          "mean": 5.8954797534402905,
+          "sample_sd": 0.004039510775665149
+        },
+        "host_read_fps": {
+          "n": 2,
+          "mean": 17.151899426947573,
+          "sample_sd": 0.19975244008618928
+        }
+      },
+      "human_counts": {
+        "correct": 675,
+        "wrong": 0,
+        "missed": 125,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 800
+    },
+    {
+      "group": "DS01",
+      "split": "development",
+      "scope": "干扰1结束后",
+      "recordings": 2,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 2,
+          "mean": 0.9963089330024815,
+          "sample_sd": 0.002938967390787762
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 2,
+          "mean": 0.9454094292803971,
+          "sample_sd": 0.031582933154734115
+        },
+        "human_correct_tracking_rate": {
+          "n": 2,
+          "mean": 0.99,
+          "sample_sd": 0.014142135623730963
+        },
+        "human_wrong_tracking_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 2,
+          "mean": 0.01,
+          "sample_sd": 0.01414213562373095
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 1.0000000000000009,
+          "sample_sd": 1.4142135623730963
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 0.1246622553074117,
+          "sample_sd": 0.08962144673599212
+        },
+        "tracking_ms_mean": {
+          "n": 2,
+          "mean": 5.185458184811829,
+          "sample_sd": 0.14164806854737813
+        },
+        "processing_ms_mean": {
+          "n": 2,
+          "mean": 6.007117427419354,
+          "sample_sd": 0.13635836903948148
+        },
+        "host_read_fps": {
+          "n": 2,
+          "mean": 17.367106716035927,
+          "sample_sd": 0.34731483278399616
+        }
+      },
+      "human_counts": {
+        "correct": 198,
+        "wrong": 0,
+        "missed": 2,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 200
+    },
+    {
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "全段",
+      "recordings": 3,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 3,
+          "mean": 0.898717500860358,
+          "sample_sd": 0.009709727210089213
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 3,
+          "mean": 0.33668707954422245,
+          "sample_sd": 0.010409770589446551
+        },
+        "human_correct_tracking_rate": {
+          "n": 3,
+          "mean": 0.8977777777777778,
+          "sample_sd": 0.00751541625470483
+        },
+        "human_wrong_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 3,
+          "mean": 0.10222222222222223,
+          "sample_sd": 0.007515416254704823
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "tracking_ms_mean": {
+          "n": 3,
+          "mean": 4.967520602800995,
+          "sample_sd": 0.11857442745379855
+        },
+        "processing_ms_mean": {
+          "n": 3,
+          "mean": 5.810706913883114,
+          "sample_sd": 0.1657571769614606
+        },
+        "host_read_fps": {
+          "n": 3,
+          "mean": 17.10349011980134,
+          "sample_sd": 0.337946786877772
+        }
+      },
+      "human_counts": {
+        "correct": 1616,
+        "wrong": 0,
+        "missed": 184,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 1800
+    },
+    {
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰前",
+      "recordings": 3,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 3,
+          "mean": 0.9970572799520169,
+          "sample_sd": 0.002471994672035346
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 3,
+          "mean": 0.9594691857849753,
+          "sample_sd": 0.026957582200768607
+        },
+        "human_correct_tracking_rate": {
+          "n": 3,
+          "mean": 1.0,
+          "sample_sd": 0.0
+        },
+        "human_wrong_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "tracking_ms_mean": {
+          "n": 3,
+          "mean": 5.651986840890689,
+          "sample_sd": 0.22855449572105166
+        },
+        "processing_ms_mean": {
+          "n": 3,
+          "mean": 6.500106847143499,
+          "sample_sd": 0.24309689304342197
+        },
+        "host_read_fps": {
+          "n": 3,
+          "mean": 17.248721964043416,
+          "sample_sd": 0.3943863971083126
+        }
+      },
+      "human_counts": {
+        "correct": 300,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 300
+    },
+    {
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰1",
+      "recordings": 3,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 3,
+          "mean": 0.8448168844778278,
+          "sample_sd": 0.017501267024894743
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 3,
+          "mean": 0.0008984725965858042,
+          "sample_sd": 0.0015562001864949484
+        },
+        "human_correct_tracking_rate": {
+          "n": 3,
+          "mean": 0.8491666666666667,
+          "sample_sd": 0.012583057392117928
+        },
+        "human_wrong_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 3,
+          "mean": 0.15083333333333335,
+          "sample_sd": 0.012583057392117911
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 15.083333333333329,
+          "sample_sd": 1.2583057392117916
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 15.224039547418903,
+          "sample_sd": 1.5089656652831465
+        },
+        "tracking_ms_mean": {
+          "n": 3,
+          "mean": 4.802188837271449,
+          "sample_sd": 0.19859254244975874
+        },
+        "processing_ms_mean": {
+          "n": 3,
+          "mean": 5.647881960353739,
+          "sample_sd": 0.2534704357619166
+        },
+        "host_read_fps": {
+          "n": 3,
+          "mean": 17.033905670016022,
+          "sample_sd": 0.3788529682724292
+        }
+      },
+      "human_counts": {
+        "correct": 1019,
+        "wrong": 0,
+        "missed": 181,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 1200
+    },
+    {
+      "group": "DS01",
+      "split": "held_out",
+      "scope": "干扰1结束后",
+      "recordings": 3,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 3,
+          "mean": 0.9968658021843287,
+          "sample_sd": 0.0007057353771154285
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 3,
+          "mean": 0.9467206166601816,
+          "sample_sd": 0.02163393874996007
+        },
+        "human_correct_tracking_rate": {
+          "n": 3,
+          "mean": 0.9899999999999999,
+          "sample_sd": 0.010000000000000009
+        },
+        "human_wrong_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 3,
+          "mean": 0.01,
+          "sample_sd": 0.01
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 1.0000000000000009,
+          "sample_sd": 1.0000000000000009
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 0.019147776768816776,
+          "sample_sd": 0.1816122483082957
+        },
+        "tracking_ms_mean": {
+          "n": 3,
+          "mean": 4.971389063967369,
+          "sample_sd": 0.141537656355518
+        },
+        "processing_ms_mean": {
+          "n": 3,
+          "mean": 5.803005614854805,
+          "sample_sd": 0.13007277816935917
+        },
+        "host_read_fps": {
+          "n": 3,
+          "mean": 17.21594998783468,
+          "sample_sd": 0.2271630146215995
+        }
+      },
+      "human_counts": {
+        "correct": 297,
+        "wrong": 0,
+        "missed": 3,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 300
+    },
+    {
+      "group": "P01",
+      "split": "all",
+      "scope": "全段",
+      "recordings": 5,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 5,
+          "mean": 0.7298853593417333,
+          "sample_sd": 0.04225687567087571
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 5,
+          "mean": 0.3169857453313571,
+          "sample_sd": 0.1461317663201386
+        },
+        "human_correct_tracking_rate": {
+          "n": 5,
+          "mean": 0.7150000000000001,
+          "sample_sd": 0.03306139070812897
+        },
+        "human_wrong_tracking_rate": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 5,
+          "mean": 0.285,
+          "sample_sd": 0.03306139070812895
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "tracking_ms_mean": {
+          "n": 5,
+          "mean": 6.630615722140578,
+          "sample_sd": 0.21419089362643967
+        },
+        "processing_ms_mean": {
+          "n": 5,
+          "mean": 7.556023079128417,
+          "sample_sd": 0.19170330866683055
+        },
+        "host_read_fps": {
+          "n": 5,
+          "mean": 15.87126735705804,
+          "sample_sd": 0.11558381291323411
+        }
+      },
+      "human_counts": {
+        "correct": 2145,
+        "wrong": 0,
+        "missed": 855,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 3000
+    },
+    {
+      "group": "P01",
+      "split": "all",
+      "scope": "干扰前",
+      "recordings": 5,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 5,
+          "mean": 0.983031772575251,
+          "sample_sd": 0.015161906413825317
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 5,
+          "mean": 0.7628497106757977,
+          "sample_sd": 0.2722649532072128
+        },
+        "human_correct_tracking_rate": {
+          "n": 5,
+          "mean": 0.986,
+          "sample_sd": 0.019493588689617945
+        },
+        "human_wrong_tracking_rate": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 5,
+          "mean": 0.014000000000000002,
+          "sample_sd": 0.019493588689617928
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "tracking_ms_mean": {
+          "n": 5,
+          "mean": 6.472256496759039,
+          "sample_sd": 0.3585346938399971
+        },
+        "processing_ms_mean": {
+          "n": 5,
+          "mean": 7.402030600188459,
+          "sample_sd": 0.3635238818087411
+        },
+        "host_read_fps": {
+          "n": 5,
+          "mean": 15.988182530937621,
+          "sample_sd": 0.3107791252320917
+        }
+      },
+      "human_counts": {
+        "correct": 493,
+        "wrong": 0,
+        "missed": 7,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 500
+    },
+    {
+      "group": "P01",
+      "split": "all",
+      "scope": "干扰1",
+      "recordings": 5,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 5,
+          "mean": 0.574675181511583,
+          "sample_sd": 0.05503660182916195
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 5,
+          "mean": 0.03286752103131617,
+          "sample_sd": 0.05418763613344355
+        },
+        "human_correct_tracking_rate": {
+          "n": 5,
+          "mean": 0.579,
+          "sample_sd": 0.05386905419626377
+        },
+        "human_wrong_tracking_rate": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 5,
+          "mean": 0.421,
+          "sample_sd": 0.05386905419626374
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 40.7,
+          "sample_sd": 6.9403710275460115
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 5,
+          "mean": 40.835659106366776,
+          "sample_sd": 6.522715545037833
+        },
+        "tracking_ms_mean": {
+          "n": 5,
+          "mean": 6.6305810765082445,
+          "sample_sd": 0.22429693549140298
+        },
+        "processing_ms_mean": {
+          "n": 5,
+          "mean": 7.55574967052971,
+          "sample_sd": 0.2031989742934506
+        },
+        "host_read_fps": {
+          "n": 5,
+          "mean": 15.769492265915238,
+          "sample_sd": 0.10785090350113194
+        }
+      },
+      "human_counts": {
+        "correct": 1158,
+        "wrong": 0,
+        "missed": 842,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 2000
+    },
+    {
+      "group": "P01",
+      "split": "all",
+      "scope": "干扰1结束后",
+      "recordings": 5,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 5,
+          "mean": 0.9865132139812447,
+          "sample_sd": 0.026247768533961158
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 5,
+          "mean": 0.7867860187553282,
+          "sample_sd": 0.3989733559321812
+        },
+        "human_correct_tracking_rate": {
+          "n": 5,
+          "mean": 0.9879999999999999,
+          "sample_sd": 0.026832815729997503
+        },
+        "human_wrong_tracking_rate": {
+          "n": 5,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 5,
+          "mean": 0.012,
+          "sample_sd": 0.02683281572999748
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 5,
+          "mean": -0.20000000000000018,
+          "sample_sd": 1.7888543819998335
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 5,
+          "mean": -0.34814414059938237,
+          "sample_sd": 1.4338091440841167
+        },
+        "tracking_ms_mean": {
+          "n": 5,
+          "mean": 6.734338901534788,
+          "sample_sd": 0.47237423358799946
+        },
+        "processing_ms_mean": {
+          "n": 5,
+          "mean": 7.659884572353303,
+          "sample_sd": 0.44229346585976337
+        },
+        "host_read_fps": {
+          "n": 5,
+          "mean": 16.073086960166865,
+          "sample_sd": 0.3219033523428101
+        }
+      },
+      "human_counts": {
+        "correct": 494,
+        "wrong": 0,
+        "missed": 6,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 500
+    },
+    {
+      "group": "P01",
+      "split": "development",
+      "scope": "全段",
+      "recordings": 2,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 2,
+          "mean": 0.7310534013331453,
+          "sample_sd": 0.002018672595363368
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 2,
+          "mean": 0.25145749843929355,
+          "sample_sd": 0.2651917426089448
+        },
+        "human_correct_tracking_rate": {
+          "n": 2,
+          "mean": 0.7158333333333333,
+          "sample_sd": 0.0035355339059327407
+        },
+        "human_wrong_tracking_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 2,
+          "mean": 0.2841666666666667,
+          "sample_sd": 0.0035355339059327407
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "tracking_ms_mean": {
+          "n": 2,
+          "mean": 6.690604814489902,
+          "sample_sd": 0.3947671851653368
+        },
+        "processing_ms_mean": {
+          "n": 2,
+          "mean": 7.618423305858187,
+          "sample_sd": 0.33399172308283076
+        },
+        "host_read_fps": {
+          "n": 2,
+          "mean": 15.977105492641353,
+          "sample_sd": 0.06050969870406567
+        }
+      },
+      "human_counts": {
+        "correct": 859,
+        "wrong": 0,
+        "missed": 341,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 1200
+    },
+    {
+      "group": "P01",
+      "split": "development",
+      "scope": "干扰前",
+      "recordings": 2,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 2,
+          "mean": 0.9783584169453735,
+          "sample_sd": 0.026506650521067644
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 2,
+          "mean": 0.6321070234113713,
+          "sample_sd": 0.4587916908033118
+        },
+        "human_correct_tracking_rate": {
+          "n": 2,
+          "mean": 0.98,
+          "sample_sd": 0.028284271247461926
+        },
+        "human_wrong_tracking_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 2,
+          "mean": 0.02,
+          "sample_sd": 0.0282842712474619
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "tracking_ms_mean": {
+          "n": 2,
+          "mean": 6.108799047798216,
+          "sample_sd": 0.10862456107599062
+        },
+        "processing_ms_mean": {
+          "n": 2,
+          "mean": 7.047774228818282,
+          "sample_sd": 0.15138879057680033
+        },
+        "host_read_fps": {
+          "n": 2,
+          "mean": 15.81133356681634,
+          "sample_sd": 0.23069814501130795
+        }
+      },
+      "human_counts": {
+        "correct": 196,
+        "wrong": 0,
+        "missed": 4,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 200
+    },
+    {
+      "group": "P01",
+      "split": "development",
+      "scope": "干扰1",
+      "recordings": 2,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 2,
+          "mean": 0.5920937047033539,
+          "sample_sd": 0.0217734778519887
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 2,
+          "mean": 0.06886339781076622,
+          "sample_sd": 0.08593642917254413
+        },
+        "human_correct_tracking_rate": {
+          "n": 2,
+          "mean": 0.5862499999999999,
+          "sample_sd": 0.022980970388562855
+        },
+        "human_wrong_tracking_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 2,
+          "mean": 0.41375,
+          "sample_sd": 0.022980970388562776
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 39.375,
+          "sample_sd": 5.12652416360248
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 38.62647122420197,
+          "sample_sd": 4.828012837305633
+        },
+        "tracking_ms_mean": {
+          "n": 2,
+          "mean": 6.762416429174789,
+          "sample_sd": 0.3600408462841016
+        },
+        "processing_ms_mean": {
+          "n": 2,
+          "mean": 7.6876304524728845,
+          "sample_sd": 0.29972398945561285
+        },
+        "host_read_fps": {
+          "n": 2,
+          "mean": 15.881282384116103,
+          "sample_sd": 0.049290510917806285
+        }
+      },
+      "human_counts": {
+        "correct": 469,
+        "wrong": 0,
+        "missed": 331,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 800
+    },
+    {
+      "group": "P01",
+      "split": "development",
+      "scope": "干扰1结束后",
+      "recordings": 2,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 2,
+          "mean": 0.9698369565217391,
+          "sample_sd": 0.042656985169405866
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 2,
+          "mean": 0.5380434782608696,
+          "sample_sd": 0.6533051782701798
+        },
+        "human_correct_tracking_rate": {
+          "n": 2,
+          "mean": 0.97,
+          "sample_sd": 0.04242640687119289
+        },
+        "human_wrong_tracking_rate": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 2,
+          "mean": 0.03,
+          "sample_sd": 0.042426406871192854
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 1.0000000000000009,
+          "sample_sd": 1.4142135623730963
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 2,
+          "mean": 0.8521460423634386,
+          "sample_sd": 1.6150334648338225
+        },
+        "tracking_ms_mean": {
+          "n": 2,
+          "mean": 6.839828499999999,
+          "sample_sd": 0.7911586274084884
+        },
+        "processing_ms_mean": {
+          "n": 2,
+          "mean": 7.768069130434782,
+          "sample_sd": 0.7185978197687451
+        },
+        "host_read_fps": {
+          "n": 2,
+          "mean": 16.363748154824762,
+          "sample_sd": 0.29233708669396163
+        }
+      },
+      "human_counts": {
+        "correct": 194,
+        "wrong": 0,
+        "missed": 6,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 200
+    },
+    {
+      "group": "P01",
+      "split": "held_out",
+      "scope": "全段",
+      "recordings": 3,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 3,
+          "mean": 0.729106664680792,
+          "sample_sd": 0.05972416339512751
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 3,
+          "mean": 0.3606712432593994,
+          "sample_sd": 0.01972487888743702
+        },
+        "human_correct_tracking_rate": {
+          "n": 3,
+          "mean": 0.7144444444444445,
+          "sample_sd": 0.04667658624732218
+        },
+        "human_wrong_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 3,
+          "mean": 0.28555555555555556,
+          "sample_sd": 0.04667658624732215
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "tracking_ms_mean": {
+          "n": 3,
+          "mean": 6.590622993907697,
+          "sample_sd": 0.0885273625222429
+        },
+        "processing_ms_mean": {
+          "n": 3,
+          "mean": 7.514422927975239,
+          "sample_sd": 0.10599733205993146
+        },
+        "host_read_fps": {
+          "n": 3,
+          "mean": 15.8007086000025,
+          "sample_sd": 0.07886067180101891
+        }
+      },
+      "human_counts": {
+        "correct": 1286,
+        "wrong": 0,
+        "missed": 514,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 1800
+    },
+    {
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰前",
+      "recordings": 3,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 3,
+          "mean": 0.986147342995169,
+          "sample_sd": 0.008489118321396897
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 3,
+          "mean": 0.8500115021854153,
+          "sample_sd": 0.12050761217822732
+        },
+        "human_correct_tracking_rate": {
+          "n": 3,
+          "mean": 0.9899999999999999,
+          "sample_sd": 0.01732050807568879
+        },
+        "human_wrong_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 3,
+          "mean": 0.01,
+          "sample_sd": 0.017320508075688773
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "tracking_ms_mean": {
+          "n": 3,
+          "mean": 6.714561462732919,
+          "sample_sd": 0.17614126072811834
+        },
+        "processing_ms_mean": {
+          "n": 3,
+          "mean": 7.638201514435242,
+          "sample_sd": 0.20899118300500344
+        },
+        "host_read_fps": {
+          "n": 3,
+          "mean": 16.106081840351806,
+          "sample_sd": 0.3382759013777608
+        }
+      },
+      "human_counts": {
+        "correct": 297,
+        "wrong": 0,
+        "missed": 3,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 300
+    },
+    {
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰1",
+      "recordings": 3,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 3,
+          "mean": 0.5630628327170693,
+          "sample_sd": 0.07290636457777522
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 3,
+          "mean": 0.008870269845016128,
+          "sample_sd": 0.004534274818335203
+        },
+        "human_correct_tracking_rate": {
+          "n": 3,
+          "mean": 0.5741666666666666,
+          "sample_sd": 0.07383822406676192
+        },
+        "human_wrong_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 3,
+          "mean": 0.42583333333333334,
+          "sample_sd": 0.0738382240667619
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 41.583333333333336,
+          "sample_sd": 8.959399161402143
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 3,
+          "mean": 42.30845102780999,
+          "sample_sd": 8.081002228675352
+        },
+        "tracking_ms_mean": {
+          "n": 3,
+          "mean": 6.5426908413972145,
+          "sample_sd": 0.08267965100714283
+        },
+        "processing_ms_mean": {
+          "n": 3,
+          "mean": 7.46782914923426,
+          "sample_sd": 0.09313884064657352
+        },
+        "host_read_fps": {
+          "n": 3,
+          "mean": 15.694965520447996,
+          "sample_sd": 0.03493527338492833
+        }
+      },
+      "human_counts": {
+        "correct": 689,
+        "wrong": 0,
+        "missed": 511,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 1200
+    },
+    {
+      "group": "P01",
+      "split": "held_out",
+      "scope": "干扰1结束后",
+      "recordings": 3,
+      "statistics": {
+        "program_valid_rate": {
+          "n": 3,
+          "mean": 0.9976307189542485,
+          "sample_sd": 0.0021413958206014886
+        },
+        "all_markers_valid_frame_rate": {
+          "n": 3,
+          "mean": 0.9526143790849674,
+          "sample_sd": 0.04282791641202994
+        },
+        "human_correct_tracking_rate": {
+          "n": 3,
+          "mean": 1.0,
+          "sample_sd": 0.0
+        },
+        "human_wrong_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_missed_tracking_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "human_correct_drop_from_pre_pp": {
+          "n": 3,
+          "mean": -1.0000000000000009,
+          "sample_sd": 1.7320508075688787
+        },
+        "program_valid_drop_from_pre_pp": {
+          "n": 3,
+          "mean": -1.1483375959079296,
+          "sample_sd": 0.6374087423757321
+        },
+        "tracking_ms_mean": {
+          "n": 3,
+          "mean": 6.6640125025579815,
+          "sample_sd": 0.33876553437494034
+        },
+        "processing_ms_mean": {
+          "n": 3,
+          "mean": 7.587761533632317,
+          "sample_sd": 0.3369704867157928
+        },
+        "host_read_fps": {
+          "n": 3,
+          "mean": 15.879312830394932,
+          "sample_sd": 0.1539691535258281
+        }
+      },
+      "human_counts": {
+        "correct": 300,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "human_sample_point_frames": 300
+    }
+  ]
+}

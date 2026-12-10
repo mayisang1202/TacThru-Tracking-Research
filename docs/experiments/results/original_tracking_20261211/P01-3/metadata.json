@@ -1,0 +1,307 @@
+{
+  "recording_version": 1,
+  "status": "complete",
+  "committed_frames": 401,
+  "units": "pixels",
+  "coordinate_axes": "x right, y down in processed tracking image",
+  "raw_images": "lossless PNG of decoded uint8 BGR cap.read output, before preprocessing/overlays",
+  "timestamp": "host Unix and monotonic nanoseconds after cap.read; not exposure timestamps",
+  "frame_index": "frame is live-loop index; record_index is zero-based within this recording",
+  "invalid_values": "x/y hold filter state; dx/dy/magnitude empty when valid=0",
+  "candidate_id": "local per-frame index, NOT a persistent physical marker ID",
+  "timing": {
+    "processing_ms": "preprocess_ms + tracking_ms; excludes capture, UI, recording",
+    "tracking_ms": "detection + assignment + Kalman filtering",
+    "write_ms": "PNG encoding/write plus result CSV writes/flush; excludes frames.csv commit"
+  },
+  "geometry": {
+    "raw_size": [
+      640,
+      480
+    ],
+    "crop": [
+      0,
+      0,
+      640,
+      480
+    ],
+    "resize": null,
+    "rotation": "none",
+    "undistort": true,
+    "model": "rational",
+    "K": [
+      [
+        182.77210437123796,
+        0.0,
+        332.0080370540895
+      ],
+      [
+        0.0,
+        182.81124976424027,
+        255.88045556486802
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "D": [
+      1.669914712006575,
+      5.134256738320671,
+      0.0008167944538118193,
+      -0.0010827721079642784,
+      0.24063135724439494,
+      1.5847724853407146,
+      4.400142624601467,
+      0.8280684084858067,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "alpha": 0.0,
+    "new_K": [
+      [
+        133.3009516499376,
+        0.0,
+        342.7034388671752
+      ],
+      [
+        0.0,
+        172.79397473275714,
+        265.4998451550249
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "output_size": [
+      640,
+      480
+    ]
+  },
+  "config": {
+    "name": "standalone",
+    "camera_path": "/dev/video0",
+    "raw_w": 640,
+    "raw_h": 480,
+    "fps": 30,
+    "num_kpts": 20,
+    "intrinsics_path": "./intrinsics_rational.yaml",
+    "camera": {
+      "undistort": true,
+      "alpha": 0.0,
+      "crop": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "resize": null,
+      "rotation": "none",
+      "auto_exposure": null,
+      "exposure": null,
+      "brightness": null
+    },
+    "detection": {
+      "threshold": 200,
+      "threshold_mode": "tozero",
+      "polarity": "black",
+      "min_area": 30,
+      "max_area": 400,
+      "min_distance": 0.5,
+      "min_circularity": null,
+      "min_inertia_ratio": 0.1,
+      "roi": null
+    },
+    "tracking": {
+      "reference_path": "../../data/standalone/reference.npz",
+      "max_distance": 10,
+      "state_noise_std": 0.105,
+      "observation_noise_std": 0.421,
+      "sort_tolerance": 25
+    },
+    "reference": {
+      "sample_frames": 1,
+      "max_attempts": 300,
+      "match_distance": 5,
+      "max_jitter": 1.5
+    },
+    "viewer": {
+      "image_width": 960,
+      "rotation": "counterclockwise_90",
+      "arrow_scale": 4.0
+    },
+    "recording": {
+      "output_dir": "../../data/standalone/recordings"
+    }
+  },
+  "reference_metadata": {
+    "version": 1,
+    "units": "pixels",
+    "created_utc": "2026-12-01T19:54:16.111953+00:00",
+    "sensor_name": "standalone",
+    "signature": "{\"D\":[1.669914712006575,5.134256738320671,0.0008167944538118193,-0.0010827721079642784,0.24063135724439494,1.5847724853407146,4.400142624601467,0.8280684084858067,0.0,0.0,0.0,0.0,0.0,0.0],\"K\":[[182.77210437123796,0.0,332.0080370540895],[0.0,182.81124976424027,255.88045556486802],[0.0,0.0,1.0]],\"alpha\":0.0,\"crop\":[0,0,640,480],\"model\":\"rational\",\"new_K\":[[133.3009516499376,0.0,342.7034388671752],[0.0,172.79397473275714,265.4998451550249],[0.0,0.0,1.0]],\"output_size\":[640,480],\"raw_size\":[640,480],\"resize\":null,\"rotation\":\"none\",\"undistort\":true}",
+    "geometry": {
+      "raw_size": [
+        640,
+        480
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "resize": null,
+      "rotation": "none",
+      "undistort": true,
+      "model": "rational",
+      "K": [
+        [
+          182.77210437123796,
+          0.0,
+          332.0080370540895
+        ],
+        [
+          0.0,
+          182.81124976424027,
+          255.88045556486802
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "D": [
+        1.669914712006575,
+        5.134256738320671,
+        0.0008167944538118193,
+        -0.0010827721079642784,
+        0.24063135724439494,
+        1.5847724853407146,
+        4.400142624601467,
+        0.8280684084858067,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "alpha": 0.0,
+      "new_K": [
+        [
+          133.3009516499376,
+          0.0,
+          342.7034388671752
+        ],
+        [
+          0.0,
+          172.79397473275714,
+          265.4998451550249
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "output_size": [
+        640,
+        480
+      ]
+    },
+    "sample_frames": 1,
+    "jitter_measured": false,
+    "config": {
+      "name": "standalone",
+      "camera_path": "/dev/video0",
+      "raw_w": 640,
+      "raw_h": 480,
+      "fps": 30,
+      "num_kpts": 20,
+      "intrinsics_path": "./intrinsics_rational.yaml",
+      "camera": {
+        "undistort": true,
+        "alpha": 0.0,
+        "crop": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "resize": null,
+        "rotation": "none",
+        "auto_exposure": null,
+        "exposure": null,
+        "brightness": null
+      },
+      "detection": {
+        "threshold": 200,
+        "threshold_mode": "tozero",
+        "polarity": "black",
+        "min_area": 30,
+        "max_area": 400,
+        "min_distance": 0.5,
+        "min_circularity": null,
+        "min_inertia_ratio": 0.1,
+        "roi": null
+      },
+      "tracking": {
+        "reference_path": "../../data/standalone/reference.npz",
+        "max_distance": 10,
+        "state_noise_std": 0.105,
+        "observation_noise_std": 0.421,
+        "sort_tolerance": 25
+      },
+      "reference": {
+        "sample_frames": 1,
+        "max_attempts": 300,
+        "match_distance": 5,
+        "max_jitter": 1.5
+      },
+      "viewer": {
+        "image_width": 960,
+        "rotation": "counterclockwise_90",
+        "arrow_scale": 4.0
+      },
+      "recording": {
+        "output_dir": "../../data/standalone/recordings"
+      }
+    },
+    "opencv_version": "5.0.0"
+  },
+  "initial_state": "initial_tracker.npz is state BEFORE first recorded frame",
+  "configured_fps": 30.0,
+  "provenance": {
+    "git": {
+      "head": "10415d810ee6a53d87197de0bae8c635a2481854",
+      "status": "M .gitignore\n M .gitmodules\n M .pre-commit-config.yaml\n M .vscode/launch.json\n M .vscode/settings.json\n M LICENSE\n M README.md\n M TUTORIAL.md\n M cfg/camera/gopro9.yaml\n M cfg/config.yaml\n M cfg/gopro/aruco_config.yaml\n M cfg/gopro/gopro_intr_cvt.py\n M cfg/gopro/gopro_intrinsics_2_7k.json\n M cfg/gopro/gopro_intrinsics_720p.json\n M cfg/sensor/intrinsics_rational.yaml\n M cfg/sensor/none.yaml\n M cfg/sensor/tacthru.yaml\n M cfg/train/task/_template.yaml\n M cfg/train/task/hang_scissors.yaml\n M cfg/train/task/insert_cap.yaml\n M cfg/train/task/pick_bottle.yaml\n M cfg/train/task/pull_tissue.yaml\n M cfg/train/task/sort_bolt.yaml\n M cfg/train/train_tf.yaml\n M data/gripper/width_mapping.json\n M diffusion_policy/codecs/imagecodecs_numcodecs.py\n M diffusion_policy/common/checkpoint_util.py\n M diffusion_policy/common/cv2_util.py\n M diffusion_policy/common/cv_util.py\n M diffusion_policy/common/env_util.py\n M diffusion_policy/common/json_logger.py\n M diffusion_policy/common/nested_dict_util.py\n M diffusion_policy/common/normalize_util.py\n M diffusion_policy/common/pose_repr_util.py\n M diffusion_policy/common/pose_util.py\n M diffusion_policy/common/pytorch_util.py\n M diffusion_policy/common/replay_buffer.py\n M diffusion_policy/common/sampler.py\n M diffusion_policy/common/timestamp_accumulator.py\n M diffusion_policy/dataset/base_dataset.py\n M diffusion_policy/dataset/umi_dataset.py\n M diffusion_policy/env_runner/base_image_runner.py\n M diffusion_policy/env_runner/base_lowdim_runner.py\n M diffusion_policy/model/common/dict_of_tensor_mixin.py\n M diffusion_policy/model/common/lr_scheduler.py\n M diffusion_policy/model/common/module_attr_mixin.py\n M diffusion_policy/model/common/normalizer.py\n M diffusion_policy/model/common/rotation_transformer.py\n M diffusion_policy/model/common/shape_util.py\n M diffusion_policy/model/common/tensor_util.py\n M diffusion_policy/model/diffusion/conditional_unet1d.py\n M diffusion_policy/model/diffusion/conv1d_components.py\n M diffusion_policy/model/diffusion/ema_model.py\n M diffusion_policy/model/diffusion/mask_generator.py\n M diffusion_policy/model/diffusion/positional_embedding.py\n M diffusion_policy/model/diffusion/transformer_for_action_diffusion.py\n M diffusion_policy/model/diffusion/transformers_ext.py\n M diffusion_policy/model/vision/crop_randomizer.py\n M diffusion_policy/model/vision/model_getter.py\n M diffusion_policy/model/vision/timm_obs_encoder.py\n M diffusion_policy/model/vision/transformer_obs_encoder.py\n M diffusion_policy/policy/base_image_policy.py\n M diffusion_policy/policy/base_lowdim_policy.py\n M diffusion_policy/policy/diffusion_transformer_timm_policy.py\n M diffusion_policy/policy/diffusion_unet_timm_policy.py\n M diffusion_policy/shared_memory/shared_memory_queue.py\n M diffusion_policy/shared_memory/shared_memory_ring_buffer.py\n M diffusion_policy/shared_memory/shared_memory_util.py\n M diffusion_policy/shared_memory/shared_ndarray.py\n M diffusion_policy/workspace/base_workspace.py\n M diffusion_policy/workspace/plot_utils.py\n M diffusion_policy/workspace/train_diffusion_workspace.py\n M diffusion_policy/workspace/val_utils.py\n M docs/experiments/2026-12-09_L01_lighting_protocol.md\n M docs/standalone_sensor_zh.md\n M pyproject.toml\n M scripts/marker_test.py\n M scripts/show_ds.py\n M scripts/train.py\n M train_tf.sh\n M utils/cylinder_comm.py\n M utils/math_utils.py\n M utils/proc_utils.py\n M utils/sensor_ui.py\n M utils/shared.py\n?? docs/adaptive_detection_zh.md\n?? docs/experiments/2026-12-09_L01_pilot.md\n?? docs/experiments/2026-12-10_direction_adaptive_comparison.md\n?? docs/experiments/2026-12-10_direction_pilot.md\n?? docs/experiments/2026-12-10_dynamic_shadow_protocol.md\n?? docs/experiments/assets/2026-12-10_DS01_A_horizontal.jpg\n?? docs/experiments/assets/2026-12-10_DS01_B_vertical_center.jpg\n?? docs/experiments/assets/2026-12-10_DS01_C_vertical_left.jpg\n?? docs/experiments/assets/2026-12-10_DS01_D_vertical_right.jpg\n?? docs/experiments/assets/DS01_camera_controls_20261210_214502.txt\n?? docs/experiments/assets/L01_camera_controls_20261209_222944.txt\n?? docs/experiments/assets/shadow_camera_controls_20261210_011641.txt\n?? docs/experiments/results/DS01/\n?? docs/experiments/results/L01_pilot_20261209/\n?? docs/experiments/results/direction_adaptive_20261210_b31_c5/\n?? docs/experiments/results/direction_pilot_20261210/\n?? scripts/compare_adaptive_recording.py\n?? tests/test_sensor_adaptive_detection.py\n?? utils/sensor_adaptive_detection.py"
+    },
+    "source_sha256": {
+      "scripts/sensor_live.py": "5bc6f1e1cf5b58395265a8f7d1f9af990eb4bd62a09fb07338e6c4bead313003",
+      "utils/proc_utils.py": "e167ecfea9c3d4c5410c2ed96d2f99fc1b8513b370a788b0664a361a227e3684",
+      "utils/sensor_io.py": "d64821311e387075c9aca1ac640b97866c011c3c1b0dbf4d3bd4e158d6c5db14",
+      "utils/sensor_reference.py": "60cf695781f6d7d2075537e1cc0a9cf2606dbac2301595f3b751bb4f3536a519",
+      "utils/sensor_ui.py": "37b8d4c9c7d75ca11b971ec92787b1109eb64265a3191d99758564e148af3a70",
+      "utils/sensor_recording.py": "2ee8b9a65489530372e6fa56dafb4735cd80aeef023e2e3050001cec891d5ac9"
+    },
+    "versions": {
+      "python": "3.10.22",
+      "opencv": "5.0.0",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "slow_image_writes": 0,
+  "closed_utc": "2026-12-10T14:16:53.430235+00:00"
+}

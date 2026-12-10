@@ -1,0 +1,162 @@
+{
+  "recording": "20261210T141232_421600Z",
+  "purpose": "Replay consistency diagnostics, not tracking accuracy evaluation",
+  "validity_matches_all_frames": true,
+  "strict_tolerance_px": 0.0001,
+  "differences": [
+    {
+      "check": "Replay positions differ at 290",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.002749091796886205
+    },
+    {
+      "check": "Replay candidates differ at 290",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.012447197265601062
+    },
+    {
+      "check": "Replay positions differ at 291",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0021341503906455728
+    },
+    {
+      "check": "Replay positions differ at 292",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0016495019531248545
+    },
+    {
+      "check": "Replay positions differ at 293",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.001285849609359957
+    },
+    {
+      "check": "Replay positions differ at 294",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0010110156250107138
+    },
+    {
+      "check": "Replay positions differ at 295",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.000796972656246453
+    },
+    {
+      "check": "Replay positions differ at 296",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0006083691406502112
+    },
+    {
+      "check": "Replay positions differ at 297",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0004819335937327196
+    },
+    {
+      "check": "Replay positions differ at 298",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0003947656250034015
+    },
+    {
+      "check": "Replay positions differ at 299",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.000303574218776248
+    },
+    {
+      "check": "Replay positions differ at 300",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00024218750002091838
+    },
+    {
+      "check": "Replay positions differ at 301",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00021834960938349468
+    },
+    {
+      "check": "Replay positions differ at 302",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0001499804687341566
+    },
+    {
+      "check": "Replay positions differ at 303",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00011830078125285581
+    },
+    {
+      "check": "Replay positions differ at 330",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.002754736328142826
+    },
+    {
+      "check": "Replay candidates differ at 330",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.012452646484348406
+    },
+    {
+      "check": "Replay positions differ at 331",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.002139335937499709
+    },
+    {
+      "check": "Replay positions differ at 332",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0016596679687381766
+    },
+    {
+      "check": "Replay positions differ at 333",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0012680664062258984
+    },
+    {
+      "check": "Replay positions differ at 334",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0010068066406461185
+    },
+    {
+      "check": "Replay positions differ at 335",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0007622558593993745
+    },
+    {
+      "check": "Replay positions differ at 336",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0005832324218886242
+    },
+    {
+      "check": "Replay positions differ at 337",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00044882812500190994
+    },
+    {
+      "check": "Replay positions differ at 338",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00036581054689577286
+    },
+    {
+      "check": "Replay positions differ at 339",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.0002726171874769534
+    },
+    {
+      "check": "Replay positions differ at 340",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00021580078123406565
+    },
+    {
+      "check": "Replay positions differ at 341",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00015542968748150088
+    },
+    {
+      "check": "Replay positions differ at 342",
+      "shape_equal": true,
+      "max_absolute_difference_px": 0.00011274414060835625
+    }
+  ],
+  "current_source_matches_snapshot": {
+    "scripts/sensor_live.py": true,
+    "utils/proc_utils.py": true,
+    "utils/sensor_io.py": true,
+    "utils/sensor_reference.py": true,
+    "utils/sensor_ui.py": true,
+    "utils/sensor_recording.py": true
+  },
+  "note": "Original tolerance and source code unchanged. Cause not established."
+}

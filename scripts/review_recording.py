@@ -125,6 +125,7 @@ def main():
     parser.add_argument('--per-phase', type=int, help='各阶段随机抽帧数，首次默认 10')
     parser.add_argument('--seed', type=int, help='随机种子，首次默认 42')
     parser.add_argument('--frames', help='手选 record_index，例如 5,20,100；结果只代表这些帧')
+    parser.add_argument('--phase-spec', type=Path, help='已核对的图像边界 JSON；按时间分层抽样，默认 5/20/5')
     parser.add_argument('--start-seconds', type=float, help='排除开头指定秒数；首次默认 0')
     parser.add_argument('--port', type=int, default=8765, help='本机端口；0 自动选择空闲端口')
     parser.add_argument('--prepare-only', action='store_true', help='只创建/验证抽帧计划并更新报告，不启动网页')
@@ -143,7 +144,8 @@ def main():
             raise ValueError('该核对目录已由另一个进程打开；请先关闭原进程')
         print('正在检查记录完整性和加载抽帧计划……', flush=True)
         session = ReviewSession(recording, output, per_phase=args.per_phase, seed=args.seed,
-                                frames=frames, start_seconds=args.start_seconds)
+                                frames=frames, start_seconds=args.start_seconds,
+                                phase_spec=json.loads(args.phase_spec.read_text(encoding='utf-8')) if args.phase_spec else None)
         print(f"抽取 {len(session.state['plan']['selected'])} 帧，共 {len(session.rows())} 个点帧。输出：{output}", flush=True)
         if args.prepare_only:
             print((output / 'report.txt').read_text(encoding='utf-8'))
