@@ -7,11 +7,13 @@ button,select{font:inherit;padding:8px 12px;margin:3px;border:1px solid #98aabd;
 button:disabled{opacity:.4;cursor:default}button.active{outline:3px solid #246bc4}.toolbar,.card{background:white;padding:12px;border-radius:10px;margin:12px 0}
 .images{display:grid;grid-template-columns:1fr 1fr;gap:14px}.viewport{overflow:auto;max-height:65vh;background:#101820}canvas{display:block}
 #markers{display:flex;flex-wrap:wrap}#markers button{min-width:88px;font-size:14px}.correct{background:#d9f3df}.wrong{background:#ffdbdb}.missed{background:#ffe7bd}.invisible{background:#dce1eb}.unsure{background:#e9ddf5}
+#saveStatus{position:sticky;top:0;z-index:2;background:#eef6ff;padding:10px;min-height:1.5em;white-space:pre-wrap}#saveStatus.error{background:#ffe5e5;color:#a51d1d}#current.center-mode{cursor:crosshair}
 #message{color:#ad2626;white-space:pre-wrap}#report{white-space:pre-wrap;line-height:1.7}p{line-height:1.6}.small{font-size:14px;color:#526477}#progress{font-weight:bold}
 @media(max-width:900px){.images{grid-template-columns:1fr}}
 </style>
 <h1>Marker 人工核对</h1>
 <p>先根据参考图确认物理点身份，再判断当前输出。绿色为程序有效，红色为空心的无效保持位置，黄色框表示选中点。显示使用追踪坐标系。</p>
+<p id="methodInfo"></p>
 <p id="phaseBasis" class="small"></p>
 <div id="message" role="alert"></div><div id="progress" aria-live="polite">加载中……</div>
 <div class="toolbar">
@@ -22,49 +24,62 @@ button:disabled{opacity:.4;cursor:default}button.active{outline:3px solid #246bc
 <label>缩放 <select id="zoom"><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></label>
 <div id="frameInfo" class="small"></div></div>
 <div class="images"><div><b>固定参考图（原有编号）</b><div class="viewport"><canvas id="reference"></canvas></div></div>
-<div><b>当前帧（点击位置或下方编号选择点）</b><div class="viewport"><canvas id="current"></canvas></div></div></div>
-<div class="card"><div id="selection"></div><div id="markers"></div>
+<div><b>当前帧（选点模式选编号；标中心模式点击真实黑点中心）</b><div id="saveStatus" role="status" aria-live="polite">加载中……</div><div class="viewport"><canvas id="current"></canvas></div></div></div>
+<div class="card"><label><input id="centerMode" type="checkbox">标真实中心（锁定当前编号）</label><button id="clearCenter">清除当前中心</button><p class="small">先分类，再在右图点击该编号对应的真实黑点中心。青色十字是人工中心。可放大到 200%～300%，或隐藏追踪编号后点击；像素距离始终按原处理图像计算。</p><div id="selection"></div><div id="markers"></div>
 <button data-label="correct">1 正确</button><button data-label="wrong">2 跟错 / 明显偏位</button>
 <button data-label="missed">3 可见但漏跟踪</button><button data-label="invisible">4 不可见</button>
 <button data-label="unsure">5 待确认</button><button id="clear">清除当前判断</button>
-<p class="small">valid=0 且真实点可见时选“漏跟踪”；valid=1 且真实点可见时选“正确”或“跟错”。看不清真实位置选“不可见”，身份难以确定选“待确认”。每次点击自动保存，并选中本帧下一个未标点。没有默认正确或批量确认。</p>
+<p class="small">valid=0 且真实点可见时选“漏跟踪”；valid=1 且真实点可见时选“正确”或“跟错”。看不清真实位置选“不可见”，身份难以确定选“待确认”。每次判断和中心点击均自动保存；要求中心时，先留在当前点，标完中心再转到下一个点。没有默认正确或批量确认。</p>
 <p class="small">快捷键：1～5 分类，Enter 下一个未核对点，左右箭头切换抽样帧，[ / ] 查看相邻原始帧。上下文帧只供回看，不计入抽样统计。</p></div>
 <div class="card"><h2>自动量化报告</h2><p id="reportPath" class="small"></p><pre id="report"></pre></div>
 <script>
 let data, sample=0, displayed=0, marker=0, busy=false, refImage, currentImage, generation=0;
 const $=id=>document.getElementById(id), labels={correct:'正确',wrong:'跟错',missed:'漏跟踪',invisible:'不可见',unsure:'待确认'};
-async function api(path, body){const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const value=await r.json();if(!r.ok)throw Error(value.error);return value;}
-function error(e){$('message').textContent=e.message||String(e);}
+async function request(path,options={}){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetch(path,{...options,signal:controller.signal});const text=await r.text();if(!r.ok){let message=text;try{message=JSON.parse(text).error||text;}catch{}throw Error(`请求失败（${r.status}）：${message}`);}return text;}catch(e){if(e.name==='AbortError')throw Error('保存/读取超时。请检查终端中的核对程序是否仍在运行，再重试。');if(e instanceof TypeError)throw Error('连接不到核对服务。请重新运行本段命令，并打开终端新打印的完整网址。');throw e;}finally{clearTimeout(timer);}}
+async function api(path,body){return JSON.parse(await request(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}));}
+function status(message,failed=false){$('saveStatus').textContent=message;$('saveStatus').className=failed?'error':'';}
+function error(e){const message=e.message||String(e);$('message').textContent=message;status(message,true);}
+function syncCenterMode(){const key=selected()+':'+marker;$('centerMode').checked=!!data.state.require_centers&&['correct','wrong','missed'].includes(data.state.labels[key])&&!data.state.centers[key];}
 function selected(){return data.state.plan.selected[sample];}
+function needsReview(i,j){const key=i+':'+j,l=data.state.labels[key];return !l||(data.state.require_centers&&['correct','wrong','missed'].includes(l)&&!data.state.centers[key]);}
+function advanceMarker(){for(let o=1;o<=data.markers;o++){const j=(marker+o)%data.markers;if(needsReview(selected(),j)){marker=j;break;}}syncCenterMode();}
 function image(path){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('图像加载失败，请检查终端输出'));im.src=path;});}
 function draw(canvas, im, points, reference=false){
  const z=Number($('zoom').value);canvas.width=im.width*z;canvas.height=im.height*z;const c=canvas.getContext('2d');c.scale(z,z);c.drawImage(im,0,0);
  points.forEach((p,j)=>{const x=Number(p[0]),y=Number(p[1]);if(!reference&&$('overlay').checked){const valid=data.tracks[displayed*data.markers+j].valid==='1';c.strokeStyle=valid?'#00ef77':'#ff4545';c.lineWidth=1.5;c.beginPath();c.arc(x,y,5,0,2*Math.PI);c.stroke();c.font='14px sans-serif';c.lineWidth=3;c.strokeStyle='#000';c.strokeText(j,x+7,y-5);c.fillStyle=valid?'#00ef77':'#ff4545';c.fillText(j,x+7,y-5);}if(j===marker&&(reference||$('overlay').checked)){c.strokeStyle='#ffe135';c.lineWidth=2;c.strokeRect(x-10,y-10,20,20);}});
+ if(!reference){points.forEach((p,j)=>{const center=data.state.centers[displayed+':'+j];if(!center)return;const [x,y]=center;c.strokeStyle='#00cfee';c.lineWidth=1.5;c.beginPath();c.moveTo(x-4,y);c.lineTo(x+4,y);c.moveTo(x,y-4);c.lineTo(x,y+4);c.stroke();});}
 }
 function render(){
  const i=selected(), context=displayed!==i, keys=data.state.labels, reviewed=Object.keys(keys).length,total=data.state.plan.selected.length*data.markers;
  const spec=data.state.plan.visual_phase_spec;
  $('phaseBasis').textContent=spec?`按图像边界分段：开始帧 ${spec.start_index}，结束帧 ${spec.end_index}（从 0 编号；结束帧属于干扰后）。${spec.definition}`:'按录制时的按键事件分段。';
- $('progress').textContent=`已核对 ${reviewed} / ${total} 个点帧 · ${reviewed===total?'已完成，报告已自动保存':'进度自动保存，可退出后继续'}`;
+ $('methodInfo').textContent='核对对象：'+(data.state.prediction_source?data.state.prediction_source.method+'（新算法输出，独立标注）':'原录制输出');
+ $('progress').textContent=`已分类 ${reviewed} / ${total} 个点帧 · 已标中心 ${Object.keys(data.state.centers).length} · ${data.report.review_complete?'已完成，报告已自动保存':'进度自动保存，可退出后继续'}`;
  $('samples').value=sample;$('prev').disabled=busy||sample===0;$('next').disabled=busy||sample===data.state.plan.selected.length-1;
  $('back').disabled=busy||displayed===0;$('forward').disabled=busy||displayed===data.frames.length-1;
  $('frameInfo').textContent=`${context?'上下文回看（不能标注）':'抽样帧'}：record_index ${displayed}，${Number(data.frames[displayed].elapsed_s).toFixed(3)} 秒，${data.state.plan.phase_by_frame[displayed]}`;
- const valid=data.tracks[i*data.markers+marker].valid==='1';
+ const track=data.tracks[i*data.markers+marker],valid=track.valid==='1',center=data.state.centers[i+':'+marker];
  $('selection').textContent=`选中编号 ${marker} · 程序 ${valid?'有效':'无效（位置仅为保持值）'} · 人工：${labels[keys[i+':'+marker]]||'未核对'}`;
- $('markers').replaceChildren();for(let j=0;j<data.markers;j++){const b=document.createElement('button');const label=keys[i+':'+j];b.textContent=`${j} ${labels[label]||'未核对'}`;b.className=(label||'')+(j===marker?' active':'');b.onclick=()=>{marker=j;render();};$('markers').append(b);}
+ if(center){const distance=Math.hypot(Number(track.x_px)-center[0],Number(track.y_px)-center[1]);$('selection').textContent+=` · 人工中心 (${center[0].toFixed(2)}, ${center[1].toFixed(2)}) · ${valid?'定位误差':'保持位置距离（不计定位误差）'} ${distance.toFixed(3)} px`;}
+ $('current').className=$('centerMode').checked?'center-mode':'';
+ $('centerMode').disabled=busy||context;$('clearCenter').disabled=busy||context||!center;
+ $('markers').replaceChildren();for(let j=0;j<data.markers;j++){const b=document.createElement('button');const label=keys[i+':'+j];b.textContent=`${j} ${labels[label]||'未核对'}${data.state.centers[i+':'+j]?' ✓中心':''}`;b.disabled=busy;b.className=(label||'')+(j===marker?' active':'');b.onclick=()=>{marker=j;syncCenterMode();status($('centerMode').checked?`编号 ${marker} 已分类，请点击右图的真实中心。`:`已选择编号 ${marker}，请先分类。`);render();};$('markers').append(b);}
  document.querySelectorAll('[data-label]').forEach(b=>{const l=b.dataset.label;b.disabled=busy||context||(valid?l==='missed':['correct','wrong'].includes(l));});$('clear').disabled=busy||context;
  if(refImage)draw($('reference'),refImage,data.reference,true);
  if(currentImage)draw($('current'),currentImage,data.tracks.slice(displayed*data.markers,(displayed+1)*data.markers).map(r=>[r.x_px,r.y_px]));
 }
 async function show(){const g=++generation;busy=true;currentImage=null;render();const c=$('current').getContext('2d');c.clearRect(0,0,$('current').width,$('current').height);try{const im=await image('image?index='+displayed);if(g!==generation)return;currentImage=im;}catch(e){error(e);}finally{if(g===generation){busy=false;render();}}}
-async function report(){const response=await fetch('report');$('report').textContent=await response.text();}
-async function choose(label){if(busy||displayed!==selected())return;busy=true;render();try{const r=await api('label',{frame:selected(),marker,label});data.state.labels=r.labels;data.report=r.report;$('message').textContent='';if(label!==null){for(let offset=1;offset<=data.markers;offset++){const j=(marker+offset)%data.markers;if(!data.state.labels[selected()+':'+j]){marker=j;break;}}}await report();}catch(e){error(e);}finally{busy=false;render();}}
-function navigate(pos){if(busy)return;sample=Math.max(0,Math.min(data.state.plan.selected.length-1,pos));displayed=selected();marker=0;show();}
-function pending(){if(busy)return;for(let o=0;o<data.state.plan.selected.length;o++){const s=(sample+o)%data.state.plan.selected.length,i=data.state.plan.selected[s];for(let j=0;j<data.markers;j++){if(!data.state.labels[i+':'+j]){sample=s;displayed=i;marker=j;show();return;}}}$('message').textContent='全部抽样点已核对；可检查待确认项，或查看下方最终报告。';}
+async function report(){$('report').textContent=await request('report');}
+async function choose(label){if(busy||displayed!==selected())return;busy=true;status('正在保存分类……');render();try{const r=await api('label',{frame:selected(),marker,label});data.state.labels=r.labels;data.state.centers=r.centers;data.report=r.report;$('message').textContent='';if(label!==null){if(needsReview(selected(),marker)){$('centerMode').checked=true;}else advanceMarker();}status($('centerMode').checked?`分类已保存。请在右图点击编号 ${marker} 的真实黑点中心。`:'分类已保存。');await report();}catch(e){error(e);}finally{busy=false;render();}}
+async function saveCenter(center){if(busy){status('上一次操作正在保存，请稍候再点击。');return;}if(displayed!==selected()){status('当前是上下文回看帧，请先点击“回到抽样帧”。',true);return;}const frame=selected(),point=marker;if(center!==null&&!['correct','wrong','missed'].includes(data.state.labels[frame+':'+point])){status(`请先把编号 ${point} 分类为正确、跟错或可见但漏跟踪，再点中心。`,true);return;}busy=true;status(`正在保存帧 ${frame}、编号 ${point} 的中心……`);render();try{const r=await api('center',{frame,marker:point,center});data.state.labels=r.labels;data.state.centers=r.centers;data.report=r.report;$('message').textContent='';if(center!==null){advanceMarker();status(`已保存帧 ${frame}、编号 ${point} 的中心 (${center[0].toFixed(2)}, ${center[1].toFixed(2)})。当前选中编号 ${marker}。`);}else{syncCenterMode();status(`编号 ${point} 的中心已清除，可以重新点击。`);}await report();}catch(e){error(e);}finally{busy=false;render();}}
+
+function navigate(pos){if(busy)return;sample=Math.max(0,Math.min(data.state.plan.selected.length-1,pos));displayed=selected();marker=0;syncCenterMode();show();}
+function pending(){if(busy)return;for(let o=0;o<data.state.plan.selected.length;o++){const s=(sample+o)%data.state.plan.selected.length,i=data.state.plan.selected[s];for(let j=0;j<data.markers;j++){if(needsReview(i,j)){sample=s;displayed=i;marker=j;$('centerMode').checked=!!data.state.labels[i+':'+j];show();return;}}}$('message').textContent='所需分类和中心均已完成；可检查待确认项，或查看下方最终报告。';}
 $('prev').onclick=()=>navigate(sample-1);$('next').onclick=()=>navigate(sample+1);$('samples').onchange=e=>navigate(Number(e.target.value));$('pending').onclick=pending;
 $('back').onclick=()=>{if(!busy&&displayed>0){displayed--;show();}};$('forward').onclick=()=>{if(!busy&&displayed<data.frames.length-1){displayed++;show();}};$('return').onclick=()=>{if(!busy){displayed=selected();show();}};
+$('centerMode').onchange=()=>{status($('centerMode').checked?`标中心模式：点击右图，为选中的编号 ${marker} 保存真实中心。`:'选编号模式：点击图像只会选择编号，不保存中心。');render();};$('clearCenter').onclick=()=>saveCenter(null);
 $('overlay').onchange=render;$('zoom').onchange=render;$('clear').onclick=()=>choose(null);document.querySelectorAll('[data-label]').forEach(b=>b.onclick=()=>choose(b.dataset.label));
-for(const name of ['reference','current'])$(name).onclick=e=>{if(busy)return;const rect=$(name).getBoundingClientRect(),z=Number($('zoom').value);const x=(e.clientX-rect.left)/z,y=(e.clientY-rect.top)/z;const pts=name==='reference'?data.reference:data.tracks.slice(displayed*data.markers,(displayed+1)*data.markers).map(r=>[Number(r.x_px),Number(r.y_px)]);let best=Infinity;pts.forEach((p,j)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<best){best=d;marker=j;}});render();};
+for(const name of ['reference','current'])$(name).onclick=e=>{if(busy){status('正在加载或保存，请稍候再点击。');return;}const rect=$(name).getBoundingClientRect(),z=Number($('zoom').value);const x=(e.clientX-rect.left)*$(name).width/rect.width/z,y=(e.clientY-rect.top)*$(name).height/rect.height/z;if(name==='current'&&$('centerMode').checked){return saveCenter([x,y]);}const pts=name==='reference'?data.reference:data.tracks.slice(displayed*data.markers,(displayed+1)*data.markers).map(r=>[Number(r.x_px),Number(r.y_px)]);let best=Infinity;pts.forEach((p,j)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<best){best=d;marker=j;}});syncCenterMode();status($('centerMode').checked?`已选中编号 ${marker}，请再点击右图的真实中心。`:`已选中编号 ${marker}；这次是选择编号，请先分类再标中心。`);render();};
 document.onkeydown=e=>{if(!data||busy||['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))return;const l=['correct','wrong','missed','invisible','unsure'][Number(e.key)-1];if(l){e.preventDefault();const b=document.querySelector(`[data-label="${l}"]`);if(!b.disabled)choose(l);}else if(e.key==='ArrowLeft'){e.preventDefault();navigate(sample-1);}else if(e.key==='ArrowRight'){e.preventDefault();navigate(sample+1);}else if(e.key==='Enter'){e.preventDefault();pending();}else if(e.key==='[')$('back').click();else if(e.key===']')$('forward').click();};
-(async()=>{try{data=await api('state');data.state.plan.selected.forEach((i,s)=>{const option=document.createElement('option');option.value=s;option.textContent=`${s+1}/${data.state.plan.selected.length} · 帧 ${i} · ${data.state.plan.phase_by_frame[i]}`;$('samples').append(option);});$('reportPath').textContent='自动保存目录：'+data.output+'（annotations.json / annotations.csv / report.json / report.txt）';if(data.has_reference_image)refImage=await image('image');else{$('message').textContent='记录缺少参考预览。左侧仅显示参考点位置，请谨慎核对物理编号。';const c=document.createElement('canvas');c.width=data.frames.length?data.reference.reduce((m,p)=>Math.max(m,p[0]+30),640):640;c.height=480;const ctx=c.getContext('2d');ctx.fillStyle='#172635';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='white';data.reference.forEach((p,j)=>ctx.fillText(j,p[0],p[1]));refImage=await image(c.toDataURL());}displayed=selected();await show();await report();}catch(e){error(e);}})();
+(async()=>{try{data=await api('state');data.state.plan.selected.forEach((i,s)=>{const option=document.createElement('option');option.value=s;option.textContent=`${s+1}/${data.state.plan.selected.length} · 帧 ${i} · ${data.state.plan.phase_by_frame[i]}`;$('samples').append(option);});$('reportPath').textContent='自动保存目录：'+data.output+'（annotations.json / annotations.csv / report.json / report.txt）';if(data.has_reference_image)refImage=await image('image');else{$('message').textContent='记录缺少参考预览。左侧仅显示参考点位置，请谨慎核对物理编号。';const c=document.createElement('canvas');c.width=data.frames.length?data.reference.reduce((m,p)=>Math.max(m,p[0]+30),640):640;c.height=480;const ctx=c.getContext('2d');ctx.fillStyle='#172635';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='white';data.reference.forEach((p,j)=>ctx.fillText(j,p[0],p[1]));refImage=await image(c.toDataURL());}displayed=selected();syncCenterMode();await show();await report();status($('centerMode').checked?`已恢复进度：编号 ${marker} 已分类，请点击右图真实中心。`:'已连接核对服务，请先选择编号并分类。');}catch(e){error(e);}})();
 </script></html>

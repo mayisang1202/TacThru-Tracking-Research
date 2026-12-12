@@ -98,7 +98,7 @@ def handler_for(session, images, token):
         def do_POST(self):
             try:
                 route, _ = self.route()
-                if route != 'label':
+                if route not in ('label', 'center'):
                     raise ValueError('未知请求')
                 origin = self.headers.get('Origin')
                 if origin and origin != f"http://{self.headers.get('Host')}":
@@ -109,10 +109,14 @@ def handler_for(session, images, token):
                 body = json.loads(self.rfile.read(length))
                 if type(body.get('frame')) is not int or type(body.get('marker')) is not int:
                     raise ValueError('帧和点编号必须为整数')
-                if body.get('label') is not None and not isinstance(body['label'], str):
-                    raise ValueError('标签必须是字符串')
-                session.annotate(body['frame'], body['marker'], body.get('label'))
-                self.reply(200, {'labels': session.state['labels'], 'report': session.report()})
+                if route == 'label':
+                    if body.get('label') is not None and not isinstance(body['label'], str):
+                        raise ValueError('标签必须是字符串')
+                    session.annotate(body['frame'], body['marker'], body.get('label'))
+                else:
+                    session.annotate_center(body['frame'], body['marker'], body['center'])
+                self.reply(200, {'labels': session.state['labels'], 'centers': session.state['centers'],
+                                 'report': session.report()})
             except (OSError, ValueError, KeyError, TypeError) as error:
                 self.reply(400, {'error': str(error)})
     return Handler
@@ -122,6 +126,9 @@ def main():
     parser = argparse.ArgumentParser(description='抽帧人工核对：本机浏览器显示，自动保存和输出量化报告')
     parser.add_argument('recording', type=Path)
     parser.add_argument('--output', type=Path, help='核对目录；默认在录像旁建立同名 _review 目录')
+    parser.add_argument('--predictions', type=Path, help='算法比较目录下的 adaptive/ 或 baseline/，读取其中 tracks.csv')
+    parser.add_argument('--sample-plan', type=Path, help='原 annotations.json；只复制抽样计划，不复制判断或中心')
+    parser.add_argument('--require-centers', action='store_true', default=None, help='所有可见抽样点标完中心才算整体完成')
     parser.add_argument('--per-phase', type=int, help='各阶段随机抽帧数，首次默认 10')
     parser.add_argument('--seed', type=int, help='随机种子，首次默认 42')
     parser.add_argument('--frames', help='手选 record_index，例如 5,20,100；结果只代表这些帧')
@@ -131,9 +138,17 @@ def main():
     parser.add_argument('--prepare-only', action='store_true', help='只创建/验证抽帧计划并更新报告，不启动网页')
     args = parser.parse_args()
     recording = args.recording.resolve()
-    output = args.output.resolve() if args.output else recording.with_name(recording.name + '_review')
+    suffix = '_review_' + args.predictions.resolve().name if args.predictions else '_review'
+    output = args.output.resolve() if args.output else recording.with_name(recording.name + suffix)
     if output == recording or output.is_relative_to(recording):
         parser.error('核对输出必须位于原记录目录之外')
+    if args.predictions:
+        old = recording.with_name(recording.name + '_review')
+        protected = [old, args.predictions.resolve().parent]
+        if args.sample_plan:
+            protected.append(args.sample_plan.resolve().parent)
+        if any(output == p or output.is_relative_to(p) for p in protected):
+            parser.error('新标注必须与原标注、算法结果分开保存')
     frames = [int(part.strip()) for part in args.frames.split(',')] if args.frames is not None else None
     output.mkdir(parents=True, exist_ok=True)
     import fcntl
@@ -145,7 +160,9 @@ def main():
         print('正在检查记录完整性和加载抽帧计划……', flush=True)
         session = ReviewSession(recording, output, per_phase=args.per_phase, seed=args.seed,
                                 frames=frames, start_seconds=args.start_seconds,
-                                phase_spec=json.loads(args.phase_spec.read_text(encoding='utf-8')) if args.phase_spec else None)
+                                phase_spec=json.loads(args.phase_spec.read_text(encoding='utf-8')) if args.phase_spec else None,
+                                predictions=args.predictions, sample_plan=args.sample_plan,
+                                require_centers=args.require_centers)
         print(f"抽取 {len(session.state['plan']['selected'])} 帧，共 {len(session.rows())} 个点帧。输出：{output}", flush=True)
         if args.prepare_only:
             print((output / 'report.txt').read_text(encoding='utf-8'))

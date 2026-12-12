@@ -1,4 +1,5 @@
 import hashlib
+import csv
 import json
 import threading
 import unittest
@@ -29,6 +30,81 @@ class ReviewTests(unittest.TestCase):
         recorder.close()
         self.recording = recorder.path
         self.output = self.fixture.folder / 'review'
+
+    def test_centers_distance_denominators_resume_and_completion(self):
+        session = ReviewSession(self.recording, self.output, frames=[0, 4], require_centers=True)
+        for i in (0, 4):
+            for j in range(20):
+                session.annotate(i, j, 'invisible')
+        session.annotate(0, 0, 'wrong')
+        session.annotate(0, 1, 'correct')
+        session.annotate(4, 0, 'missed')
+        self.assertEqual(session.report()['status'], 'complete')
+        self.assertFalse(session.report()['review_complete'])
+        row = session.tracks[0]
+        center = [float(row['x_px']) + 3, float(row['y_px']) + 4]
+        session.annotate_center(0, 0, center)
+        row = session.tracks[1]
+        session.annotate_center(0, 1, [float(row['x_px']), float(row['y_px'])])
+        session.annotate_center(4, 0, center)
+        loc = session.report()['localization']['sample_overall']
+        self.assertEqual(loc['centered_points'], 3)
+        self.assertEqual(loc['invalid_with_center'], 1)
+        self.assertEqual(loc['current_valid']['count'], 2)
+        self.assertAlmostEqual(loc['current_valid']['mean_px'], 2.5)
+        self.assertAlmostEqual(loc['current_valid']['rmse_px'], np.sqrt(12.5))
+        self.assertTrue(session.report()['review_complete'])
+        rows = session.rows()
+        self.assertEqual(rows[0]['error_dx_px'], -3)
+        self.assertEqual(rows[0]['error_dy_px'], -4)
+        self.assertIsNone(rows[20]['error_px'])
+        self.assertIsNotNone(rows[20]['invalid_held_distance_px'])
+        resumed = ReviewSession(self.recording, self.output)
+        self.assertEqual(resumed.state, session.state)
+        resumed.annotate_center(0, 0, None)
+        self.assertFalse(resumed.report()['review_complete'])
+        resumed.annotate(4, 0, 'unsure')
+        self.assertNotIn('4:0', resumed.state['centers'])
+        for bad in ([float('nan'), 1], [-1, 1], [640, 0], [True, 2], [1], 'bad'):
+            with self.assertRaises(ValueError):
+                resumed.annotate_center(0, 0, bad)
+        with self.assertRaises(ValueError):
+            resumed.annotate_center(4, 0, [10, 10])
+        with self.assertRaises(ValueError):
+            resumed.annotate_center(1, 0, [10, 10])
+
+    def test_derived_outputs_reuse_exact_plan_but_preserve_original_labels(self):
+        from scripts.compare_adaptive_recording import compare_recording
+        original = ReviewSession(self.recording, self.output, frames=[0, 4, 8])
+        original.annotate(0, 0, 'correct')
+        hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in self.output.iterdir()}
+        comparison = self.fixture.folder / 'comparison'
+        compare_recording(self.recording, comparison, repeats=1)
+        predictions = comparison / 'adaptive'
+        output = self.fixture.folder / 'new_review'
+        session = ReviewSession(self.recording, output, predictions=predictions,
+                                sample_plan=original.state_path, require_centers=True)
+        self.assertEqual(session.state['plan'], original.state['plan'])
+        self.assertEqual(session.state['labels'], {})
+        self.assertEqual(session.state['centers'], {})
+        with (predictions / 'tracks.csv').open() as stream:
+            self.assertEqual(session.tracks, list(csv.DictReader(stream)))
+        self.assertEqual(session.prediction_source['method'], 'adaptive')
+        self.assertNotEqual(session.state['fingerprint'], original.state['fingerprint'])
+        session.annotate(0, 0, 'correct')
+        session.annotate_center(0, 0, [40., 35.])
+        resumed = ReviewSession(self.recording, output, predictions=predictions, sample_plan=original.state_path)
+        self.assertEqual(resumed.state, session.state)
+        self.assertEqual(hashes, {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in self.output.iterdir()})
+        with self.assertRaises(ValueError):
+            ReviewSession(self.recording, self.output, predictions=predictions)
+        with self.assertRaises(ValueError):
+            ReviewSession(self.recording, output)
+        tracks_path = predictions / 'tracks.csv'
+        text = tracks_path.read_text()
+        tracks_path.write_text(text.replace('0,0,', '999,0,', 1))
+        with self.assertRaisesRegex(ValueError, '不合法'):
+            ReviewSession(self.recording, output, predictions=predictions)
 
     def test_phase_sampling_determinism_and_resume(self):
         first = ReviewSession(self.recording, self.output, per_phase=2, seed=1)
@@ -165,6 +241,14 @@ class ReviewTests(unittest.TestCase):
                           headers={'Content-Type': 'application/json'})
         with urlopen(request) as response:
             self.assertEqual(json.load(response)['labels']['0:0'], 'correct')
+        with urlopen(Request(base+'center', data=json.dumps({'frame': 0, 'marker': 0, 'center': [40., 35.]}).encode())) as response:
+            payload = json.load(response)
+            self.assertEqual(payload['centers']['0:0'], [40., 35.])
+            self.assertEqual(payload['report']['localization']['sample_overall']['current_valid']['count'], 1)
+        for body in ({'frame': 1, 'marker': 0, 'center': [1, 2]},
+                     {'frame': 0, 'marker': 0, 'center': [-1, 2]}):
+            with self.assertRaises(HTTPError):
+                urlopen(Request(base+'center', data=json.dumps(body).encode()))
         for body in ({'frame': 1, 'marker': 0, 'label': 'correct'}, {'frame': 0, 'marker': 0, 'label': 'bad'}):
             with self.assertRaises(HTTPError):
                 urlopen(Request(base+'label', data=json.dumps(body).encode()))

@@ -1,0 +1,1945 @@
+{
+  "status": "complete",
+  "recording": "/home/mayisang/projects/TacThruSensor/data/standalone/recordings/20261210T141437_674068Z",
+  "prediction_source": {
+    "method": "adaptive",
+    "directory": "/home/mayisang/projects/TacThruSensor/docs/experiments/results/adaptive_development_20261211_b31_c5/P01-2/adaptive",
+    "tracks_sha256": "d0bc7067e9518f93f027bb362847c86336f15f794b1773856b2f600f715fe3f3",
+    "comparison_sha256": "6d8825de76220f0e454ac56cd9d0d6d497f703303650eda6e358dc1058b9b3e1"
+  },
+  "center_status": "complete",
+  "review_complete": true,
+  "localization": {
+    "sample_overall": {
+      "visible_labeled_points": 600,
+      "centered_points": 600,
+      "pending_centers": 0,
+      "invalid_with_center": 2,
+      "current_valid": {
+        "count": 598,
+        "mean_px": 0.6804808753658622,
+        "rmse_px": 0.7873072464871456,
+        "median_px": 0.606083703477834,
+        "p95_px": 1.4130813382770389,
+        "max_px": 3.0375057088647064
+      },
+      "paired_both_valid": {
+        "current": {
+          "count": 431,
+          "mean_px": 0.7236315702551228,
+          "rmse_px": 0.8197149591857066,
+          "median_px": 0.6743283491521949,
+          "p95_px": 1.5270333691627962,
+          "max_px": 2.0099252704179444
+        },
+        "original_recorded": {
+          "count": 431,
+          "mean_px": 0.687448226354318,
+          "rmse_px": 0.7793319209603329,
+          "median_px": 0.637920732908538,
+          "p95_px": 1.4246496502949837,
+          "max_px": 2.0088838664103297
+        }
+      }
+    },
+    "by_phase": {
+      "干扰前": {
+        "visible_labeled_points": 100,
+        "centered_points": 100,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 100,
+          "mean_px": 0.6767308969314039,
+          "rmse_px": 0.761480329304601,
+          "median_px": 0.6780125556470483,
+          "p95_px": 1.2927679018504041,
+          "max_px": 1.7712697726771633
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 96,
+            "mean_px": 0.6897852487161288,
+            "rmse_px": 0.7734089083047051,
+            "median_px": 0.6895481448819913,
+            "p95_px": 1.3005303200243679,
+            "max_px": 1.7712697726771633
+          },
+          "original_recorded": {
+            "count": 96,
+            "mean_px": 0.6591720621626113,
+            "rmse_px": 0.7375958902043883,
+            "median_px": 0.6307815004928509,
+            "p95_px": 1.2613900126000075,
+            "max_px": 1.5752312671021553
+          }
+        }
+      },
+      "干扰1": {
+        "visible_labeled_points": 400,
+        "centered_points": 400,
+        "pending_centers": 0,
+        "invalid_with_center": 2,
+        "current_valid": {
+          "count": 398,
+          "mean_px": 0.6605600760617474,
+          "rmse_px": 0.7680428014104945,
+          "median_px": 0.5853377589999468,
+          "p95_px": 1.3662305227393607,
+          "max_px": 3.0375057088647064
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 241,
+            "mean_px": 0.7141553927108918,
+            "rmse_px": 0.8041180651126201,
+            "median_px": 0.6620863704504856,
+            "p95_px": 1.4021081514751712,
+            "max_px": 1.8828853716297302
+          },
+          "original_recorded": {
+            "count": 241,
+            "mean_px": 0.677057548227353,
+            "rmse_px": 0.7601028826109206,
+            "median_px": 0.637920732908538,
+            "p95_px": 1.3645189941766527,
+            "max_px": 1.7720398958484602
+          }
+        }
+      },
+      "干扰1结束后": {
+        "visible_labeled_points": 100,
+        "centered_points": 100,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 100,
+          "mean_px": 0.7635156350306974,
+          "rmse_px": 0.8826696278924558,
+          "median_px": 0.6740329990937673,
+          "p95_px": 1.6649598834062258,
+          "max_px": 2.0099252704179444
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 94,
+            "mean_px": 0.7824933325519638,
+            "rmse_px": 0.9012252610335459,
+            "median_px": 0.7155145249602561,
+            "p95_px": 1.680835734352837,
+            "max_px": 2.0099252704179444
+          },
+          "original_recorded": {
+            "count": 94,
+            "mean_px": 0.7429659411522163,
+            "rmse_px": 0.8648178587001853,
+            "median_px": 0.6424997610219816,
+            "p95_px": 1.6258384306586544,
+            "max_px": 2.0088838664103297
+          }
+        }
+      }
+    },
+    "by_marker": {
+      "0": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.5000063587066471,
+          "rmse_px": 0.5647262398151254,
+          "median_px": 0.47239536142069166,
+          "p95_px": 0.9395081691810357,
+          "max_px": 1.2996312565963648
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 30,
+            "mean_px": 0.5000063587066471,
+            "rmse_px": 0.5647262398151254,
+            "median_px": 0.47239536142069166,
+            "p95_px": 0.9395081691810357,
+            "max_px": 1.2996312565963648
+          },
+          "original_recorded": {
+            "count": 30,
+            "mean_px": 0.49273518431416624,
+            "rmse_px": 0.5508322118017864,
+            "median_px": 0.46668281802253697,
+            "p95_px": 0.9100408142612547,
+            "max_px": 1.222284087791092
+          }
+        }
+      },
+      "1": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.49056835916970015,
+          "rmse_px": 0.5429861113024398,
+          "median_px": 0.42817036194687774,
+          "p95_px": 0.887651795593356,
+          "max_px": 0.9403715956530867
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 30,
+            "mean_px": 0.49056835916970015,
+            "rmse_px": 0.5429861113024398,
+            "median_px": 0.42817036194687774,
+            "p95_px": 0.887651795593356,
+            "max_px": 0.9403715956530867
+          },
+          "original_recorded": {
+            "count": 30,
+            "mean_px": 0.4839653358013071,
+            "rmse_px": 0.5292754152500906,
+            "median_px": 0.4466647382964649,
+            "p95_px": 0.8422833203563025,
+            "max_px": 0.904463761530567
+          }
+        }
+      },
+      "2": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.7225519978281436,
+          "rmse_px": 0.7852268430856589,
+          "median_px": 0.6992620169847216,
+          "p95_px": 1.1012154566905363,
+          "max_px": 1.5755655102726969
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 30,
+            "mean_px": 0.7225519978281436,
+            "rmse_px": 0.7852268430856589,
+            "median_px": 0.6992620169847216,
+            "p95_px": 1.1012154566905363,
+            "max_px": 1.5755655102726969
+          },
+          "original_recorded": {
+            "count": 30,
+            "mean_px": 0.6906635334148892,
+            "rmse_px": 0.7551216138727408,
+            "median_px": 0.6485079805997332,
+            "p95_px": 1.0448297825043025,
+            "max_px": 1.5702400067531064
+          }
+        }
+      },
+      "3": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 1.2118501383686293,
+          "rmse_px": 1.2626286027887679,
+          "median_px": 1.2090711483574386,
+          "p95_px": 1.791843183433604,
+          "max_px": 1.9273515406517043
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 30,
+            "mean_px": 1.2118501383686293,
+            "rmse_px": 1.2626286027887679,
+            "median_px": 1.2090711483574386,
+            "p95_px": 1.791843183433604,
+            "max_px": 1.9273515406517043
+          },
+          "original_recorded": {
+            "count": 30,
+            "mean_px": 1.1350141580175217,
+            "rmse_px": 1.190595741199602,
+            "median_px": 1.1308112222784066,
+            "p95_px": 1.6911223447018566,
+            "max_px": 2.0088838664103297
+          }
+        }
+      },
+      "4": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.7115050034727004,
+          "rmse_px": 0.7623564124290709,
+          "median_px": 0.7215793469262479,
+          "p95_px": 1.182861762415629,
+          "max_px": 1.4302047866412917
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 30,
+            "mean_px": 0.7115050034727004,
+            "rmse_px": 0.7623564124290709,
+            "median_px": 0.7215793469262479,
+            "p95_px": 1.182861762415629,
+            "max_px": 1.4302047866412917
+          },
+          "original_recorded": {
+            "count": 30,
+            "mean_px": 0.6810655870855753,
+            "rmse_px": 0.7376597808909715,
+            "median_px": 0.6408612527665694,
+            "p95_px": 1.157098652488305,
+            "max_px": 1.4022532445227434
+          }
+        }
+      },
+      "5": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.8044713365702972,
+          "rmse_px": 0.8563905087676211,
+          "median_px": 0.8099436996787217,
+          "p95_px": 1.2163778118651887,
+          "max_px": 1.3685135446160845
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 30,
+            "mean_px": 0.8044713365702972,
+            "rmse_px": 0.8563905087676211,
+            "median_px": 0.8099436996787217,
+            "p95_px": 1.2163778118651887,
+            "max_px": 1.3685135446160845
+          },
+          "original_recorded": {
+            "count": 30,
+            "mean_px": 0.7319532836333138,
+            "rmse_px": 0.7876893295947653,
+            "median_px": 0.7273112491069986,
+            "p95_px": 1.1156574738879732,
+            "max_px": 1.3635416204321638
+          }
+        }
+      },
+      "6": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 1.2619391120222794,
+          "rmse_px": 1.3396493216412906,
+          "median_px": 1.2313057890790904,
+          "p95_px": 1.7336262752893663,
+          "max_px": 3.0375057088647064
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 28,
+            "mean_px": 1.2094306650118696,
+            "rmse_px": 1.2492607439536405,
+            "median_px": 1.2313057890790904,
+            "p95_px": 1.6600514949788354,
+            "max_px": 1.791972757413747
+          },
+          "original_recorded": {
+            "count": 28,
+            "mean_px": 1.1054944730519043,
+            "rmse_px": 1.1585758535721373,
+            "median_px": 1.0629736525404867,
+            "p95_px": 1.665310976756509,
+            "max_px": 1.7680098864319738
+          }
+        }
+      },
+      "7": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.960329518972353,
+          "rmse_px": 1.0360577125628816,
+          "median_px": 0.956029628032901,
+          "p95_px": 1.6033167290752688,
+          "max_px": 1.7712697726771633
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 22,
+            "mean_px": 0.9990275546320126,
+            "rmse_px": 1.075100667660669,
+            "median_px": 0.956029628032901,
+            "p95_px": 1.6312793883679897,
+            "max_px": 1.7712697726771633
+          },
+          "original_recorded": {
+            "count": 22,
+            "mean_px": 0.9608984114423776,
+            "rmse_px": 1.0401424885455444,
+            "median_px": 0.8893802698012154,
+            "p95_px": 1.5548297992874183,
+            "max_px": 1.6866887209824941
+          }
+        }
+      },
+      "8": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.5653018365720027,
+          "rmse_px": 0.6428457134531567,
+          "median_px": 0.5058379244071167,
+          "p95_px": 0.9331590513732038,
+          "max_px": 1.7152334114038283
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 25,
+            "mean_px": 0.5616474177264936,
+            "rmse_px": 0.6422071720997106,
+            "median_px": 0.4967966975696908,
+            "p95_px": 0.9566641276736539,
+            "max_px": 1.7152334114038283
+          },
+          "original_recorded": {
+            "count": 25,
+            "mean_px": 0.5247278970156648,
+            "rmse_px": 0.607446312031943,
+            "median_px": 0.477433492536957,
+            "p95_px": 1.0204501823383312,
+            "max_px": 1.6088726454983646
+          }
+        }
+      },
+      "9": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.45224288783205957,
+          "rmse_px": 0.49684633223821556,
+          "median_px": 0.4292398526209493,
+          "p95_px": 0.7770776695226331,
+          "max_px": 1.006016877619458
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 30,
+            "mean_px": 0.45224288783205957,
+            "rmse_px": 0.49684633223821556,
+            "median_px": 0.4292398526209493,
+            "p95_px": 0.7770776695226331,
+            "max_px": 1.006016877619458
+          },
+          "original_recorded": {
+            "count": 30,
+            "mean_px": 0.4307787806865397,
+            "rmse_px": 0.47037042542493024,
+            "median_px": 0.3857753679896938,
+            "p95_px": 0.7452941657017721,
+            "max_px": 0.9584078116363358
+          }
+        }
+      },
+      "10": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.6033730834782083,
+          "rmse_px": 0.6535029032175216,
+          "median_px": 0.6537025009836706,
+          "p95_px": 0.8593131038485478,
+          "max_px": 1.2853229168082494
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 25,
+            "mean_px": 0.6063454279805285,
+            "rmse_px": 0.6550256269235837,
+            "median_px": 0.6453186315168555,
+            "p95_px": 0.8591399789656413,
+            "max_px": 1.2853229168082494
+          },
+          "original_recorded": {
+            "count": 25,
+            "mean_px": 0.5835971845769469,
+            "rmse_px": 0.6344318662482279,
+            "median_px": 0.5973504510408865,
+            "p95_px": 0.9250740525736895,
+            "max_px": 1.3442188057995454
+          }
+        }
+      },
+      "11": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.7051759523505363,
+          "rmse_px": 0.806725303888864,
+          "median_px": 0.6528388464434133,
+          "p95_px": 1.3398824041948183,
+          "max_px": 2.0099252704179444
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 10,
+            "mean_px": 1.043016479065637,
+            "rmse_px": 1.1175544261171912,
+            "median_px": 0.9599949200316242,
+            "p95_px": 1.7523360181250278,
+            "max_px": 2.0099252704179444
+          },
+          "original_recorded": {
+            "count": 10,
+            "mean_px": 0.9839164338429276,
+            "rmse_px": 1.0508919947355846,
+            "median_px": 0.9244781947268396,
+            "p95_px": 1.6483434931753134,
+            "max_px": 1.8279710523243085
+          }
+        }
+      },
+      "12": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.9169434711261997,
+          "rmse_px": 1.004838802889296,
+          "median_px": 0.9178738081307913,
+          "p95_px": 1.6932714818864143,
+          "max_px": 1.7947253284910523
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 13,
+            "mean_px": 0.9824157023514389,
+            "rmse_px": 1.0569901732203844,
+            "median_px": 0.9881192971272592,
+            "p95_px": 1.6596973626558056,
+            "max_px": 1.7939938395782424
+          },
+          "original_recorded": {
+            "count": 13,
+            "mean_px": 0.9824584838003516,
+            "rmse_px": 1.048078668176959,
+            "median_px": 0.9232943133956814,
+            "p95_px": 1.62485017929683,
+            "max_px": 1.7528378021697566
+          }
+        }
+      },
+      "13": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.6899283225413708,
+          "rmse_px": 0.8317250534554279,
+          "median_px": 0.5823577437926866,
+          "p95_px": 1.3575219338360052,
+          "max_px": 2.073190635164599
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 14,
+            "mean_px": 0.5058584826724666,
+            "rmse_px": 0.5628317697453938,
+            "median_px": 0.5139125765824862,
+            "p95_px": 0.8874072600812414,
+            "max_px": 0.92793272898429
+          },
+          "original_recorded": {
+            "count": 14,
+            "mean_px": 0.4566623569239359,
+            "rmse_px": 0.49422787146744923,
+            "median_px": 0.4236766376246457,
+            "p95_px": 0.7693291858403415,
+            "max_px": 0.8039687078627327
+          }
+        }
+      },
+      "14": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.7090962139285573,
+          "rmse_px": 0.7698702344155107,
+          "median_px": 0.7222645451880774,
+          "p95_px": 1.1904010335841255,
+          "max_px": 1.4146847126204898
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 29,
+            "mean_px": 0.7038260283983462,
+            "rmse_px": 0.766498515685838,
+            "median_px": 0.7154797893077368,
+            "p95_px": 1.2073948952912794,
+            "max_px": 1.4146847126204898
+          },
+          "original_recorded": {
+            "count": 29,
+            "mean_px": 0.6745188777558553,
+            "rmse_px": 0.7393231647977406,
+            "median_px": 0.7188087256265506,
+            "p95_px": 1.1537895074342082,
+            "max_px": 1.3534559830322
+          }
+        }
+      },
+      "15": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.42032423794834517,
+          "rmse_px": 0.4896750041390741,
+          "median_px": 0.4116009540323797,
+          "p95_px": 0.7711916573412383,
+          "max_px": 1.2908272973069133
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 12,
+            "mean_px": 0.5109978947699182,
+            "rmse_px": 0.5932326627700404,
+            "median_px": 0.5056081648398376,
+            "p95_px": 1.0014105477685393,
+            "max_px": 1.2908272973069133
+          },
+          "original_recorded": {
+            "count": 12,
+            "mean_px": 0.5139557640586416,
+            "rmse_px": 0.5924857468789375,
+            "median_px": 0.5430120110445824,
+            "p95_px": 0.9748408429362383,
+            "max_px": 1.2603336532718474
+          }
+        }
+      },
+      "16": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 1,
+        "current_valid": {
+          "count": 29,
+          "mean_px": 0.4718946396017421,
+          "rmse_px": 0.5405609800540168,
+          "median_px": 0.45570180379374214,
+          "p95_px": 0.9511141365893387,
+          "max_px": 1.1253896266850894
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 10,
+            "mean_px": 0.6094136649364681,
+            "rmse_px": 0.6730545763730308,
+            "median_px": 0.6212056320704106,
+            "p95_px": 1.0246004861815599,
+            "max_px": 1.1253896266850894
+          },
+          "original_recorded": {
+            "count": 10,
+            "mean_px": 0.5674335321293288,
+            "rmse_px": 0.6323518430314107,
+            "median_px": 0.5252246219162755,
+            "p95_px": 1.0052205193860622,
+            "max_px": 1.0960233757797815
+          }
+        }
+      },
+      "17": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.4892452997198522,
+          "rmse_px": 0.5422091631400209,
+          "median_px": 0.41665162242543785,
+          "p95_px": 0.874758793242721,
+          "max_px": 0.9303053832079011
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 13,
+            "mean_px": 0.5296958873921782,
+            "rmse_px": 0.5570337979244357,
+            "median_px": 0.4834317793088458,
+            "p95_px": 0.8569790999663737,
+            "max_px": 0.863609028842164
+          },
+          "original_recorded": {
+            "count": 13,
+            "mean_px": 0.5237680319811493,
+            "rmse_px": 0.5489641075342638,
+            "median_px": 0.5732258530371724,
+            "p95_px": 0.7334163217073733,
+            "max_px": 0.7683394771678961
+          }
+        }
+      },
+      "18": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 1,
+        "current_valid": {
+          "count": 29,
+          "mean_px": 0.5202280644753475,
+          "rmse_px": 0.5823520430375857,
+          "median_px": 0.49030416018545603,
+          "p95_px": 0.9019546434431083,
+          "max_px": 0.9616587486133599
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 12,
+            "mean_px": 0.6428569930385838,
+            "rmse_px": 0.6834503145030967,
+            "median_px": 0.7223795796183111,
+            "p95_px": 0.9240077634792149,
+            "max_px": 0.9616587486133599
+          },
+          "original_recorded": {
+            "count": 12,
+            "mean_px": 0.5562152954524527,
+            "rmse_px": 0.5908911253992604,
+            "median_px": 0.6049365576141574,
+            "p95_px": 0.7708648129109436,
+            "max_px": 0.7777185655417012
+          }
+        }
+      },
+      "19": {
+        "visible_labeled_points": 30,
+        "centered_points": 30,
+        "pending_centers": 0,
+        "invalid_with_center": 0,
+        "current_valid": {
+          "count": 30,
+          "mean_px": 0.3903470377437828,
+          "rmse_px": 0.41507417589098405,
+          "median_px": 0.3728490693315113,
+          "p95_px": 0.6101355605505443,
+          "max_px": 0.6645798298820326
+        },
+        "paired_both_valid": {
+          "current": {
+            "count": 8,
+            "mean_px": 0.3157317519054632,
+            "rmse_px": 0.35005645831546967,
+            "median_px": 0.3140997889052654,
+            "p95_px": 0.5146610891162604,
+            "max_px": 0.5471384836674151
+          },
+          "original_recorded": {
+            "count": 8,
+            "mean_px": 0.4015443502800814,
+            "rmse_px": 0.42877958156901436,
+            "median_px": 0.45373551760250797,
+            "p95_px": 0.5896231443921195,
+            "max_px": 0.637920732908538
+          }
+        }
+      }
+    }
+  },
+  "sampling": {
+    "per_phase": null,
+    "seed": 42,
+    "start_seconds": 0.0,
+    "manual_frames": null,
+    "method": "visual_boundary_time_stratified_random",
+    "selected": [
+      10,
+      12,
+      21,
+      35,
+      45,
+      55,
+      67,
+      89,
+      91,
+      112,
+      126,
+      136,
+      141,
+      162,
+      171,
+      176,
+      188,
+      201,
+      216,
+      229,
+      246,
+      260,
+      263,
+      283,
+      290,
+      316,
+      332,
+      343,
+      369,
+      381
+    ],
+    "phase_by_frame": [
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰前",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后",
+      "干扰1结束后"
+    ],
+    "population_frames_by_phase": {
+      "干扰前": 52,
+      "干扰1": 247,
+      "干扰1结束后": 92
+    },
+    "visual_phase_spec": {
+      "version": 1,
+      "experiment_id": "P01-2",
+      "recording": "20261210T141437_674068Z",
+      "frames_csv_sha256": "011a24039208788410fb310b4e771cac2e18f1d371416720325f68681c592b16",
+      "original_events_sha256": "3c8a3dfc9164ab8a1bc2ccf65f9c49d6d334393e7d3409388d4194b2278d85b9",
+      "start_index": 52,
+      "end_index": 299,
+      "phase_counts": [
+        5,
+        20,
+        5
+      ],
+      "definition": "开始：手指接近引入可辨认的局部阴影或手指入画；结束：手指退出且明显伴随阴影消退的首个判定帧。覆盖整段手指操作，含中途松开间隔；不是精确接触力起止。",
+      "notes": "可见操作边界不等于首次受力/最后卸载。开始前若仅有整体缓慢亮度漂移不单独计为按压。采用首末边界包围整段操作，不把中途间隔另列为基线。",
+      "boundary_source": "assistant_visual_review_of_processed_original_images",
+      "review_date": "2026-12-10",
+      "index_convention": "zero-based record_index; intervention [start_index,end_index); end_index is first post frame",
+      "start_elapsed_s": 3.323329681,
+      "end_elapsed_s": 18.843252209,
+      "start_transition_range_indices": [
+        50,
+        54
+      ],
+      "end_transition_range_indices": [
+        298,
+        301
+      ],
+      "uncertainty_note": "视觉判断的相邻候选范围，非统计置信区间，不代表逐帧物理接触真值。",
+      "start_key_s": 5.241151531,
+      "end_key_s": 19.935663097,
+      "start_minus_key_s": -1.9178218499999997,
+      "end_minus_key_s": -1.0924108879999999,
+      "seed": 42,
+      "evidence": "evidence/P01-2.jpg"
+    },
+    "time_bins": [
+      {
+        "phase": "干扰前",
+        "bin": 1,
+        "record_index": 10,
+        "start_s": 0.0,
+        "end_s": 0.664665936
+      },
+      {
+        "phase": "干扰前",
+        "bin": 2,
+        "record_index": 12,
+        "start_s": 0.664665936,
+        "end_s": 1.329331872
+      },
+      {
+        "phase": "干扰前",
+        "bin": 3,
+        "record_index": 21,
+        "start_s": 1.329331872,
+        "end_s": 1.993997808
+      },
+      {
+        "phase": "干扰前",
+        "bin": 4,
+        "record_index": 35,
+        "start_s": 1.993997808,
+        "end_s": 2.658663744
+      },
+      {
+        "phase": "干扰前",
+        "bin": 5,
+        "record_index": 45,
+        "start_s": 2.658663744,
+        "end_s": 3.323329681
+      },
+      {
+        "phase": "干扰1",
+        "bin": 1,
+        "record_index": 55,
+        "start_s": 3.323329681,
+        "end_s": 4.099325807
+      },
+      {
+        "phase": "干扰1",
+        "bin": 2,
+        "record_index": 67,
+        "start_s": 4.099325807,
+        "end_s": 4.875321933
+      },
+      {
+        "phase": "干扰1",
+        "bin": 3,
+        "record_index": 89,
+        "start_s": 4.875321933,
+        "end_s": 5.65131806
+      },
+      {
+        "phase": "干扰1",
+        "bin": 4,
+        "record_index": 91,
+        "start_s": 5.65131806,
+        "end_s": 6.427314186
+      },
+      {
+        "phase": "干扰1",
+        "bin": 5,
+        "record_index": 112,
+        "start_s": 6.427314186,
+        "end_s": 7.203310313
+      },
+      {
+        "phase": "干扰1",
+        "bin": 6,
+        "record_index": 126,
+        "start_s": 7.203310313,
+        "end_s": 7.979306439
+      },
+      {
+        "phase": "干扰1",
+        "bin": 7,
+        "record_index": 136,
+        "start_s": 7.979306439,
+        "end_s": 8.755302565
+      },
+      {
+        "phase": "干扰1",
+        "bin": 8,
+        "record_index": 141,
+        "start_s": 8.755302565,
+        "end_s": 9.531298692
+      },
+      {
+        "phase": "干扰1",
+        "bin": 9,
+        "record_index": 162,
+        "start_s": 9.531298692,
+        "end_s": 10.307294818
+      },
+      {
+        "phase": "干扰1",
+        "bin": 10,
+        "record_index": 171,
+        "start_s": 10.307294818,
+        "end_s": 11.083290945
+      },
+      {
+        "phase": "干扰1",
+        "bin": 11,
+        "record_index": 176,
+        "start_s": 11.083290945,
+        "end_s": 11.859287071
+      },
+      {
+        "phase": "干扰1",
+        "bin": 12,
+        "record_index": 188,
+        "start_s": 11.859287071,
+        "end_s": 12.635283197
+      },
+      {
+        "phase": "干扰1",
+        "bin": 13,
+        "record_index": 201,
+        "start_s": 12.635283197,
+        "end_s": 13.411279324
+      },
+      {
+        "phase": "干扰1",
+        "bin": 14,
+        "record_index": 216,
+        "start_s": 13.411279324,
+        "end_s": 14.18727545
+      },
+      {
+        "phase": "干扰1",
+        "bin": 15,
+        "record_index": 229,
+        "start_s": 14.18727545,
+        "end_s": 14.963271577
+      },
+      {
+        "phase": "干扰1",
+        "bin": 16,
+        "record_index": 246,
+        "start_s": 14.963271577,
+        "end_s": 15.739267703
+      },
+      {
+        "phase": "干扰1",
+        "bin": 17,
+        "record_index": 260,
+        "start_s": 15.739267703,
+        "end_s": 16.515263829
+      },
+      {
+        "phase": "干扰1",
+        "bin": 18,
+        "record_index": 263,
+        "start_s": 16.515263829,
+        "end_s": 17.291259956
+      },
+      {
+        "phase": "干扰1",
+        "bin": 19,
+        "record_index": 283,
+        "start_s": 17.291259956,
+        "end_s": 18.067256082
+      },
+      {
+        "phase": "干扰1",
+        "bin": 20,
+        "record_index": 290,
+        "start_s": 18.067256082,
+        "end_s": 18.843252209
+      },
+      {
+        "phase": "干扰1结束后",
+        "bin": 1,
+        "record_index": 316,
+        "start_s": 18.843252209,
+        "end_s": 19.969696537
+      },
+      {
+        "phase": "干扰1结束后",
+        "bin": 2,
+        "record_index": 332,
+        "start_s": 19.969696537,
+        "end_s": 21.096140865
+      },
+      {
+        "phase": "干扰1结束后",
+        "bin": 3,
+        "record_index": 343,
+        "start_s": 21.096140865,
+        "end_s": 22.222585193
+      },
+      {
+        "phase": "干扰1结束后",
+        "bin": 4,
+        "record_index": 369,
+        "start_s": 22.222585193,
+        "end_s": 23.349029521
+      },
+      {
+        "phase": "干扰1结束后",
+        "bin": 5,
+        "record_index": 381,
+        "start_s": 23.349029521,
+        "end_s": 24.475473849
+      }
+    ]
+  },
+  "sample_overall": {
+    "sampled_point_frames": 600,
+    "pending": 0,
+    "counts": {
+      "correct": 598,
+      "wrong": 0,
+      "missed": 2,
+      "invisible": 0,
+      "unsure": 0
+    },
+    "eligible_visible_point_frames": 600,
+    "correct_tracking_rate": 0.9966666666666667,
+    "wrong_tracking_rate": 0.0,
+    "missed_tracking_rate": 0.0033333333333333335,
+    "correct_among_judged_visible_valid_outputs": 1.0,
+    "invisible_but_program_valid": 0,
+    "invisible_but_program_valid_rate": null,
+    "excluded_or_pending_rate": 0.0
+  },
+  "by_phase": {
+    "干扰前": {
+      "sampled_point_frames": 100,
+      "pending": 0,
+      "counts": {
+        "correct": 100,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 100,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "干扰1": {
+      "sampled_point_frames": 400,
+      "pending": 0,
+      "counts": {
+        "correct": 398,
+        "wrong": 0,
+        "missed": 2,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 400,
+      "correct_tracking_rate": 0.995,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.005,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "干扰1结束后": {
+      "sampled_point_frames": 100,
+      "pending": 0,
+      "counts": {
+        "correct": 100,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 100,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    }
+  },
+  "by_marker": {
+    "0": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "1": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "2": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "3": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "4": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "5": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "6": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "7": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "8": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "9": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "10": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "11": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "12": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "13": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "14": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "15": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "16": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 29,
+        "wrong": 0,
+        "missed": 1,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 0.9666666666666667,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.03333333333333333,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "17": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "18": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 29,
+        "wrong": 0,
+        "missed": 1,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 0.9666666666666667,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.03333333333333333,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    },
+    "19": {
+      "sampled_point_frames": 30,
+      "pending": 0,
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "eligible_visible_point_frames": 30,
+      "correct_tracking_rate": 1.0,
+      "wrong_tracking_rate": 0.0,
+      "missed_tracking_rate": 0.0,
+      "correct_among_judged_visible_valid_outputs": 1.0,
+      "invisible_but_program_valid": 0,
+      "invisible_but_program_valid_rate": null,
+      "excluded_or_pending_rate": 0.0
+    }
+  },
+  "correct_rate_drop_from_baseline_percentage_points": {
+    "干扰1": 0.5000000000000004,
+    "干扰1结束后": 0.0
+  },
+  "limitations": [
+    "这是抽样中的人工分类结果，不是全录像准确率；各阶段抽样数量不同，不直接外推总体。",
+    "可判断的可见点作为正确/跟错/漏跟踪的分母；不可见、待确认、未标注均单列。",
+    "待确认属于已核对但未判定，不可见时宣称有效也不直接等同于位置错误。",
+    "进行中的统计是暂存结果；手选失败帧用于诊断，不能估计全段失败率。",
+    "定位误差为有效输出到人工中心的欧氏距离（处理后图像像素）；正确和跟错均纳入，漏跟保持位置不纳入。",
+    "只标部分中心时定位统计仅代表已标中心子集；应标所有可见抽样点以减少选择偏差。",
+    "原/新定位比较限双方都有效且有人工中心的同一批点；不可见和待确认不计算定位误差。抽帧不能确定连续正确恢复时间。",
+    "阶段采用图像判读边界，存在渐变和判读不确定性；不是接触力传感器测得的时刻。"
+  ]
+}

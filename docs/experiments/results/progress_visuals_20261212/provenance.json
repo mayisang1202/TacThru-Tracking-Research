@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-12",
+  "scope": "four development recordings; no final held-out claim",
+  "source_sha256": {
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/summary.json": "bb2554f62ae5e211a2d3725f84ea46738ad6802dcb5d482d2ec88c8842624fdc",
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/artifact_sha256.json": "2adcd53b4a86c57a3348505e9fefc2065fd84c085ec0215df84cc13a70545f9c",
+    "docs/experiments/results/adaptive_holdout_20261212_b31_c5/freeze.json": "89e9c60371dd7909e8a463c8d5b2d0ccfcbd090bd2fa2cb1ba15f90ed5a37018",
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/DS01-1/baseline_review_rows.csv": "839b1d68c54ca16e3d745a3392a69ca829f9993607005736166c52d9cbab4706",
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/DS01-1/adaptive_review_rows.csv": "c5ee1553d292a50bb089bef68841f140dc05cf2b39a1cb97dab75c29e61cd5df",
+    "docs/experiments/results/adaptive_development_20261211_b31_c5/DS01-1/comparison.json": "0a14a5d0dded68d46fb4b078bf1abdc97b1f5498a619b9f1c9df3659133de6d2",
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/DS01-2/baseline_review_rows.csv": "b3b4871116bcde5838f1ec61d65e49f3a6fb90dcafb5c1981bb5e20ad0b8a874",
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/DS01-2/adaptive_review_rows.csv": "c62ec3c787dc8e81411c9c94d7af8bb2be954fedb9c82446e1c27f33eb8c8dbf",
+    "docs/experiments/results/adaptive_development_20261211_b31_c5/DS01-2/comparison.json": "ad4c0fdc9ebd004a7ea5e4511a359503be9bcde9b8df59463255423c57ec81ae",
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/P01-1/baseline_review_rows.csv": "59079614750a3339cbcc62567101707addb8fbb34aaa682dff9077fb11dc3b0c",
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/P01-1/adaptive_review_rows.csv": "8c010809bd6321c9df9e14b6f8827d40d1a2aa188ebb00fe8ed2a3606b6ffaf9",
+    "docs/experiments/results/adaptive_development_20261211_b31_c5/P01-1/comparison.json": "ac355bd1e0546cf6f0fd348dd413c6f98e333aeff5bd1bf0da6011062f0ceaeb",
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/P01-2/baseline_review_rows.csv": "c74b3484a5be74c70702691628425eab85fe404c94aabd1dce87434d9588a263",
+    "docs/experiments/results/adaptive_reviewed_20261212_corrected/P01-2/adaptive_review_rows.csv": "9ad0425c7bfb1a451c82f00cb272577355b0f7cc4e9b5ecd617da6753c9edb07",
+    "docs/experiments/results/adaptive_development_20261211_b31_c5/P01-2/comparison.json": "6d8825de76220f0e454ac56cd9d0d6d497f703303650eda6e358dc1058b9b3e1",
+    "docs/experiments/results/adaptive_development_20261211_b31_c5/DS01-1/baseline/frames.csv": "647bbb6ee7e89a8b8c598d096af23198275ad54c1802dadc814345766c6c8c22",
+    "docs/experiments/results/adaptive_development_20261211_b31_c5/DS01-1/adaptive/frames.csv": "02fc2d4cef03731ce9556d9bd87c11de1112bc1b5668b5475718837b008a1e80",
+    "docs/experiments/results/adaptive_development_20261211_b31_c5/P01-1/baseline/frames.csv": "7e4a5771bb9d84db53b9a81e12ebc1220bcbe3303592a64c792fcc06c63da42d",
+    "docs/experiments/results/adaptive_development_20261211_b31_c5/P01-1/adaptive/frames.csv": "77a84f61467e9aaa72e415008a60b5a06da8a95ceaf95785e0b9f3e4f84ea489"
+  },
+  "plot_script_sha256": "904f43bd93418c583c99c2b79e4e081b1af63a009d46bd1f8ca9b2fbed76c958",
+  "timing_scope": "whole clip mean/P95 from archived 3-repeat paired benchmark",
+  "human_scope": "intervention sampled frames, 400 point-frames per recording per method",
+  "note": "baseline example positions from original recorded outputs; adaptive from offline replay; timeline from paired offline replay."
+}

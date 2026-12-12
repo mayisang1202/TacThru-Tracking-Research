@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-11",
+  "split": "development_only",
+  "parameters": {
+    "block_size": 31,
+    "c": 5,
+    "repeats": 3
+  },
+  "baseline_commit": "2e43c382132753ddacdec5fe142f86ca88680ba4",
+  "baseline_tag": "tracking-baseline-v1",
+  "github_main_and_annotated_tag_verified": true,
+  "records": [
+    "DS01-1",
+    "DS01-2",
+    "P01-1",
+    "P01-2"
+  ],
+  "groups": [
+    {
+      "group": "DS01",
+      "recordings": 2,
+      "weighting": "equal per recording",
+      "baseline": {
+        "intervention_program_valid_mean": 0.8393284352925496,
+        "intervention_program_valid_sample_sd": 0.020694630189764196,
+        "tracking_mean_ms_equal_record_weight": 2.1874376210332693
+      },
+      "adaptive": {
+        "intervention_program_valid_mean": 1.0,
+        "intervention_program_valid_sample_sd": 0.0,
+        "tracking_mean_ms_equal_record_weight": 6.561017610286994
+      }
+    },
+    {
+      "group": "P01",
+      "recordings": 2,
+      "weighting": "equal per recording",
+      "baseline": {
+        "intervention_program_valid_mean": 0.5920937047033539,
+        "intervention_program_valid_sample_sd": 0.0217734778519887,
+        "tracking_mean_ms_equal_record_weight": 2.3809113146107297
+      },
+      "adaptive": {
+        "intervention_program_valid_mean": 0.9900781601439497,
+        "intervention_program_valid_sample_sd": 0.0002823019650486631,
+        "tracking_mean_ms_equal_record_weight": 7.989538304884004
+      }
+    }
+  ],
+  "original_reviews": {
+    "DS01-1": {
+      "annotations_sha256": "b969590480b4c4cc8657798d0913610d0b6f6afbe1d0f4f127138b5e47358e5c",
+      "selected": [
+        3,
+        20,
+        48,
+        67,
+        87,
+        104,
+        120,
+        136,
+        164,
+        169,
+        185,
+        203,
+        223,
+        241,
+        266,
+        267,
+        289,
+        312,
+        322,
+        346,
+        356,
+        364,
+        385,
+        409,
+        422,
+        436,
+        452,
+        472,
+        494,
+        505
+      ],
+      "note": "Original-method manual labels; not applied to adaptive outputs."
+    },
+    "DS01-2": {
+      "annotations_sha256": "73791c9174267e494297cd1e6a57e758172bdf1e8a429a3fe2da91b7e987c670",
+      "selected": [
+        3,
+        19,
+        45,
+        62,
+        80,
+        94,
+        112,
+        143,
+        146,
+        174,
+        179,
+        196,
+        216,
+        239,
+        258,
+        286,
+        288,
+        324,
+        332,
+        361,
+        375,
+        389,
+        414,
+        437,
+        446,
+        456,
+        482,
+        511,
+        528,
+        547
+      ],
+      "note": "Original-method manual labels; not applied to adaptive outputs."
+    },
+    "P01-1": {
+      "annotations_sha256": "a8d97f0dfcd35f72113927fcc14b5654d5a11a038c8c4537e7be630472f141bc",
+      "selected": [
+        10,
+        16,
+        29,
+        53,
+        60,
+        76,
+        92,
+        104,
+        120,
+        136,
+        163,
+        168,
+        183,
+        201,
+        221,
+        238,
+        247,
+        269,
+        293,
+        303,
+        326,
+        337,
+        345,
+        366,
+        390,
+        403,
+        423,
+        443,
+        467,
+        494
+      ],
+      "note": "Original-method manual labels; not applied to adaptive outputs."
+    },
+    "P01-2": {
+      "annotations_sha256": "f938dfc3ba65d850fbf54d976713256294f53ddc3c7543dcd3c505a96dd468fa",
+      "selected": [
+        10,
+        12,
+        21,
+        35,
+        45,
+        55,
+        67,
+        89,
+        91,
+        112,
+        126,
+        136,
+        141,
+        162,
+        171,
+        176,
+        188,
+        201,
+        216,
+        229,
+        246,
+        260,
+        263,
+        283,
+        290,
+        316,
+        332,
+        343,
+        369,
+        381
+      ],
+      "note": "Original-method manual labels; not applied to adaptive outputs."
+    }
+  },
+  "manual_accuracy_for_adaptive": null,
+  "paired_validity_file": "paired_validity.json"
+}

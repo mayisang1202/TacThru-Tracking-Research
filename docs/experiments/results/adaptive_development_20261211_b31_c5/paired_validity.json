@@ -1,0 +1,194 @@
+[
+  {
+    "experiment": "DS01-1",
+    "phase": "before",
+    "point_frames": 2000,
+    "both_valid": 1998,
+    "newly_valid": 2,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 1998,
+      "mean": 0.10129398610595736,
+      "p50": 0.09393450427002223,
+      "p95": 0.21318446857711937,
+      "max": 0.33463376647978976
+    }
+  },
+  {
+    "experiment": "DS01-1",
+    "phase": "intervention",
+    "point_frames": 6560,
+    "both_valid": 5410,
+    "newly_valid": 1150,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 5410,
+      "mean": 0.12397034164772057,
+      "p50": 0.08442019401733847,
+      "p95": 0.42129551179601127,
+      "max": 0.7944965361060662
+    }
+  },
+  {
+    "experiment": "DS01-1",
+    "phase": "after",
+    "point_frames": 1860,
+    "both_valid": 1857,
+    "newly_valid": 3,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 1857,
+      "mean": 0.11621919938580728,
+      "p50": 0.10281555047336147,
+      "p95": 0.2741006252292079,
+      "max": 0.7290675684169802
+    }
+  },
+  {
+    "experiment": "DS01-2",
+    "phase": "before",
+    "point_frames": 1800,
+    "both_valid": 1793,
+    "newly_valid": 7,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 1793,
+      "mean": 0.0996248637120195,
+      "p50": 0.09102847357543432,
+      "p95": 0.19759148724984843,
+      "max": 0.44586556476790273
+    }
+  },
+  {
+    "experiment": "DS01-2",
+    "phase": "intervention",
+    "point_frames": 7320,
+    "both_valid": 6251,
+    "newly_valid": 1069,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 6251,
+      "mean": 0.14198293031834164,
+      "p50": 0.09070030610520231,
+      "p95": 0.47167103495958873,
+      "max": 0.9941212774250819
+    }
+  },
+  {
+    "experiment": "DS01-2",
+    "phase": "after",
+    "point_frames": 2080,
+    "both_valid": 2068,
+    "newly_valid": 12,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 2068,
+      "mean": 0.11463185838030744,
+      "p50": 0.10629253842011047,
+      "p95": 0.24257574346294164,
+      "max": 0.4972936975177032
+    }
+  },
+  {
+    "experiment": "P01-1",
+    "phase": "before",
+    "point_frames": 1380,
+    "both_valid": 1376,
+    "newly_valid": 4,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 1376,
+      "mean": 0.11324683746615853,
+      "p50": 0.1084213659589293,
+      "p95": 0.24239991797420446,
+      "max": 0.31803149213828064
+    }
+  },
+  {
+    "experiment": "P01-1",
+    "phase": "intervention",
+    "point_frames": 6480,
+    "both_valid": 3737,
+    "newly_valid": 2680,
+    "newly_invalid": 0,
+    "both_invalid": 63,
+    "jointly_valid_position_difference_px": {
+      "count": 3737,
+      "mean": 0.1980371437859956,
+      "p50": 0.1608597963958916,
+      "p95": 0.4284294433537298,
+      "max": 2.7998553779744744
+    }
+  },
+  {
+    "experiment": "P01-1",
+    "phase": "after",
+    "point_frames": 2300,
+    "both_valid": 2300,
+    "newly_valid": 0,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 2300,
+      "mean": 0.16358151254668155,
+      "p50": 0.13728990120568313,
+      "p95": 0.4033300544528236,
+      "max": 0.5583924284188371
+    }
+  },
+  {
+    "experiment": "P01-2",
+    "phase": "before",
+    "point_frames": 1040,
+    "both_valid": 998,
+    "newly_valid": 42,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 998,
+      "mean": 0.11530990549248597,
+      "p50": 0.10128638969321532,
+      "p95": 0.27281998771309784,
+      "max": 0.4371365725788975
+    }
+  },
+  {
+    "experiment": "P01-2",
+    "phase": "intervention",
+    "point_frames": 4940,
+    "both_valid": 3001,
+    "newly_valid": 1889,
+    "newly_invalid": 0,
+    "both_invalid": 50,
+    "jointly_valid_position_difference_px": {
+      "count": 3001,
+      "mean": 0.15166323686618438,
+      "p50": 0.1066052575989379,
+      "p95": 0.471280457180551,
+      "max": 1.4712742776759604
+    }
+  },
+  {
+    "experiment": "P01-2",
+    "phase": "after",
+    "point_frames": 1840,
+    "both_valid": 1729,
+    "newly_valid": 111,
+    "newly_invalid": 0,
+    "both_invalid": 0,
+    "jointly_valid_position_difference_px": {
+      "count": 1729,
+      "mean": 0.1265195466273595,
+      "p50": 0.1083907734678939,
+      "p95": 0.27299998787359553,
+      "max": 0.8812397666262585
+    }
+  }
+]

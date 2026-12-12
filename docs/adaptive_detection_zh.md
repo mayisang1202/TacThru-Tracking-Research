@@ -28,7 +28,30 @@ OUTPUT="docs/experiments/results/adaptive_run_$(date +%Y%m%d_%H%M%S)"
 
 不需要相机。输出须为原录像之外的新目录，拒绝覆盖。`--window NAME START END` 可重复，采用相对首帧的 `[START,END)` 秒；结束时间超过录像末尾时只选实际存在的帧。没有帧、名称重复或非法参数会报错。
 
-程序首先检查录像完整性。原方法重放必须逐帧复现保存的候选、有效标志和滤波位置，否则终止；两种方法重复运行也必须得到一致输出。执行前后检查录像全部文件的 SHA-256。
+程序首先检查录像完整性。默认要求原方法重放逐帧复现保存的候选、有效标志和滤波位置，否则终止；两种方法重复运行也必须得到一致输出。坐标比较容差为 `atol=1e-4, rtol=0`。执行前后检查录像全部文件的 SHA-256。
+
+对已知存在细微坐标重放差异的录像，可显式使用 `--audit-coordinate-drift`。该选项保留逐帧有效标志和候选数量一致的要求，将坐标差异帧、最大分量差和最大点距离写入 `baseline_replay_audit`，不提高原严格一致性容差，也不把不一致记为一致。此时比较对象明确为“本次离线重放的原算法”和“本次离线重放的新算法”；历史录制输出和人工结果不修改。
+
+## 正式录像的开发阶段对比
+
+`--phase-spec` 使用已经冻结的视觉边界 JSON，并校验录像名称、帧表和原事件文件的 SHA-256。干扰前 `[0,start)`、干扰中 `[start,end)`、干扰后 `[end,N)` 覆盖全部帧；恢复搜索包含 `end`。没有干扰中失效的方法记为恢复不适用；有失效的方法分别记录连续 5 帧的起点、确认时间，以及之后是否再次失效。此模式不使用按键时间计算恢复。
+
+目前只使用 DS01-1、DS01-2、P01-1、P01-2 开发；其余六段留出。以下命令从项目根目录执行，输出目录必须尚不存在：
+
+```bash
+for ID in DS01-1 DS01-2 P01-1 P01-2; do
+  SPEC="docs/experiments/results/visual_boundaries/$ID.json"
+  RECORDING=$(.venv/bin/python -c 'import json,sys; print(json.load(open(sys.argv[1]))["recording"])' "$SPEC")
+  AUDIT=()
+  if [ "$ID" = P01-1 ]; then AUDIT=(--audit-coordinate-drift); fi
+  .venv/bin/python scripts/compare_adaptive_recording.py \
+    "data/standalone/recordings/$RECORDING" \
+    --output "docs/experiments/results/adaptive_development_new/$ID" \
+    --phase-spec "$SPEC" --block-size 31 --c 5 --repeats 3 "${AUDIT[@]}" || break
+done
+```
+
+每段完整重放三轮后再处理下一段，避免并行跑算法相互影响耗时。所有阶段共用连续的追踪状态，不在进入干扰时重置。
 
 ## 耗时与统计口径
 
@@ -53,7 +76,9 @@ OUTPUT="docs/experiments/results/adaptive_run_$(date +%Y%m%d_%H%M%S)"
 | 各方法的 `frames.csv` | 时间、候选数量、有效点数量和每帧多轮平均离线耗时 |
 | 各方法的 `metrics.json` | 该方法的完整统计 |
 
-这些是派生对比结果，不是假装新采集的录像目录。现有人工核对入口直接打开原录像时，仍核对原算法输出；不能用它宣称新方法已人工核对。后续若对新轨迹进行人工核对，需要明确加载对应的派生输出。
+提供 `--phase-spec` 时，`metrics.json` 的 `phases` 包含前/中/后逐点有效性、候选数、连续有效帧间位移和相对参考点位移；`visual_recovery` 包含整体和逐点恢复。阶段丢失段的帧索引对应原录像，窗口边缘截断单独标识。`summary.csv` 同时包含三个阶段。阶段位移不是人工定位误差，按压时也不能当作静止抖动。
+
+这些是派生对比结果，不是假装新采集的录像目录。人工核对入口直接打开原录像时，仍核对原算法输出；核对本轮新方法请使用 `review_experiment.py 实验编号 --method adaptive`，显式加载新轨迹并独立保存标注。现已支持沿用原 5/20/5 帧、点击真实中心和自动定位误差统计，详见[新算法核对说明](adaptive_review_zh.md)。
 
 ## 验证
 

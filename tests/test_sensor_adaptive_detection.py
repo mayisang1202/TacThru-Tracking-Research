@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import cv2
 import numpy as np
 
-from scripts.compare_adaptive_recording import compare_recording, window_summary
+from scripts.compare_adaptive_recording import compare_recording, replay_difference, window_summary
 from utils.proc_utils import get_default_tacthru_tracker, keypoints_to_array
 from utils.sensor_adaptive_detection import make_adaptive_detector
 
@@ -73,6 +73,18 @@ class AdaptiveDetectorTests(unittest.TestCase):
 
 
 class AdaptiveComparisonIntegrationTests(unittest.TestCase):
+    def test_coordinate_audit_does_not_hide_validity_or_count_changes(self):
+        result = {"marker": np.array([[1.01, 2.]]), "valid": np.array([True]),
+                  "all_kpts": np.array([[1., 2.]])}
+        delta = replay_difference(result, np.array([[1., 2.]]), np.array([True]),
+                                  result["all_kpts"], "test")
+        self.assertFalse(delta["marker"]["matches_atol_1e_4"])
+        self.assertAlmostEqual(delta["marker"]["max_point_distance_px"], .01)
+        with self.assertRaises(AssertionError):
+            replay_difference(result, result["marker"], np.array([False]), result["all_kpts"], "test")
+        with self.assertRaises(ValueError):
+            replay_difference(result, result["marker"], result["valid"], np.empty((0, 2)), "test")
+
     def test_replay_saved_midrun_state_preserves_input_and_refuses_overwrite(self):
         import test_sensor_recording as fixtures
         fixture = fixtures.RecordingTests()
@@ -93,7 +105,12 @@ class AdaptiveComparisonIntegrationTests(unittest.TestCase):
         before = hashes()
         output = fixture.folder / "comparison"
         threads = cv2.getNumThreads()
-        report = compare_recording(recorder.path, output, repeats=2, windows=[("shaded", .08, .20)])
+        spec = dict(version=1, recording=recorder.path.name, start_index=2, end_index=5,
+                    definition="Synthetic shading, independent of tracking results",
+                    frames_csv_sha256=hashlib.sha256((recorder.path / "frames.csv").read_bytes()).hexdigest(),
+                    original_events_sha256=hashlib.sha256((recorder.path / "events.csv").read_bytes()).hexdigest())
+        report = compare_recording(recorder.path, output, repeats=2, windows=[("shaded", .08, .20)],
+                                   phase_spec=spec, audit_coordinate_drift=True)
         self.assertEqual(cv2.getNumThreads(), threads)
         self.assertTrue(report["baseline_replay_matches_recording"])
         self.assertTrue(report["repeat_outputs_consistent"])
@@ -103,6 +120,12 @@ class AdaptiveComparisonIntegrationTests(unittest.TestCase):
         self.assertLess(new["program_valid_rate"], 1)  # blank frame must stay lost
         self.assertNotIn("performance", new)  # no recorded timings mislabelled as new-method timings
         self.assertEqual(new["offline_tracking_ms"]["count"], 16)
+        self.assertEqual(new["phases"]["intervention"]["frames"], 3)
+        self.assertEqual(new["phases"]["after"]["start_record_index"], 5)
+        self.assertEqual(sum(p["frames"] for p in new["phases"].values()), 8)
+        self.assertNotIn("performance", new["phases"]["intervention"])
+        self.assertEqual(report["visual_phase_spec"], spec)
+        self.assertTrue(report["baseline_replay_audit"]["valid_flags_match_recording"])
         self.assertEqual(before, hashes())
         saved = (output / "comparison.json").read_bytes()
         with self.assertRaises(ValueError):
@@ -113,6 +136,9 @@ class AdaptiveComparisonIntegrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare_recording(recorder.path, fixture.folder / "empty_window", windows=[("bad", 9, 10)])
         self.assertFalse((fixture.folder / "empty_window").exists())
+        with self.assertRaises(ValueError):
+            compare_recording(recorder.path, fixture.folder / "wrong_spec", phase_spec={**spec, "recording": "wrong"})
+        self.assertFalse((fixture.folder / "wrong_spec").exists())
 
 
 if __name__ == "__main__":

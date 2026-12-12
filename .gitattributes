@@ -1,0 +1,6 @@
+# Preserve exact archived bytes so recorded SHA-256 values survive Git checkout.
+# CRLF is a valid line ending for the exported CSVs and frozen source snapshots.
+docs/experiments/results/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# These immutable console-log snapshots intentionally include a final blank line.
+docs/experiments/results/**/prepare_review.log whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

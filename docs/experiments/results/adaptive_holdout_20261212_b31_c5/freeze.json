@@ -1,0 +1,93 @@
+{
+  "frozen_at": "2026-12-12T02:54:18.362219+08:00",
+  "git_head": "2e43c382132753ddacdec5fe142f86ca88680ba4",
+  "git_branch": "tracking-improvement",
+  "working_tree_has_uncommitted_changes": true,
+  "parameters": {
+    "method": "gaussian",
+    "block_size": 31,
+    "c": 5.0
+  },
+  "purpose": "Six holdout recordings; parameters fixed before replay; classification only; no tuning on these outputs.",
+  "records": [
+    {
+      "id": "DS01-3",
+      "recording": "20261210T134801_119179Z",
+      "phase_spec": "DS01-3.json"
+    },
+    {
+      "id": "DS01-4",
+      "recording": "20261210T134855_511615Z",
+      "phase_spec": "DS01-4.json"
+    },
+    {
+      "id": "DS01-5",
+      "recording": "20261210T134942_552562Z",
+      "phase_spec": "DS01-5.json"
+    },
+    {
+      "id": "P01-3",
+      "recording": "20261210T141628_201767Z",
+      "phase_spec": "P01-3.json"
+    },
+    {
+      "id": "P01-4",
+      "recording": "20261210T141853_351342Z",
+      "phase_spec": "P01-4.json"
+    },
+    {
+      "id": "P01-5",
+      "recording": "20261210T142113_193947Z",
+      "phase_spec": "P01-5.json"
+    }
+  ],
+  "implementation_sha256": {
+    "scripts/compare_adaptive_recording.py": "7d3af7bab14a7662ad535284f7c66447633989abadde0505abd785ab46a700ef",
+    "utils/sensor_adaptive_detection.py": "095af4c88dd7598758140dc1db86434d0b346b6714df8137c22d989b828f1e1f",
+    "utils/proc_utils.py": "e167ecfea9c3d4c5410c2ed96d2f99fc1b8513b370a788b0664a361a227e3684",
+    "utils/sensor_io.py": "d64821311e387075c9aca1ac640b97866c011c3c1b0dbf4d3bd4e158d6c5db14",
+    "utils/sensor_evaluation.py": "2eafdb39080090335320622a5be97d707e46d1aca6026094f951d993f9016fce",
+    "utils/experiment_metrics.py": "9234398cc30cc18671f3ecacd5800c91ac3e78555f74fa9d2d2d8731d32873b0"
+  },
+  "original_review_sha256": {
+    "data/standalone/recordings/20261210T134801_119179Z_review/annotations.csv": "39bb1678c823181a1407604fc2960b923a73916bad1af34d9172c2644dc57f38",
+    "data/standalone/recordings/20261210T134801_119179Z_review/annotations.json": "8faf27b8512b1433a591db0b195f6de29dee470a1dca72f9d6f77ca200dfc7b6",
+    "data/standalone/recordings/20261210T134801_119179Z_review/report.json": "374e74bbc730efac4cb5689ed567605b779c08037920c4199834167c40fba3c9",
+    "data/standalone/recordings/20261210T134801_119179Z_review/report.txt": "4eed18cd6efadb2664449bb16aac2d8e4d3d22ee78f24121eb3346e4dcc8b533",
+    "data/standalone/recordings/20261210T134855_511615Z_review/annotations.csv": "8d31ec3c3b59cbe429addb5ed15c9f18473621481cbe1ce24d37071f0e4708de",
+    "data/standalone/recordings/20261210T134855_511615Z_review/annotations.json": "ac2af3e7b1d77fd18754520788a4ea44803df8fdc7d473a09d496a41102021c2",
+    "data/standalone/recordings/20261210T134855_511615Z_review/report.json": "e0b6b391faffa1754143a3d664b01985b20900f129684f399c945a31a3b4aedf",
+    "data/standalone/recordings/20261210T134855_511615Z_review/report.txt": "87b7b77b7e7396c782d768b66b3b348686dac24ee7a980f4d899f11b7a0258ff",
+    "data/standalone/recordings/20261210T134942_552562Z_review/annotations.csv": "215328aa16174dea1c0b345e9680a0a74c25c394444bffe5a1926b1402c6e08b",
+    "data/standalone/recordings/20261210T134942_552562Z_review/annotations.json": "b1d082a5d34c66f229743fdda03d4c3250169afa4bb22fc54c97e03eaa1ef0bd",
+    "data/standalone/recordings/20261210T134942_552562Z_review/report.json": "214ea59238ce725525f12ec1224dddfcc80fe6530268822ebecaf3061aade4f5",
+    "data/standalone/recordings/20261210T134942_552562Z_review/report.txt": "befbf841f30115f16de7d2245e9ba3fbe98c5bd00f1596bdfc8d7418ccd3982a",
+    "data/standalone/recordings/20261210T141628_201767Z_review/annotations.csv": "a2a53604ab82c0cc838afe172d501730424acf78e0a29b5fe0c523df100ce850",
+    "data/standalone/recordings/20261210T141628_201767Z_review/annotations.json": "871fad5f3764314e69281b23abe09d2c3bfb67906b7a885bcaa39c60feb06e36",
+    "data/standalone/recordings/20261210T141628_201767Z_review/report.json": "e54542cf529c718a8f0b578f8d9c2d0b86cebcf3aee3b7484ebb015a70679318",
+    "data/standalone/recordings/20261210T141628_201767Z_review/report.txt": "e04749f40baf26dcce49bc0c0d6de4d6ed3a28e353d13d10a9bb2cd7b8c2a618",
+    "data/standalone/recordings/20261210T141853_351342Z_review/annotations.csv": "7c24f12b3081b054ec546abbf430e634c6d4bb4d7276cdca78b0bbe5d000a2a7",
+    "data/standalone/recordings/20261210T141853_351342Z_review/annotations.json": "24f93e9336596dbc0fd03fb63c19ffcff670fbe721382a103c5cd8e196ce1cb1",
+    "data/standalone/recordings/20261210T141853_351342Z_review/report.json": "1dd2af9a7d173ad4df76acd4f4f3f3a6a705b8ace3dc411c9742cc9cf63fff06",
+    "data/standalone/recordings/20261210T141853_351342Z_review/report.txt": "0835bccaf98509a25bc8384d6fec7dfc815651848551425bbb45ca6de271d4c2",
+    "data/standalone/recordings/20261210T142113_193947Z_review/annotations.csv": "7ce8ab4a120bc2512a90721e9dbaf4d20f0353db7c9f08448216fa974a747b54",
+    "data/standalone/recordings/20261210T142113_193947Z_review/annotations.json": "8f7f7f9d51e6bf3ddb45ad3517a42eb82ca84cfc1688bd4b596f66f26e4b1f1a",
+    "data/standalone/recordings/20261210T142113_193947Z_review/report.json": "82729b1c79f05a391b0acbab8c7e4c6556e2828a59ecece5872d4213c4a9304b",
+    "data/standalone/recordings/20261210T142113_193947Z_review/report.txt": "d2e15d7cafc26a71f0d72d4c289d09b111c63954b978738d0492cf8cde981c67"
+  },
+  "phase_spec_sha256": {
+    "DS01-3.json": "6f4c718f6a027e7df07d9deb7f34d2bd113adda862af543228451b9cf47932e9",
+    "DS01-4.json": "8d9137e7b953b1cfbd903e15ca0b91047164c1185e131d4d85069feb2d04a341",
+    "DS01-5.json": "e0a994b594352dcdfa26e7216809b52074f9ec153e3d36b2723f049f52abeee4",
+    "P01-3.json": "81fd166c732a87eaf96529e367830ba3e23474c56821b4d2cab1b46455f6ecc8",
+    "P01-4.json": "e3e0c0be77c166b928ad5939024188d2cf9cbda533deeda60dc5279915c6b6dc",
+    "P01-5.json": "ff24a9e676267f398128adf69f962d929cfcb9a29737f09068129e3dd3a6b519"
+  },
+  "sampling": {
+    "before": 5,
+    "interference": 20,
+    "after": 5,
+    "source": "exact original annotation plan"
+  },
+  "require_centers": false
+}
