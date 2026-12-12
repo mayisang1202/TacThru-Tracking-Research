@@ -1,0 +1,421 @@
+{
+  "date": "2026-12-12",
+  "manual_checks": [
+    {
+      "id": "B01-1",
+      "method": "baseline",
+      "sampled_frames": 10,
+      "point_frames": 200,
+      "counts": {
+        "correct": 200,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "0c88d4700c954006d40ed3c0ac680f6402809e96693baf190bb05349039f077a",
+      "complete": true
+    },
+    {
+      "id": "B01-2",
+      "method": "baseline",
+      "sampled_frames": 10,
+      "point_frames": 200,
+      "counts": {
+        "correct": 200,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "fac24e6e98adb8cdcffe1e427b95eedfda8c5494597eddaf65741b9f36b4b7e3",
+      "complete": true
+    },
+    {
+      "id": "B01-3",
+      "method": "baseline",
+      "sampled_frames": 10,
+      "point_frames": 200,
+      "counts": {
+        "correct": 200,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "6689d3c2b1aa4bc6c9e8267b7b2e92ad559f64687e402a5d149ba83cca78d08b",
+      "complete": true
+    },
+    {
+      "id": "DS01-1",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 533,
+        "wrong": 0,
+        "missed": 67,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "b969590480b4c4cc8657798d0913610d0b6f6afbe1d0f4f127138b5e47358e5c",
+      "complete": true
+    },
+    {
+      "id": "DS01-1",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 600,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": true,
+      "center_count": 600,
+      "annotations_sha256": "83e2f245bdbe4af974326d1ad82f939174463a6d01f649578a1e08da8ae49222",
+      "complete": true
+    },
+    {
+      "id": "DS01-2",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 540,
+        "wrong": 0,
+        "missed": 60,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "73791c9174267e494297cd1e6a57e758172bdf1e8a429a3fe2da91b7e987c670",
+      "complete": true
+    },
+    {
+      "id": "DS01-2",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 600,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": true,
+      "center_count": 600,
+      "annotations_sha256": "b3cd37175d5f590ba0f09f3f50ab68e9d9f4d187bc6f929104cc093923c6746e",
+      "complete": true
+    },
+    {
+      "id": "DS01-3",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 543,
+        "wrong": 0,
+        "missed": 57,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "8faf27b8512b1433a591db0b195f6de29dee470a1dca72f9d6f77ca200dfc7b6",
+      "complete": true
+    },
+    {
+      "id": "DS01-3",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 600,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "ade8372bdd34bb63e05f9b5f3ea1894969565c5ec894baf64bd70179f6fe6326",
+      "complete": true
+    },
+    {
+      "id": "DS01-4",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 534,
+        "wrong": 0,
+        "missed": 66,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "ac2af3e7b1d77fd18754520788a4ea44803df8fdc7d473a09d496a41102021c2",
+      "complete": true
+    },
+    {
+      "id": "DS01-4",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 600,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "1fe2e4cc54fe27e918e79b385069dfd38014eba50f9d36d5e1d9bddd93fb71b0",
+      "complete": true
+    },
+    {
+      "id": "DS01-5",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 539,
+        "wrong": 0,
+        "missed": 61,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "b1d082a5d34c66f229743fdda03d4c3250169afa4bb22fc54c97e03eaa1ef0bd",
+      "complete": true
+    },
+    {
+      "id": "DS01-5",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 600,
+        "wrong": 0,
+        "missed": 0,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "9e8ae1edf6a112a031b35c230e39d93cf7ca419f5615491a035000222d6ed136",
+      "complete": true
+    },
+    {
+      "id": "P01-1",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 428,
+        "wrong": 0,
+        "missed": 172,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "a8d97f0dfcd35f72113927fcc14b5654d5a11a038c8c4537e7be630472f141bc",
+      "complete": true
+    },
+    {
+      "id": "P01-1",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 598,
+        "wrong": 0,
+        "missed": 2,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": true,
+      "center_count": 600,
+      "annotations_sha256": "41da5c3c8a2b05352fb3d129a84bd81d9ceb457f6829ff4f965bc0a9a5ad913f",
+      "complete": true
+    },
+    {
+      "id": "P01-2",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 431,
+        "wrong": 0,
+        "missed": 169,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "f938dfc3ba65d850fbf54d976713256294f53ddc3c7543dcd3c505a96dd468fa",
+      "complete": true
+    },
+    {
+      "id": "P01-2",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 598,
+        "wrong": 0,
+        "missed": 2,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": true,
+      "center_count": 600,
+      "annotations_sha256": "76660ed32cbb60aabd71a855e244c38cd8e89a5eb7bdf171e3f3f094b6ff128a",
+      "complete": true
+    },
+    {
+      "id": "P01-3",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 457,
+        "wrong": 0,
+        "missed": 143,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "871fad5f3764314e69281b23abe09d2c3bfb67906b7a885bcaa39c60feb06e36",
+      "complete": true
+    },
+    {
+      "id": "P01-3",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 591,
+        "wrong": 0,
+        "missed": 9,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "a1179acfe2fc0d9c72fcf3ec7911e2a1a0a393b14cff17952ee707e298cddf8e",
+      "complete": true
+    },
+    {
+      "id": "P01-4",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 428,
+        "wrong": 0,
+        "missed": 172,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "24f93e9336596dbc0fd03fb63c19ffcff670fbe721382a103c5cd8e196ce1cb1",
+      "complete": true
+    },
+    {
+      "id": "P01-4",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 576,
+        "wrong": 0,
+        "missed": 24,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "ad873bf07d20be4417d15260b1a6e589aab6114f17ea03af7768fb6b4cf51065",
+      "complete": true
+    },
+    {
+      "id": "P01-5",
+      "method": "baseline",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 401,
+        "wrong": 0,
+        "missed": 199,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "8f7f7f9d51e6bf3ddb45ad3517a42eb82ca84cfc1688bd4b596f66f26e4b1f1a",
+      "complete": true
+    },
+    {
+      "id": "P01-5",
+      "method": "adaptive",
+      "sampled_frames": 30,
+      "point_frames": 600,
+      "counts": {
+        "correct": 583,
+        "wrong": 0,
+        "missed": 17,
+        "invisible": 0,
+        "unsure": 0
+      },
+      "require_centers": false,
+      "center_count": 0,
+      "annotations_sha256": "ee91f773ef6ed166f99cb0989d730e0a7c319ba802f657125cabcaadf21746d5",
+      "complete": true
+    }
+  ],
+  "original_point_frames": 6600,
+  "adaptive_point_frames": 6000,
+  "holdout_recomputed_from_temporary_annotation_copies": true,
+  "remote_verification": {
+    "method": "read-only git ls-remote over HTTPS",
+    "url": "https://github.com/mayisang1202/TacThru-Tracking-Research.git",
+    "branch": "tracking-improvement",
+    "branch_head": "dfce70c63d10344e07089da2f48a799a04ee54e4",
+    "tag": "adaptive-v1",
+    "tag_object": "23a045b35a1199af10aba70eca744fc622d05ba4",
+    "tag_target": "dfce70c63d10344e07089da2f48a799a04ee54e4"
+  },
+  "uploaded_before_this_audit": [
+    "adaptive implementation and review tools",
+    "four development reviewed results",
+    "six holdout automatic outputs",
+    "three-page progress visuals"
+  ],
+  "not_yet_committed_or_uploaded": [
+    "six completed holdout manual annotation snapshots and final metrics",
+    "holdout report and updated progress summary",
+    "holdout summarization support"
+  ],
+  "data_standalone_ignored_intentionally": true,
+  "unrelated_worktree_differences_before_this_task": "line endings only; preserved"
+}

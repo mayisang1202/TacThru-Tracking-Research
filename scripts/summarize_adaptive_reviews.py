@@ -1,4 +1,4 @@
-"""Archive paired development-set metrics and completed human reviews, read-only sources."""
+"""Archive paired development/holdout metrics and completed reviews, read-only sources."""
 
 import argparse
 import csv
@@ -20,6 +20,7 @@ from utils.sensor_review import ReviewSession, metrics, localization_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = ('DS01-1', 'DS01-2', 'P01-1', 'P01-2')
+HOLDOUT_IDS = ('DS01-3', 'DS01-4', 'DS01-5', 'P01-3', 'P01-4', 'P01-5')
 PHASES = {'before': '干扰前', 'intervention': '干扰1', 'after': '干扰1结束后'}
 
 
@@ -44,8 +45,14 @@ def paired_labels(original, adaptive):
     return dict(sorted(counts.items()))
 
 
-def flatten(name, method, scope, auto, human, timing):
-    row = dict(id=name, group=name.split('-')[0], split='development', method=method, scope=scope,
+def paired_center_difference(localization):
+    paired = localization['paired_both_valid']
+    current, original = paired['current']['mean_px'], paired['original_recorded']['mean_px']
+    return current - original if current is not None and original is not None else None
+
+
+def flatten(name, method, scope, auto, human, timing, *, split='development'):
+    row = dict(id=name, group=name.split('-')[0], split=split, method=method, scope=scope,
                frames=auto['frames'], point_frames=auto['point_frames'],
                invalid_point_frames=auto['invalid_point_frames'],
                program_valid_rate=auto['program_valid_rate'],
@@ -71,7 +78,10 @@ def flatten(name, method, scope, auto, human, timing):
     return row
 
 
-def summarize(output, comparison_root):
+def summarize(output, comparison_root, *, split='development'):
+    if split not in ('development', 'holdout'):
+        raise ValueError('split must be development or holdout')
+    ids = IDS if split == 'development' else HOLDOUT_IDS
     output, comparison_root = Path(output).resolve(), Path(comparison_root).resolve()
     if output.exists() or output.is_relative_to(comparison_root) or output.is_relative_to(ROOT / 'data'):
         raise ValueError('Choose a new output outside source data/comparison directories')
@@ -79,11 +89,20 @@ def summarize(output, comparison_root):
     for path, expected in manifest.items():
         if digest(comparison_root / path) != expected:
             raise ValueError(f'Comparison artifact changed: {path}')
+    freeze = json.loads((comparison_root / 'freeze.json').read_text()) if split == 'holdout' else None
     output.mkdir(parents=True)
     rows, markers, recovery_rows, center_rows, transitions, flags, sources = [], [], [], [], [], [], {}
-    for name in IDS:
+    sources[str(comparison_root / 'artifact_sha256.json')] = digest(comparison_root / 'artifact_sha256.json')
+    if freeze is not None:
+        sources[str(comparison_root / 'freeze.json')] = digest(comparison_root / 'freeze.json')
+    for name in ids:
         cmp_path = comparison_root / name / 'comparison.json'
         comparison = json.loads(cmp_path.read_text())
+        if freeze is not None:
+            if (comparison.get('evaluation_role') != 'holdout'
+                    or comparison['implementation_sha256'] != freeze['implementation_sha256']
+                    or any(comparison['adaptive_parameters'].get(k) != v for k, v in freeze['parameters'].items())):
+                raise ValueError(f'{name}: holdout output differs from frozen implementation/parameters')
         recording = Path(comparison['recording'])
         reviews = {'baseline': Path(str(recording) + '_review'),
                    'adaptive': Path(str(recording) + '_review_adaptive_b31_c5')}
@@ -105,7 +124,7 @@ def summarize(output, comparison_root):
                 sessions[method], human[method], judged[method] = session, session.report(), session.rows()
                 if human[method]['status'] != 'complete' or human[method]['sample_overall']['pending']:
                     raise ValueError(f'{name}: {method} classification incomplete')
-                if method == 'adaptive' and human[method]['center_status'] != 'complete':
+                if method == 'adaptive' and session.state.get('require_centers') and human[method]['center_status'] != 'complete':
                     raise ValueError(f'{name}: centers incomplete')
                 if [m['sampled_point_frames'] for m in human[method]['by_phase'].values()] != [100, 400, 100]:
                     raise ValueError('Expected 5/20/5 frames, all 20 markers')
@@ -127,7 +146,7 @@ def summarize(output, comparison_root):
                       'intervention': (start, end), 'after': (end, len(session.frames))}
             times = np.array([int(f['monotonic_ns']) for f in session.frames], dtype=np.int64)
             ref = np.load(recording / 'reference_px.npy', allow_pickle=False)
-            trial = dict(id=name, split='development', visual_phase_spec=spec,
+            trial = dict(id=name, split=split, visual_phase_spec=spec,
                          baseline_replay_audit=comparison['baseline_replay_audit'], methods={})
             for method in ('baseline', 'adaptive'):
                 tracks = read_rows(comparison_root / name / method / 'tracks.csv')
@@ -149,7 +168,7 @@ def summarize(output, comparison_root):
                             raise ValueError('Recomputed validity differs from prior comparison')
                     selected = [r for r in judged[method] if left <= r['record_index'] < right]
                     h = metrics(selected)
-                    entry = flatten(name, method, scope, auto, h, comparison['methods'][method])
+                    entry = flatten(name, method, scope, auto, h, comparison['methods'][method], split=split)
                     pre_h = human[method]['by_phase']['干扰前']['correct_tracking_rate']
                     pre_a = comparison['methods'][method]['phases']['before']['program_valid_rate']
                     entry['human_correct_drop_from_pre_pp'] = 100 * (pre_h - h['correct_tracking_rate'])
@@ -182,8 +201,7 @@ def summarize(output, comparison_root):
                 flat.update({f'adaptive_{k}': v for k, v in loc['current_valid'].items()})
                 for method, stats in loc['paired_both_valid'].items():
                     flat.update({f'paired_{method}_{k}': v for k, v in stats.items()})
-                flat['paired_mean_difference_adaptive_minus_original_px'] = (
-                    loc['paired_both_valid']['current']['mean_px'] - loc['paired_both_valid']['original_recorded']['mean_px'])
+                flat['paired_mean_difference_adaptive_minus_original_px'] = paired_center_difference(loc)
                 center_rows.append(flat)
             for r in judged['adaptive']:
                 if r['error_px'] is not None and r['error_px'] > 10:
@@ -221,12 +239,14 @@ def summarize(output, comparison_root):
     write_csv(output / 'center_quality_flags.csv', flags)
     write_csv(output / 'groups.csv', groups)
     write_json(output / 'paired_human_transitions.json', transitions)
-    summary = dict(evaluation_date='2026-12-12', scope='four development recordings only',
-                   records=list(IDS), groups=groups, metrics=rows, localization_auxiliary=center_rows,
-                   center_quality_flags=flags, human_point_frames=2400, centered_point_frames=2400,
+    summary = dict(evaluation_date='2026-12-12', scope=f'{len(ids)} {split} recordings only',
+                   records=list(ids), groups=groups, metrics=rows, localization_auxiliary=center_rows,
+                   center_quality_flags=flags,
+                   human_point_frames=sum(r['human_sample_count'] for r in rows if r['method'] == 'adaptive' and r['scope'] == 'whole'),
+                   centered_point_frames=sum(r['centered_points'] for r in center_rows if r['scope'] == 'whole'),
                    primary_endpoints=['human_correct_rate', 'human_missed_rate', 'human_wrong_rate',
                                       'program_valid_rate', 'loss/recovery', 'offline_processing_time'],
-                   localization_role='auxiliary; no annotation-repeatability measurement; raw outliers retained',
+                   localization_role='auxiliary only where annotated; missing centers have null distances, not zero; no annotation-repeatability measurement',
                    aggregation='equal weight per recording; sample SD across recordings; no independent-point significance claim')
     write_json(output / 'summary.json', summary)
     sources.update({str(ROOT / file): digest(ROOT / file) for file in (
@@ -240,7 +260,9 @@ def summarize(output, comparison_root):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--comparison-root', type=Path,
-                        default=ROOT / 'docs/experiments/results/adaptive_development_20261211_b31_c5')
+    parser.add_argument('--split', choices=('development', 'holdout'), default='development')
+    parser.add_argument('--comparison-root', type=Path)
     args = parser.parse_args()
-    summarize(args.output, args.comparison_root)
+    default_root = ('adaptive_development_20261211_b31_c5' if args.split == 'development'
+                    else 'adaptive_holdout_20261212_b31_c5')
+    summarize(args.output, args.comparison_root or ROOT / 'docs/experiments/results' / default_root, split=args.split)
