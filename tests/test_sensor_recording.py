@@ -177,7 +177,64 @@ class RecordingTests(unittest.TestCase):
         self.assertEqual([r["frame"] for r in rows(recordings[0] / "frames.csv")], ["1", "2", "3"])
         self.assertEqual(len(rows(recordings[0] / "events.csv")), 2)
         for recording in recordings:
-            self.assertTrue(self.check(recording, replay=True)["replay_matches"])
+            checked = self.check(recording, replay=True)
+            self.assertTrue(checked["replay_matches"])
+            self.assertEqual(checked["detector"], {"name": "baseline"})
+
+    def test_live_detector_selection_recording_and_comparison(self):
+        live = script("sensor_live")
+        compare = script("compare_adaptive_recording").compare_recording
+        shaded = (image(2) * np.linspace(.45, 1, 220)[None, :, None]).astype(np.uint8)
+        for name in ("baseline", "adaptive"):
+            with self.subTest(detector=name):
+                camera = mock.MagicMock()
+                camera.__enter__.return_value = camera
+                camera.read.side_effect = [image(1), shaded, shaded, image(1)]
+                args = ["sensor_live.py", "--config", str(self.config.path), "--detector", name]
+                with (
+                    mock.patch.object(live, "SensorCamera", return_value=camera),
+                    mock.patch.object(live, "ensure_gui"),
+                    mock.patch.object(live.cv2, "imshow") as show,
+                    mock.patch.object(live.cv2, "destroyAllWindows"),
+                    mock.patch.object(live.cv2, "getWindowProperty", return_value=1),
+                    mock.patch.object(live.cv2, "waitKey", side_effect=list(map(ord, "r12q"))),
+                    mock.patch.object(sys, "argv", args),
+                ):
+                    live.main()
+                self.assertIn(name, show.call_args.args[0])
+                recording = max(self.config.output_dir.iterdir())
+                checked = self.check(recording, replay=True)
+                self.assertEqual(checked["detector"]["name"], name)
+                self.assertEqual(checked["events"], 2)
+                self.assertTrue(checked["replay_matches"])
+                count = int(rows(recording / "frames.csv")[0]["valid_count"])
+                if name == "adaptive":
+                    self.assertEqual(count, 20)
+                    self.assertEqual(checked["detector"], {"name": "adaptive", "block_size": 31, "c": 5})
+                    self.assertTrue((recording / "source/utils/sensor_adaptive_detection.py").is_file())
+                    with self.assertRaisesRegex(ValueError, "录制参数"):
+                        compare(recording, self.folder / "wrong_parameters", c=7)
+                else:
+                    self.assertLess(count, 20)
+                report = compare(recording, self.folder / name, repeats=1)
+                self.assertTrue(report[f"{name}_replay_matches_recording"])
+                self.assertTrue(report[f"{name}_replay_audit"]["valid_flags_match_recording"])
+                self.assertGreater(report["methods"]["adaptive"]["program_valid_rate"],
+                                   report["methods"]["baseline"]["program_valid_rate"])
+
+    def test_legacy_recording_defaults_to_baseline_and_unknown_detector_fails(self):
+        recorder = self.recorder()
+        self.write(recorder, image(), 0)
+        recorder.close()
+        path = recorder.path / "metadata.json"
+        metadata = json.loads(path.read_text(encoding="utf-8"))
+        del metadata["detector"]
+        path.write_text(json.dumps(metadata), encoding="utf-8")
+        self.assertEqual(self.check(recorder.path, replay=True)["detector"], {"name": "baseline"})
+        metadata["detector"] = {"name": "unknown"}
+        path.write_text(json.dumps(metadata), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "未知检测器"):
+            self.check(recorder.path, replay=True)
 
     def test_headless_record_and_capture_failure(self):
         live = script("sensor_live")

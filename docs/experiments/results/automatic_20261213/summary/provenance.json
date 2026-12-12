@@ -1,0 +1,16 @@
+{
+  "clips": 23,
+  "frames": 10197,
+  "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Core(TM) i9-14900HX",
+  "unit": "ms except modules/<ID>.csv (ns)",
+  "measured_runs": 3,
+  "uninstrumented_runs": 3,
+  "opencv_threads": 1,
+  "algorithm_hashes": "see each comparison.json",
+  "script_sha256": {
+    "scripts/benchmark_tracking.py": "7c7238ef4118e12b104710e45686686e6c82cc1e221f75ca397e8b1c8fc0c6d8",
+    "scripts/summarize_tracking_benchmark.py": "924bd9a59d9cbfcc19b274ddd4409dd23bfd0ebd130995b7cf2e099d4c43c98d",
+    "docs/experiments/results/LD01_pilot/audit_motion.py": "b78bf3d602168d9c80803ef58f7d131029fde1201f7603c037824c2f157fd914"
+  }
+}

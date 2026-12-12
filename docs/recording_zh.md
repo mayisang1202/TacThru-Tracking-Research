@@ -1,6 +1,6 @@
-# 追踪实验记录（PNG 第一版）
+# 追踪实验记录（PNG）
 
-本次只增加记录与校验，不修改检测、匹配、滤波、参考点或相机设置。
+实时追踪支持固定阈值和高斯自适应阈值。两种模式共用匹配、滤波、参考点和相机设置。
 录制开始不会重置追踪器：保存首个记录帧处理前的 kf_x、kf_cov，支持中途按 R 后复现。
 
 ## 操作
@@ -8,8 +8,12 @@
 在 WSL 的项目目录执行：
 
 ```bash
-.venv/bin/python scripts/sensor_live.py --config cfg/sensor/standalone.yaml --record
+# 选一条运行，切换时先按小写 q 退出原窗口
+.venv/bin/python scripts/sensor_live.py --detector baseline
+.venv/bin/python scripts/sensor_live.py --detector adaptive
 ```
+
+省略 `--detector` 时使用 `baseline`，沿用配置中的固定阈值。`adaptive` 使用 Gaussian 31×31、C=5。窗口标题和状态栏显示当前检测器，右侧显示对应的检测图。
 
 - `--record`：第一帧起记录；不加此项则按 R 开始。
 - R：开始/停止，每次开始建立独立目录，不覆盖之前的记录。
@@ -31,8 +35,8 @@
 | reference_px.npy、reference.npz、reference.png | 该次实验参考点快照（原参考预览存在时才复制 PNG） |
 | initial_tracker.npz | 首个记录帧处理前的滤波位置和协方差 |
 | config.yaml、intrinsics.yaml | 配置原文、启用去畸变时的标定原文 |
-| metadata.json | 有效配置、几何、依赖版本、Git HEAD/工作区状态、记录完成状态 |
-| source/ | 实际运行的六个核心 Python 文件与元数据中的 SHA-256；包括尚未提交的文件内容 |
+| metadata.json | `detector.name` 记录实时模式，自适应模式还保存 `block_size`、`c`。另有有效配置、几何、依赖版本、Git HEAD/工作区状态、记录完成状态 |
+| source/ | 采集与检测源码快照，对应 SHA-256 保存在元数据中 |
 
 `record_index` 在每段记录中从 0 开始，关联 PNG、frames、candidates、displacements、events。
 `frame` 是程序启动以来的循环编号，R 中途开始时可能大于 0。
@@ -55,7 +59,9 @@
 `--replay` 额外按时间顺序读取 PNG，恢复记录前状态，用**当前安装的代码**重算并核对候选点、valid 和滤波位置。
 不会执行记录里归档的代码，不会连接相机，不会改写实验数据。
 返回 replay_matches=true 表示在 0.0001 像素的绝对容差下重放一致，并不表示实际跟踪正确。
-若更新算法或依赖，原记录的重放对比可能失败；旧结果仍然保留。比较改进算法的输出功能尚未实现。
+若更新算法或依赖，原记录的重放对比可能失败；旧结果仍然保留。重放按 `metadata.json` 的 `detector` 选择检测器，没有该字段的旧录像按 baseline 处理。
+
+`scripts/compare_adaptive_recording.py` 对同一录像离线运行两种方法，用录制时的检测器核对保存的轨迹。自适应录像沿用默认 31×31、C=5 即可。比较报告用 `recorded_detector` 标明录制模式，重放核对字段以对应的 `baseline_` 或 `adaptive_` 开头。
 
 正常结束为 complete。崩溃可能留下 recording 或 interrupted，检查器会拒绝把它当完整实验。
 frames.csv 是已提交帧索引；写盘错误可能留下尚未提交的 PNG/CSV 行，应保留现场，不要手工补行伪造完整记录。

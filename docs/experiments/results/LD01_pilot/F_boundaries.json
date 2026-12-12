@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "experiment_id": "LD01-F",
+  "recording": "20261212T182219_902507Z",
+  "frames_csv_sha256": "c754c58ac8663f2e6ce879c973c057301dc638a9bb9c4d6efcfe8d724ecf1b29",
+  "original_events_sha256": "dc4002e32db30a1ee42b00b98895015c3c1b8125d9cd2150cda383cf2abae621",
+  "start_index": 120,
+  "end_index": 251,
+  "definition": "可见手指入画至残影退出，首帧包含，末帧不含。另记可见受压形变估计和动作区间。无力真值。",
+  "index_convention": "zero-based record_index [start,end), seconds from first frame",
+  "boundary_source": "visual review of preprocessed frames and independent dark-core motion",
+  "start_elapsed_s": 7.621854631,
+  "end_elapsed_s": 15.798090053,
+  "start_transition_range_indices": [
+    119,
+    121
+  ],
+  "end_transition_range_indices": [
+    250,
+    252
+  ],
+  "start_key_s": 6.707828087,
+  "end_key_s": 16.926845173,
+  "start_minus_key_s": 0.9140265439999995,
+  "end_minus_key_s": -1.128755120000001,
+  "press_estimate": {
+    "start": {
+      "frame": 137,
+      "seconds": 8.653659029
+    },
+    "end": {
+      "frame": 245,
+      "seconds": 15.446481933
+    },
+    "onset_range": [
+      {
+        "frame": 134,
+        "seconds": 8.484739154
+      },
+      {
+        "frame": 139,
+        "seconds": 8.773688512
+      }
+    ],
+    "release_range": [
+      {
+        "frame": 243,
+        "seconds": 15.31864749
+      },
+      {
+        "frame": 247,
+        "seconds": 15.541910765
+      }
+    ]
+  },
+  "cycles": [
+    {
+      "outbound_start": {
+        "frame": 170,
+        "seconds": 10.753756814
+      },
+      "endpoint_start": {
+        "frame": 175,
+        "seconds": 11.104314856
+      },
+      "return_start": {
+        "frame": 177,
+        "seconds": 11.232075226
+      },
+      "return_end": {
+        "frame": 181,
+        "seconds": 11.488010651
+      }
+    },
+    {
+      "outbound_start": {
+        "frame": 206,
+        "seconds": 12.987932246
+      },
+      "endpoint_start": {
+        "frame": 213,
+        "seconds": 13.403515471
+      },
+      "return_start": {
+        "frame": 218,
+        "seconds": 13.723685794
+      },
+      "return_end": {
+        "frame": 224,
+        "seconds": 14.106164087
+      }
+    }
+  ]
+}

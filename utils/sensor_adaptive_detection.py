@@ -1,9 +1,19 @@
-"""Experimental local-threshold detector; never installed into the live pipeline."""
+"""Local-threshold detection and detector selection for live tracking and replay."""
 
 import cv2
 import numpy as np
 
-from utils.sensor_io import crop_coords
+from utils.sensor_io import crop_coords, make_detector
+
+
+def make_tracking_detector(config, preprocessor, spec):
+    """Use the same detector settings for capture and recorded-state replay."""
+    if spec == {"name": "baseline"}:
+        return make_detector(config, preprocessor)
+    if isinstance(spec, dict) and spec.get("name") == "adaptive":
+        if type(spec.get("c")) in (int, float) and "block_size" in spec:
+            return make_adaptive_detector(config, preprocessor, block_size=spec["block_size"], c=spec["c"])
+    raise ValueError(f"未知检测器或参数不完整：{spec}")
 
 
 def make_adaptive_detector(config, preprocessor, *, block_size=31, c=5.0):

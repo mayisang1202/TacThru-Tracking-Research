@@ -27,6 +27,7 @@ def source_snapshot(destination):
     names = [
         "scripts/sensor_live.py", "utils/proc_utils.py", "utils/sensor_io.py",
         "utils/sensor_reference.py", "utils/sensor_ui.py", "utils/sensor_recording.py",
+        "utils/sensor_adaptive_detection.py",
     ]
     hashes = {}
     for name in names:
@@ -58,7 +59,7 @@ def source_snapshot(destination):
 class ExperimentRecorder:
     """Synchronous PNG recording: no silent drops, no tracker resets on R."""
 
-    def __init__(self, config, preprocessor, reference, reference_metadata, tracker):
+    def __init__(self, config, preprocessor, reference, reference_metadata, tracker, *, detector_spec=None):
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
         self.path = config.output_dir / stamp
         self.path.mkdir(parents=True, exist_ok=False)
@@ -86,6 +87,7 @@ class ExperimentRecorder:
                 "write_ms": "PNG encoding/write plus result CSV writes/flush; excludes frames.csv commit",
             },
             "geometry": preprocessor.geometry, "config": config.data,
+            "detector": dict(detector_spec) if detector_spec is not None else {"name": "baseline"},
             "reference_metadata": reference_metadata,
             "initial_state": "initial_tracker.npz is state BEFORE first recorded frame",
             "configured_fps": config.fps,

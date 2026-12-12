@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-13",
+  "action": "excluded_from_analysis_original_files_retained",
+  "reason": "实验者指定本批快移原序号 1、2、4 为废样，未按追踪得分筛选。原目录保留。",
+  "recordings": [
+    {
+      "original_ordinal": 1,
+      "recording": "20261212T190630_950443Z",
+      "first_frame_local": "2026-12-13T03:06:30.987224+08:00",
+      "frames": 230,
+      "status": "complete",
+      "seconds": 14.435723166,
+      "event_labels": [
+        "interference_start"
+      ],
+      "keys_s": [
+        6.16468903
+      ],
+      "metadata_sha256": "7e9f3572ea2d2bf36dfe50dbd222a23092b522e6747a246845f136b3326dacbf"
+    },
+    {
+      "original_ordinal": 2,
+      "recording": "20261212T190651_879145Z",
+      "first_frame_local": "2026-12-13T03:06:51.913317+08:00",
+      "frames": 201,
+      "status": "complete",
+      "seconds": 12.485034892,
+      "event_labels": [
+        "interference_start",
+        "interference_end"
+      ],
+      "keys_s": [
+        6.636757727,
+        12.01035835
+      ],
+      "metadata_sha256": "49478c08313368297dd66151f883068493f923389483726f55130997f97d468e"
+    },
+    {
+      "original_ordinal": 4,
+      "recording": "20261212T190747_988887Z",
+      "first_frame_local": "2026-12-13T03:07:48.033390+08:00",
+      "frames": 249,
+      "status": "complete",
+      "seconds": 15.552046065,
+      "event_labels": [
+        "interference_start"
+      ],
+      "keys_s": [
+        6.107578576
+      ],
+      "metadata_sha256": "03875724a222079b13606057d16d24f3e38f27b00fb26cc850f09e2ecef79f2f"
+    }
+  ]
+}

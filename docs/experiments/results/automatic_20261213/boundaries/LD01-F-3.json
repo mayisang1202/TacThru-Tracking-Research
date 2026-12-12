@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "experiment_id": "LD01-F-3",
+  "recording": "20261212T190852_155624Z",
+  "frames_csv_sha256": "d9720d9db8cd3a0cfa71c463fd9c4e19f6758fe1a2b211d8cb9adbe5871c5aea",
+  "original_events_sha256": "7bc48c6eb56122254a6f3bdcc244b2f1c4560b1cce57a5ba2b36b5bf3fc0ca9a",
+  "definition": "原图去畸变后标记区内指腹明显出现至退出的估计窗口，按颜色与画面核对，不使用 valid 或按键。帧号从 0 起，左闭右开。边界各上下浮动 2 帧做敏感性分析。",
+  "start_index": 118,
+  "end_index": 270,
+  "start_elapsed_s": 7.384584316,
+  "end_elapsed_s": 16.933143075,
+  "start_transition_range_indices": [
+    116,
+    120
+  ],
+  "end_transition_range_indices": [
+    268,
+    272
+  ],
+  "deformation": {
+    "definition": "相对前70帧各点暗心中位位置，可测点偏移的P85连续至少3帧达到0.55 px，取最早起点至最后终点。仅为明显形变包络，不能确定物理接触或持续施压。",
+    "start_index": 125,
+    "end_index": 247,
+    "start_elapsed_s": 7.82995991,
+    "end_elapsed_s": 15.468709641
+  },
+  "cycles": [
+    {
+      "outbound_start": {
+        "record_index": 161,
+        "elapsed_s": 10.089223565
+      },
+      "endpoint_start": {
+        "record_index": 167,
+        "elapsed_s": 10.503376741
+      },
+      "return_start": {
+        "record_index": 188,
+        "elapsed_s": 11.808390676
+      },
+      "end_exclusive": {
+        "record_index": 194,
+        "elapsed_s": 12.158577675
+      }
+    },
+    {
+      "outbound_start": {
+        "record_index": 214,
+        "elapsed_s": 13.431671311
+      },
+      "endpoint_start": {
+        "record_index": 222,
+        "elapsed_s": 13.908968552
+      },
+      "return_start": {
+        "record_index": 244,
+        "elapsed_s": 15.277998131
+      },
+      "end_exclusive": {
+        "record_index": 250,
+        "elapsed_s": 15.659709267
+      }
+    }
+  ],
+  "cycle_source": "LD01_formal/fast_acquisition_check.json"
+}

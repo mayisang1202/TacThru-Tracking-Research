@@ -16,7 +16,8 @@ import numpy as np
 import yaml
 
 from utils.proc_utils import KeypointsKFProcessor
-from utils.sensor_io import FramePreprocessor, SensorConfig, make_detector
+from utils.sensor_adaptive_detection import make_tracking_detector
+from utils.sensor_io import FramePreprocessor, SensorConfig
 
 
 def read_rows(path):
@@ -61,8 +62,10 @@ def check_recording(directory, *, replay=False):
         config = SensorConfig(cfg_path)
         preprocess = FramePreprocessor(config)
         require(preprocess.geometry == metadata["geometry"], "Calibration/preprocessing differs from recorded geometry")
-        tracker = KeypointsKFProcessor(reference, make_detector(config, preprocess), sort_tolerance=None,
-                                      **config.tracker_kwargs())
+        # Recordings made before detector selection always used baseline.
+        detector_spec = metadata.get("detector", {"name": "baseline"})
+        detector = make_tracking_detector(config, preprocess, detector_spec)
+        tracker = KeypointsKFProcessor(reference, detector, sort_tolerance=None, **config.tracker_kwargs())
         with np.load(directory / "initial_tracker.npz", allow_pickle=False) as initial:
             require(initial["kf_x"].shape == (n, 2) and initial["kf_cov"].shape == (n, 2, 2), "Invalid initial state")
             require(np.isfinite(initial["kf_x"]).all() and np.isfinite(initial["kf_cov"]).all(), "Non-finite initial state")
@@ -127,7 +130,7 @@ def check_recording(directory, *, replay=False):
                     "Event/frame mismatch")
     span = (int(frames[-1]["monotonic_ns"]) - first_ns) / 1e9
     return {
-        "frames": len(frames), "markers": n, "events": len(events),
+        "frames": len(frames), "markers": n, "events": len(events), "detector": detector_spec,
         "program_valid_rate": total_valid / (len(frames) * n),
         "host_read_fps": (len(frames) - 1) / span if span > 0 else None,
         "mean_processing_ms": float(np.mean([float(f["processing_ms"]) for f in frames])),

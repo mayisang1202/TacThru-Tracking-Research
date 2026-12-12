@@ -75,7 +75,7 @@ def replay_difference(result, positions, valid, candidates, label):
     """Audit coordinate differences; validity/count differences still stop comparison."""
     np.testing.assert_array_equal(result["valid"], valid, err_msg=label)
     if result["all_kpts"].shape != candidates.shape:
-        raise ValueError(f"{label}: 原算法候选数量发生变化")
+        raise ValueError(f"{label}: 录制检测器的候选数量发生变化")
     differences = {}
     for key, saved in (("marker", positions), ("all_kpts", candidates)):
         current = result[key]
@@ -116,6 +116,11 @@ def compare_recording(recording, output, *, block_size=31, c=5.0, repeats=3, win
                 or phase_spec.get("original_events_sha256") != before.get("events.csv")):
             raise ValueError("图像阶段边界与录像名称/帧表/原始事件校验值不一致")
     checked = check_recording(recording)
+    recorded_detector = checked["detector"]
+    recorded_method = recorded_detector["name"]
+    if recorded_method == "adaptive" and (block_size, c) != (recorded_detector["block_size"], recorded_detector["c"]):
+        raise ValueError("核对自适应录像时需使用录制参数 "
+                         f"--block-size {recorded_detector['block_size']} --c {recorded_detector['c']}")
     frames = read_rows(recording / "frames.csv")
     tracks = read_rows(recording / "displacements.csv")
     events = read_rows(recording / "events.csv")
@@ -193,10 +198,10 @@ def compare_recording(recording, output, *, block_size=31, c=5.0, repeats=3, win
                         start = time.perf_counter_ns()
                         result = trackers[name](processed)
                         timing[name][repeat, i] = (time.perf_counter_ns() - start) / 1e6
-                        if name == "baseline":
+                        if name == recorded_method:
                             if not audit_coordinate_drift:
                                 assert_result_matches(result, saved_positions[i], saved_valid[i], saved_candidates[i],
-                                                      f"原算法重放不一致：帧 {i}")
+                                                      f"{name} 重放不一致：帧 {i}")
                             if repeat == 0:
                                 replay_audit.append(replay_difference(
                                     result, saved_positions[i], saved_valid[i], saved_candidates[i], f"帧 {i}"))
@@ -219,10 +224,11 @@ def compare_recording(recording, output, *, block_size=31, c=5.0, repeats=3, win
     report = {
         "comparison_version": 2, "recording": str(recording), "integrity_passed": True,
         "evaluation_role": evaluation_role,
-        "baseline_replay_matches_recording": replay_matches, "source_unchanged": True,
+        "recorded_detector": recorded_detector, "source_unchanged": True,
+        f"{recorded_method}_replay_matches_recording": replay_matches,
         "baseline_source": "offline_replay_of_original_algorithm",
         "visual_phase_spec": phase_spec,
-        "baseline_replay_audit": {
+        f"{recorded_method}_replay_audit": {
             "policy": "audit_coordinates_require_validity_and_counts" if audit_coordinate_drift else "strict",
             "valid_flags_match_recording": True, "candidate_counts_match_recording": True,
             "coordinate_tolerance_px": 1e-4,
@@ -327,7 +333,7 @@ def compare_recording(recording, output, *, block_size=31, c=5.0, repeats=3, win
     write_csv(output / "summary.csv", table)
     write_json(output / "comparison.json", report)
     lines = ["局部自适应阈值离线对比（程序有效性，不是真实准确率）",
-             f"录像：{recording.name}；{count} 帧；原录像未修改；原算法与保存结果严格一致：{replay_matches}。",
+             f"录像：{recording.name}；{count} 帧；原录像未修改；{recorded_method} 重放与保存结果严格一致：{replay_matches}。",
              f"新方法：Gaussian adaptive，block_size={block_size}，C={c}；其余 blob 过滤和跟踪参数相同。"]
     for name, metrics in report["methods"].items():
         loss, timing_ms = metrics["any_marker_invalid"], metrics["offline_tracking_ms"]
@@ -352,7 +358,7 @@ def main():
                         help="记录数据用途；holdout 应使用事先冻结的参数，不据本轮结果调参")
     parser.add_argument("--phase-spec", type=Path, help="已校正的图像阶段 JSON；按帧边界计算前/中/后和恢复")
     parser.add_argument("--audit-coordinate-drift", action="store_true",
-                        help="显式记录原算法坐标重放差异；有效标志/候选数量仍必须一致。默认严格一致检查。")
+                        help="记录采集所用检测器的坐标重放差异；有效标志/候选数量仍必须一致。默认严格一致检查。")
     parser.add_argument("--window", nargs=3, action="append", default=[], metavar=("NAME", "START", "END"),
                         help="额外比较 [START,END) 秒窗口；不重置轨迹，不裁剪输入")
     args = parser.parse_args()

@@ -1,0 +1,963 @@
+{
+  "date": "2026-12-13",
+  "scope": "正式快移采集初查。时间按首帧起算，按键为事件时间。动作窗根据指腹位置和黑点变化粗定，record_index 从 0 起，左闭右开，未作最终分段。",
+  "pilot_reference": "20261212T182219_902507Z",
+  "motion_method": "试录 audit_motion.py 的 cores，去畸变后参考点周围 39×39 像素；主读数 B+G+R < 85，75 与 95 只校验估读稳定性。偏移相对每次去程前 5 帧可测坐标逐轴中位数。步长要求同编号相邻帧均可测，含起动前帧到起动帧，峰值帧为后帧。",
+  "recordings": [
+    {
+      "frames": 430,
+      "markers": 20,
+      "events": 2,
+      "detector": {
+        "name": "adaptive",
+        "block_size": 31,
+        "c": 5.0
+      },
+      "program_valid_rate": 0.9983720930232558,
+      "host_read_fps": 15.888688524876482,
+      "mean_processing_ms": 17.463532572093023,
+      "mean_write_ms": 13.79016201395349,
+      "replay_matches": true,
+      "note": "valid rate is NOT accuracy; host_read_fps is not hardware exposure FPS",
+      "id": "LD01-F-1",
+      "recording": "20261212T190711_721453Z",
+      "seconds": 27.000340483,
+      "keys_s": [
+        6.046891908,
+        19.618655744
+      ],
+      "event_labels": [
+        "interference_start",
+        "interference_end"
+      ],
+      "frame_interval_ms_median_max": [
+        63.976476999999974,
+        97.52747799999995
+      ],
+      "same_as_pilot": {
+        "detector": true,
+        "geometry": true,
+        "config": true,
+        "source": true,
+        "reference.npz": true,
+        "config.yaml": true,
+        "intrinsics.yaml": true,
+        "reference_px.npy": true
+      },
+      "sha256": {
+        "frames.csv": "682fc42ea6ee1dfa39ff93c6a5f01b2bbbf47f2938aca1cfa720707a4fecb070",
+        "events.csv": "7a3c760a98598baaa677ba05b0deb170e363067054e877dffa8e1b395fbfaa0c",
+        "metadata.json": "3049413d40d7423e8be8dab2223ad6dfff94310bc150b28042a86570de8a2c6f"
+      },
+      "original_ordinal": 3,
+      "approximate_cycles": [
+        {
+          "cycle": 1,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 158,
+              "elapsed_s": 9.948065445
+            },
+            "endpoint_start": {
+              "record_index": 165,
+              "elapsed_s": 10.38018083
+            },
+            "return_start": {
+              "record_index": 199,
+              "elapsed_s": 12.5117143
+            },
+            "end_exclusive": {
+              "record_index": 208,
+              "elapsed_s": 13.094184912
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 9.79327,
+                "marker_id": 18,
+                "record_index": 165
+              },
+              "peak_step": {
+                "px": 3.23334,
+                "marker_id": 13,
+                "record_index": 160
+              },
+              "peak_step_dt_ms": 65.572,
+              "measured_pairs": 862,
+              "total_pairs": 1000,
+              "max_marker0_offset_px": 0.3145
+            },
+            "75": {
+              "peak_offset": {
+                "px": 9.66667,
+                "marker_id": 18,
+                "record_index": 164
+              },
+              "peak_step": {
+                "px": 3.42484,
+                "marker_id": 13,
+                "record_index": 160
+              },
+              "peak_step_dt_ms": 65.572,
+              "measured_pairs": 837,
+              "total_pairs": 1000,
+              "max_marker0_offset_px": 0.4852
+            },
+            "95": {
+              "peak_offset": {
+                "px": 9.72791,
+                "marker_id": 18,
+                "record_index": 163
+              },
+              "peak_step": {
+                "px": 3.16601,
+                "marker_id": 13,
+                "record_index": 160
+              },
+              "peak_step_dt_ms": 65.572,
+              "measured_pairs": 910,
+              "total_pairs": 1000,
+              "max_marker0_offset_px": 0.4419
+            }
+          }
+        },
+        {
+          "cycle": 2,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 235,
+              "elapsed_s": 14.803788284
+            },
+            "endpoint_start": {
+              "record_index": 244,
+              "elapsed_s": 15.416342828
+            },
+            "return_start": {
+              "record_index": 259,
+              "elapsed_s": 16.381307516
+            },
+            "end_exclusive": {
+              "record_index": 280,
+              "elapsed_s": 17.696398832
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 12.8892,
+                "marker_id": 18,
+                "record_index": 245
+              },
+              "peak_step": {
+                "px": 5.0393,
+                "marker_id": 18,
+                "record_index": 237
+              },
+              "peak_step_dt_ms": 64.559,
+              "measured_pairs": 845,
+              "total_pairs": 900,
+              "max_marker0_offset_px": 0.5402
+            },
+            "75": {
+              "peak_offset": {
+                "px": 13.56851,
+                "marker_id": 18,
+                "record_index": 244
+              },
+              "peak_step": {
+                "px": 5.14872,
+                "marker_id": 18,
+                "record_index": 237
+              },
+              "peak_step_dt_ms": 64.559,
+              "measured_pairs": 829,
+              "total_pairs": 900,
+              "max_marker0_offset_px": 0.5006
+            },
+            "95": {
+              "peak_offset": {
+                "px": 12.94887,
+                "marker_id": 18,
+                "record_index": 245
+              },
+              "peak_step": {
+                "px": 4.98677,
+                "marker_id": 18,
+                "record_index": 237
+              },
+              "peak_step_dt_ms": 64.559,
+              "measured_pairs": 872,
+              "total_pairs": 900,
+              "max_marker0_offset_px": 0.7698
+            }
+          }
+        }
+      ]
+    },
+    {
+      "frames": 411,
+      "markers": 20,
+      "events": 2,
+      "detector": {
+        "name": "adaptive",
+        "block_size": 31,
+        "c": 5.0
+      },
+      "program_valid_rate": 0.998661800486618,
+      "host_read_fps": 15.940407354738328,
+      "mean_processing_ms": 17.349289442822382,
+      "mean_write_ms": 13.782391374695864,
+      "replay_matches": true,
+      "note": "valid rate is NOT accuracy; host_read_fps is not hardware exposure FPS",
+      "id": "LD01-F-2",
+      "recording": "20261212T190814_294221Z",
+      "seconds": 25.72079815,
+      "keys_s": [
+        5.957742926,
+        18.333230711
+      ],
+      "event_labels": [
+        "interference_start",
+        "interference_end"
+      ],
+      "frame_interval_ms_median_max": [
+        63.86965199999928,
+        102.7855510000002
+      ],
+      "same_as_pilot": {
+        "detector": true,
+        "geometry": true,
+        "config": true,
+        "source": true,
+        "reference.npz": true,
+        "config.yaml": true,
+        "intrinsics.yaml": true,
+        "reference_px.npy": true
+      },
+      "sha256": {
+        "frames.csv": "ddf8ad488d446de7b7e68a8f196cd1cca955cf4d219c73d63ee6bb6b2947a05c",
+        "events.csv": "99e4453dd500825a982db752dd4326c95fe560c9175260f2ce5a0dbd36cceffc",
+        "metadata.json": "2f75e2ac07832c23e59d4b4566cf9ca774cc5d96d96d3e7d035da4b2ca155f57"
+      },
+      "original_ordinal": 5,
+      "approximate_cycles": [
+        {
+          "cycle": 1,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 156,
+              "elapsed_s": 9.520180457
+            },
+            "endpoint_start": {
+              "record_index": 163,
+              "elapsed_s": 9.96531151
+            },
+            "return_start": {
+              "record_index": 182,
+              "elapsed_s": 11.206566993
+            },
+            "end_exclusive": {
+              "record_index": 193,
+              "elapsed_s": 11.912339712
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 11.15963,
+                "marker_id": 13,
+                "record_index": 159
+              },
+              "peak_step": {
+                "px": 4.59773,
+                "marker_id": 13,
+                "record_index": 158
+              },
+              "peak_step_dt_ms": 63.675,
+              "measured_pairs": 661,
+              "total_pairs": 740,
+              "max_marker0_offset_px": 0.5619
+            },
+            "75": {
+              "peak_offset": {
+                "px": 11.14027,
+                "marker_id": 13,
+                "record_index": 159
+              },
+              "peak_step": {
+                "px": 4.4657,
+                "marker_id": 13,
+                "record_index": 158
+              },
+              "peak_step_dt_ms": 63.675,
+              "measured_pairs": 643,
+              "total_pairs": 740,
+              "max_marker0_offset_px": 0.5619
+            },
+            "95": {
+              "peak_offset": {
+                "px": 11.15963,
+                "marker_id": 13,
+                "record_index": 159
+              },
+              "peak_step": {
+                "px": 4.7339,
+                "marker_id": 13,
+                "record_index": 158
+              },
+              "peak_step_dt_ms": 63.675,
+              "measured_pairs": 690,
+              "total_pairs": 740,
+              "max_marker0_offset_px": 0.6863
+            }
+          }
+        },
+        {
+          "cycle": 2,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 218,
+              "elapsed_s": 13.49896049
+            },
+            "endpoint_start": {
+              "record_index": 226,
+              "elapsed_s": 13.984012167
+            },
+            "return_start": {
+              "record_index": 254,
+              "elapsed_s": 15.790411614
+            },
+            "end_exclusive": {
+              "record_index": 262,
+              "elapsed_s": 16.305929264
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 13.98148,
+                "marker_id": 13,
+                "record_index": 224
+              },
+              "peak_step": {
+                "px": 6.4792,
+                "marker_id": 13,
+                "record_index": 220
+              },
+              "peak_step_dt_ms": 56.263,
+              "measured_pairs": 747,
+              "total_pairs": 880,
+              "max_marker0_offset_px": 0.6499
+            },
+            "75": {
+              "peak_offset": {
+                "px": 13.98148,
+                "marker_id": 13,
+                "record_index": 224
+              },
+              "peak_step": {
+                "px": 6.34856,
+                "marker_id": 13,
+                "record_index": 220
+              },
+              "peak_step_dt_ms": 56.263,
+              "measured_pairs": 726,
+              "total_pairs": 880,
+              "max_marker0_offset_px": 0.4299
+            },
+            "95": {
+              "peak_offset": {
+                "px": 13.99544,
+                "marker_id": 13,
+                "record_index": 224
+              },
+              "peak_step": {
+                "px": 6.39212,
+                "marker_id": 13,
+                "record_index": 220
+              },
+              "peak_step_dt_ms": 56.263,
+              "measured_pairs": 768,
+              "total_pairs": 880,
+              "max_marker0_offset_px": 0.7117
+            }
+          }
+        }
+      ]
+    },
+    {
+      "frames": 388,
+      "markers": 20,
+      "events": 2,
+      "detector": {
+        "name": "adaptive",
+        "block_size": 31,
+        "c": 5.0
+      },
+      "program_valid_rate": 0.9970360824742268,
+      "host_read_fps": 16.033918724748276,
+      "mean_processing_ms": 17.36888798969072,
+      "mean_write_ms": 13.677505229381444,
+      "replay_matches": true,
+      "note": "valid rate is NOT accuracy; host_read_fps is not hardware exposure FPS",
+      "id": "LD01-F-3",
+      "recording": "20261212T190852_155624Z",
+      "seconds": 24.136332898,
+      "keys_s": [
+        6.465279806,
+        17.93619334
+      ],
+      "event_labels": [
+        "interference_start",
+        "interference_end"
+      ],
+      "frame_interval_ms_median_max": [
+        63.6671910000004,
+        97.02172200000092
+      ],
+      "same_as_pilot": {
+        "detector": true,
+        "geometry": true,
+        "config": true,
+        "source": true,
+        "reference.npz": true,
+        "config.yaml": true,
+        "intrinsics.yaml": true,
+        "reference_px.npy": true
+      },
+      "sha256": {
+        "frames.csv": "d9720d9db8cd3a0cfa71c463fd9c4e19f6758fe1a2b211d8cb9adbe5871c5aea",
+        "events.csv": "7bc48c6eb56122254a6f3bdcc244b2f1c4560b1cce57a5ba2b36b5bf3fc0ca9a",
+        "metadata.json": "1f79adccaea10bc401627eaba4dce6607d4abe6f50357f149e510c22df789f57"
+      },
+      "original_ordinal": 6,
+      "approximate_cycles": [
+        {
+          "cycle": 1,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 161,
+              "elapsed_s": 10.089223565
+            },
+            "endpoint_start": {
+              "record_index": 167,
+              "elapsed_s": 10.503376741
+            },
+            "return_start": {
+              "record_index": 188,
+              "elapsed_s": 11.808390676
+            },
+            "end_exclusive": {
+              "record_index": 194,
+              "elapsed_s": 12.158577675
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 11.42003,
+                "marker_id": 12,
+                "record_index": 164
+              },
+              "peak_step": {
+                "px": 5.15413,
+                "marker_id": 12,
+                "record_index": 162
+              },
+              "peak_step_dt_ms": 63.826,
+              "measured_pairs": 651,
+              "total_pairs": 660,
+              "max_marker0_offset_px": 0.2652
+            },
+            "75": {
+              "peak_offset": {
+                "px": 11.37336,
+                "marker_id": 17,
+                "record_index": 164
+              },
+              "peak_step": {
+                "px": 5.20838,
+                "marker_id": 12,
+                "record_index": 162
+              },
+              "peak_step_dt_ms": 63.826,
+              "measured_pairs": 638,
+              "total_pairs": 660,
+              "max_marker0_offset_px": 0.3601
+            },
+            "95": {
+              "peak_offset": {
+                "px": 11.52233,
+                "marker_id": 12,
+                "record_index": 164
+              },
+              "peak_step": {
+                "px": 4.95931,
+                "marker_id": 12,
+                "record_index": 162
+              },
+              "peak_step_dt_ms": 63.826,
+              "measured_pairs": 656,
+              "total_pairs": 660,
+              "max_marker0_offset_px": 0.4011
+            }
+          }
+        },
+        {
+          "cycle": 2,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 214,
+              "elapsed_s": 13.431671311
+            },
+            "endpoint_start": {
+              "record_index": 222,
+              "elapsed_s": 13.908968552
+            },
+            "return_start": {
+              "record_index": 244,
+              "elapsed_s": 15.277998131
+            },
+            "end_exclusive": {
+              "record_index": 250,
+              "elapsed_s": 15.659709267
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 14.48993,
+                "marker_id": 17,
+                "record_index": 229
+              },
+              "peak_step": {
+                "px": 5.76114,
+                "marker_id": 12,
+                "record_index": 217
+              },
+              "peak_step_dt_ms": 64.264,
+              "measured_pairs": 706,
+              "total_pairs": 720,
+              "max_marker0_offset_px": 0.414
+            },
+            "75": {
+              "peak_offset": {
+                "px": 14.61954,
+                "marker_id": 17,
+                "record_index": 229
+              },
+              "peak_step": {
+                "px": 5.57484,
+                "marker_id": 12,
+                "record_index": 217
+              },
+              "peak_step_dt_ms": 64.264,
+              "measured_pairs": 696,
+              "total_pairs": 720,
+              "max_marker0_offset_px": 0.4068
+            },
+            "95": {
+              "peak_offset": {
+                "px": 14.25986,
+                "marker_id": 17,
+                "record_index": 229
+              },
+              "peak_step": {
+                "px": 5.70575,
+                "marker_id": 12,
+                "record_index": 217
+              },
+              "peak_step_dt_ms": 64.264,
+              "measured_pairs": 704,
+              "total_pairs": 720,
+              "max_marker0_offset_px": 0.342
+            }
+          }
+        }
+      ]
+    },
+    {
+      "frames": 389,
+      "markers": 20,
+      "events": 2,
+      "detector": {
+        "name": "adaptive",
+        "block_size": 31,
+        "c": 5.0
+      },
+      "program_valid_rate": 0.9888174807197944,
+      "host_read_fps": 15.906515020328733,
+      "mean_processing_ms": 17.60176984832905,
+      "mean_write_ms": 13.655926830334192,
+      "replay_matches": true,
+      "note": "valid rate is NOT accuracy; host_read_fps is not hardware exposure FPS",
+      "id": "LD01-F-4",
+      "recording": "20261212T190926_639982Z",
+      "seconds": 24.392520895,
+      "keys_s": [
+        6.081571539,
+        18.251294646
+      ],
+      "event_labels": [
+        "interference_start",
+        "interference_end"
+      ],
+      "frame_interval_ms_median_max": [
+        63.83774649999996,
+        114.80613600000034
+      ],
+      "same_as_pilot": {
+        "detector": true,
+        "geometry": true,
+        "config": true,
+        "source": true,
+        "reference.npz": true,
+        "config.yaml": true,
+        "intrinsics.yaml": true,
+        "reference_px.npy": true
+      },
+      "sha256": {
+        "frames.csv": "139dc1b250cb0d982e1ece6d6aaec9adea32eecd6eed16472e66d3dd5ac4fbc1",
+        "events.csv": "4cbf44d89baee52e2d5148da72f24306d7c04e2dfc7990aa7ae0777fd07a5631",
+        "metadata.json": "5d5b03b803db152da4898b63655de0d4915e3baac11681fce9936d83a9cfcf61"
+      },
+      "original_ordinal": 7,
+      "approximate_cycles": [
+        {
+          "cycle": 1,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 157,
+              "elapsed_s": 9.882587631
+            },
+            "endpoint_start": {
+              "record_index": 163,
+              "elapsed_s": 10.265254235
+            },
+            "return_start": {
+              "record_index": 183,
+              "elapsed_s": 11.47547506
+            },
+            "end_exclusive": {
+              "record_index": 190,
+              "elapsed_s": 11.953651071
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 13.39648,
+                "marker_id": 18,
+                "record_index": 162
+              },
+              "peak_step": {
+                "px": 5.3721,
+                "marker_id": 14,
+                "record_index": 158
+              },
+              "peak_step_dt_ms": 64.28,
+              "measured_pairs": 636,
+              "total_pairs": 660,
+              "max_marker0_offset_px": 0.864
+            },
+            "75": {
+              "peak_offset": {
+                "px": 13.43748,
+                "marker_id": 18,
+                "record_index": 162
+              },
+              "peak_step": {
+                "px": 5.43519,
+                "marker_id": 14,
+                "record_index": 158
+              },
+              "peak_step_dt_ms": 64.28,
+              "measured_pairs": 620,
+              "total_pairs": 660,
+              "max_marker0_offset_px": 0.9905
+            },
+            "95": {
+              "peak_offset": {
+                "px": 13.35435,
+                "marker_id": 18,
+                "record_index": 162
+              },
+              "peak_step": {
+                "px": 5.3721,
+                "marker_id": 14,
+                "record_index": 158
+              },
+              "peak_step_dt_ms": 64.28,
+              "measured_pairs": 649,
+              "total_pairs": 660,
+              "max_marker0_offset_px": 0.8576
+            }
+          }
+        },
+        {
+          "cycle": 2,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 219,
+              "elapsed_s": 13.769148367
+            },
+            "endpoint_start": {
+              "record_index": 226,
+              "elapsed_s": 14.182363324
+            },
+            "return_start": {
+              "record_index": 250,
+              "elapsed_s": 15.718092647
+            },
+            "end_exclusive": {
+              "record_index": 266,
+              "elapsed_s": 16.680438063
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 13.94085,
+                "marker_id": 19,
+                "record_index": 232
+              },
+              "peak_step": {
+                "px": 6.14242,
+                "marker_id": 14,
+                "record_index": 219
+              },
+              "peak_step_dt_ms": 64.263,
+              "measured_pairs": 915,
+              "total_pairs": 940,
+              "max_marker0_offset_px": 0.8128
+            },
+            "75": {
+              "peak_offset": {
+                "px": 13.90775,
+                "marker_id": 19,
+                "record_index": 232
+              },
+              "peak_step": {
+                "px": 6.03878,
+                "marker_id": 14,
+                "record_index": 219
+              },
+              "peak_step_dt_ms": 64.263,
+              "measured_pairs": 902,
+              "total_pairs": 940,
+              "max_marker0_offset_px": 0.5231
+            },
+            "95": {
+              "peak_offset": {
+                "px": 13.94574,
+                "marker_id": 19,
+                "record_index": 227
+              },
+              "peak_step": {
+                "px": 5.99997,
+                "marker_id": 14,
+                "record_index": 219
+              },
+              "peak_step_dt_ms": 64.263,
+              "measured_pairs": 913,
+              "total_pairs": 940,
+              "max_marker0_offset_px": 0.8705
+            }
+          }
+        }
+      ]
+    },
+    {
+      "frames": 437,
+      "markers": 20,
+      "events": 2,
+      "detector": {
+        "name": "adaptive",
+        "block_size": 31,
+        "c": 5.0
+      },
+      "program_valid_rate": 0.9926773455377574,
+      "host_read_fps": 15.94774620062267,
+      "mean_processing_ms": 17.812610478260872,
+      "mean_write_ms": 13.886353864988557,
+      "replay_matches": true,
+      "note": "valid rate is NOT accuracy; host_read_fps is not hardware exposure FPS",
+      "id": "LD01-F-5",
+      "recording": "20261212T191001_397467Z",
+      "seconds": 27.339286349,
+      "keys_s": [
+        6.588845349,
+        20.891417755
+      ],
+      "event_labels": [
+        "interference_start",
+        "interference_end"
+      ],
+      "frame_interval_ms_median_max": [
+        64.08627150000079,
+        98.31979899999999
+      ],
+      "same_as_pilot": {
+        "detector": true,
+        "geometry": true,
+        "config": true,
+        "source": true,
+        "reference.npz": true,
+        "config.yaml": true,
+        "intrinsics.yaml": true,
+        "reference_px.npy": true
+      },
+      "sha256": {
+        "frames.csv": "7e6c0f4f605f1b1409c98b5fd41ae2f78370b3f5d79c32508f66e41db2b1b49e",
+        "events.csv": "3b8facd7c70e78f1c7f5f7889b09dc0971839a84a6a2edec0e8f3d5c66dbebb1",
+        "metadata.json": "09e1a905b5c98155bae1d616774c7c974c8edd421d87b0447c2b66f305391448"
+      },
+      "original_ordinal": 8,
+      "approximate_cycles": [
+        {
+          "cycle": 1,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 171,
+              "elapsed_s": 10.887986915
+            },
+            "endpoint_start": {
+              "record_index": 178,
+              "elapsed_s": 11.371331668
+            },
+            "return_start": {
+              "record_index": 202,
+              "elapsed_s": 12.947741651
+            },
+            "end_exclusive": {
+              "record_index": 208,
+              "elapsed_s": 13.300481801
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 13.5874,
+                "marker_id": 19,
+                "record_index": 180
+              },
+              "peak_step": {
+                "px": 5.4242,
+                "marker_id": 19,
+                "record_index": 174
+              },
+              "peak_step_dt_ms": 64.805,
+              "measured_pairs": 529,
+              "total_pairs": 740,
+              "max_marker0_offset_px": 1.2709
+            },
+            "75": {
+              "peak_offset": {
+                "px": 13.83768,
+                "marker_id": 19,
+                "record_index": 180
+              },
+              "peak_step": {
+                "px": 5.46176,
+                "marker_id": 19,
+                "record_index": 174
+              },
+              "peak_step_dt_ms": 64.805,
+              "measured_pairs": 500,
+              "total_pairs": 740,
+              "max_marker0_offset_px": 1.2577
+            },
+            "95": {
+              "peak_offset": {
+                "px": 13.55595,
+                "marker_id": 19,
+                "record_index": 180
+              },
+              "peak_step": {
+                "px": 5.42375,
+                "marker_id": 19,
+                "record_index": 174
+              },
+              "peak_step_dt_ms": 64.805,
+              "measured_pairs": 540,
+              "total_pairs": 740,
+              "max_marker0_offset_px": 1.3271
+            }
+          }
+        },
+        {
+          "cycle": 2,
+          "boundaries": {
+            "outbound_start": {
+              "record_index": 240,
+              "elapsed_s": 15.225770327
+            },
+            "endpoint_start": {
+              "record_index": 248,
+              "elapsed_s": 15.706846731
+            },
+            "return_start": {
+              "record_index": 274,
+              "elapsed_s": 17.308572764
+            },
+            "end_exclusive": {
+              "record_index": 281,
+              "elapsed_s": 17.755982524
+            }
+          },
+          "motion": {
+            "85": {
+              "peak_offset": {
+                "px": 13.5884,
+                "marker_id": 19,
+                "record_index": 260
+              },
+              "peak_step": {
+                "px": 7.21259,
+                "marker_id": 14,
+                "record_index": 243
+              },
+              "peak_step_dt_ms": 63.979,
+              "measured_pairs": 619,
+              "total_pairs": 820,
+              "max_marker0_offset_px": 1.3187
+            },
+            "75": {
+              "peak_offset": {
+                "px": 13.66761,
+                "marker_id": 19,
+                "record_index": 260
+              },
+              "peak_step": {
+                "px": 7.21603,
+                "marker_id": 14,
+                "record_index": 243
+              },
+              "peak_step_dt_ms": 63.979,
+              "measured_pairs": 582,
+              "total_pairs": 820,
+              "max_marker0_offset_px": 1.3893
+            },
+            "95": {
+              "peak_offset": {
+                "px": 13.4866,
+                "marker_id": 19,
+                "record_index": 260
+              },
+              "peak_step": {
+                "px": 7.41556,
+                "marker_id": 14,
+                "record_index": 243
+              },
+              "peak_step_dt_ms": 63.979,
+              "measured_pairs": 635,
+              "total_pairs": 820,
+              "max_marker0_offset_px": 1.3492
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

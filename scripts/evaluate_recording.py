@@ -21,7 +21,7 @@ def evaluate_recording(directory, *, stationary=(), stable_frames=5, replay=Fals
                              read_rows(directory / "events.csv"), checked["markers"], metadata["configured_fps"],
                              stationary=stationary, stable_frames=stable_frames)
     return {"evaluation_version": 1, "recording": str(directory), "integrity_passed": True,
-            "replay_matches": checked["replay_matches"],
+            "detector": checked["detector"], "replay_matches": checked["replay_matches"],
             "definitions": {
                 "validity": "按帧/点等权统计程序 valid 标志，不是真实准确率，也不判断编号交换。",
                 "loss": "连续 valid=0 为一次丢失；时间从首个无效帧到首个恢复帧。末尾未恢复仅报告截至末帧的下界，不补帧间隔；开头丢失可能早于记录。",

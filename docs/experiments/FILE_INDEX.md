@@ -1,12 +1,7 @@
 # TacThru 实验文件与完整指标索引
 
-核对日期：2026-12-12。本文件说明录像、算法输出、人工标注、实验记录、汇报材料及完整指标分别在哪里。
+数据与代码索引更新于 2026-12-13。最新的[23 段自动评估及分模块耗时报告](2026-12-13_automatic_benchmark.md)包含 10 段正式大位移、3 段静止基线、5 段动态阴影、5 段手指按压。代码入口见第 9 节。
 
-## 先回答三个问题
-
-1. **六段留出人工标注已全部保存并归档。** DS01-3/4/5、P01-3/4/5 每段 600 条分类，共 3600 个点帧；正确 3550、漏跟 50，无待标、待确认、不可见或错跟。六份归档 `adaptive_annotations.json` 已与网页工作目录逐字节核对一致。
-2. **报告正文没有逐项展开所有详细指标，这是汇总展示的安排，不是指标没有计算或丢失。** 正文保留主要表格、结论和局限；完整全段/阶段/逐点统计、分布、事件及来源保存在 CSV/JSON，下面给出对应位置。
-3. **“本地保存/归档”与“上传 GitHub”分开。** 本索引和最新六段留出人工归档目前尚待提交；原始录像与网页工作目录被 Git 忽略。归档目录位于 `docs/experiments/results/`，可随代码提交。
 
 项目根目录：
 
@@ -24,7 +19,7 @@
 /home/mayisang/projects/TacThruSensor/data/standalone/recordings/
 ```
 
-### 1.1 十三段正式录像
+### 1.1 首批十三段正式录像
 
 | 实验编号 | 用途 | 录像文件夹（点击打开） |
 |---|---|---|
@@ -50,8 +45,8 @@
 |---|---|
 | `raw/*.png` | 按帧保存的无损原始图像；目前录像不是单个 MP4 |
 | `frames.csv` | 帧号、时间戳、原图路径、校验值，以及录制时每帧的数量/耗时等信息 |
-| `displacements.csv` | 录制时原算法的逐点坐标、有效标志、相对参考点位移 |
-| `candidates.csv` | 录制时原检测器的候选点坐标 |
+| `displacements.csv` | 录制时所用算法的逐点坐标、有效标志、相对参考点位移 |
+| `candidates.csv` | 录制时所用检测器的候选点坐标 |
 | `events.csv` | 按 1/2 等操作的原始事件记录；后来的视觉边界另存，不覆盖此文件 |
 | `config.yaml`、`metadata.json` | 本段配置、采集信息、图像几何等 |
 | `reference.png`、`reference.npz`、`reference_px.npy` | 编号参考图、参考数据和参考点坐标 |
@@ -66,12 +61,18 @@
 | 开关灯/外部照明切换 L01 | [20261209T143211_067414Z](../../data/standalone/recordings/20261209T143211_067414Z/) | [L01_pilot_20261209](results/L01_pilot_20261209/) |
 | 灯带横转竖、局部阴影 | [20261209T173020_565935Z](../../data/standalone/recordings/20261209T173020_565935Z/) | [direction_pilot_20261210](results/direction_pilot_20261210/)、[早期自适应对比](results/direction_adaptive_20261210_b31_c5/) |
 
+### 1.4 LD01 大位移实验
+
+- [正式实验记录与录像登记表](2026-12-13_LD01_formal.md)含慢移、快移各 5 段。正式编号为 LD01-S-1 至 LD01-S-5、LD01-F-1 至 LD01-F-5。[干扰与往返边界](results/automatic_20261213/boundaries/)和[分阶段指标](results/automatic_20261213/summary/all_and_phases.csv)已归档。
+- [试录方案及布置](2026-12-13_large_displacement_pilot.md)、[两段试录结果与录像链接](2026-12-13_LD01_results.md)、[试录分析归档](results/LD01_pilot/)。LD01-S、LD01-F 两段探索试录单独保存，不计入正式样本。
+
 ## 2. 算法处理录像后的输出地址
 
 处理输出是逐帧/逐点数据表、指标 JSON 和对比摘要；没有自动为每一段额外生成完整的带追踪圈 MP4。可视化目录中的 PNG/PDF 是另外生成的展示材料。
 
 | 数据范围 | 输出总目录（相对项目根目录） |
 |---|---|
+| 全部 23 段正式录像，两种方法，含模块计时 | [docs/experiments/results/automatic_20261213/](results/automatic_20261213/) |
 | 四段开发：DS01-1/2、P01-1/2 | [docs/experiments/results/adaptive_development_20261211_b31_c5/](results/adaptive_development_20261211_b31_c5/) |
 | 六段留出：DS01-3/4/5、P01-3/4/5 | [docs/experiments/results/adaptive_holdout_20261212_b31_c5/](results/adaptive_holdout_20261212_b31_c5/) |
 
@@ -184,7 +185,9 @@ data/standalone/recordings/<录像文件夹名>_review_adaptive_b31_c5/ # 新算
 
 ## 5. 完整指标地址：要查全量数值就看这里
 
-### 5.1 三个主要归档目录
+### 5.1 自动评估和人工核对归档
+
+最新[全量自动评估](results/automatic_20261213/summary/)按录像编号保存完整的 `<ID>.json`。查追踪效果用[分阶段表](results/automatic_20261213/summary/all_and_phases.csv)、[分组表](results/automatic_20261213/summary/groups.csv)、[恢复表](results/automatic_20261213/summary/recovery.csv)和[大位移匹配诊断](results/automatic_20261213/summary/matching.csv)。查效率用[普通重放耗时](results/automatic_20261213/summary/timing.csv)、[分模块耗时](results/automatic_20261213/summary/modules.csv)和[分模块组统计](results/automatic_20261213/summary/module_groups.csv)。人工指标继续查以下历史归档。
 
 | 范围 | 完整目录（相对项目根目录） |
 |---|---|
@@ -217,7 +220,7 @@ data/standalone/recordings/<录像文件夹名>_review_adaptive_b31_c5/ # 新算
 | 多次录像的组均值、录像间样本标准差 | `groups.csv`、`summary.json`；开发与留出分别计算 |
 | 人工中心距离均值、RMSE、中位数、P95、最大值、新旧共同有效点配对差异 | **仅四段开发**：`localization_auxiliary.csv`、`<ID>/adaptive_human_report.json` 的 `localization`；逐点 dx/dy/距离在 `adaptive_review_rows.csv` |
 | 视觉起止边界改变几帧时，有效率的范围 | `<ID>/evaluation.json` 的 `methods.<方法>.boundary_sensitivity` |
-| 静止位置 RMS 波动 | **仅已评估的原算法 B01**：[B01汇总](results/B01/summary.csv)、[逐点表](results/B01/per_marker.csv)；原算法正式归档 `B01-1/2/3/evaluation.json` 中的 `stationary` |
+| 静止位置 RMS 波动 | [B01 两种方法逐点表](results/automatic_20261213/summary/stationary.csv)、[逐段表](results/automatic_20261213/summary/stationary_clips.csv)和[原算法历史汇总](results/B01/summary.csv) |
 | 采集端主机读帧率、帧间隔、写入耗时、写入超时比例 | 原算法正式归档 `<ID>/evaluation.json` 中 `all.performance`，以及原录像 `frames.csv`；不作为新算法离线速度 |
 
 后两个配对归档中的阶段名为 `whole`（全段）、`before`（前）、`intervention`（中）、`after`（后）；方法名为 `baseline` / `adaptive`。原算法单独归档使用 `all` / `phases` 等结构，不能把 JSON 路径机械混用。
@@ -227,7 +230,7 @@ data/standalone/recordings/<录像文件夹名>_review_adaptive_b31_c5/ # 新算
 ### 5.3 目前没有的指标，避免把空值当作零
 
 - 六段留出未标中心，所以没有该六段的定位误差数值；四段开发的中心指标仍完整保留。
-- 新算法在 B01 正常静止录像上的完整对照及静止 RMS 仍未补做。
+- LD01 尚未进行人工抽样核对，B01 的自适应方法也只做了自动评估。
 - 没有连续身份真值，因此未提供严格 ID-switch/MOTA；没有候选级真值，因此未提供检测器精确率/召回率。
 - 相机控制文件是查询时的快照，没有逐帧曝光或力传感真值。
 - 所有比例与有效恢复都有对应口径：程序 valid 不等于人工正确；没有失效时恢复时间为不适用，不填 0。
@@ -272,3 +275,131 @@ explorer.exe .
 原录像和网页工作标注需要单独备份，不能仅靠 GitHub 恢复原图。`docs/experiments/results/` 已归档的人工标签和完整指标可随仓库保存，但不包含所有原始图像。
 
 本索引创建时，本地最新提交仍为 `dfce70c`；本轮六段人工最终归档、相关报告和本索引尚在待提交内容中。上传状态会随后续提交变化，不能将文档里的历史状态当作永久状态。
+
+2026-12-13 更新：本地最新提交已为 `5da220a`（完成六段留出录像人工核对并归档最终评估结果），包含上述归档。本次新增代码索引是另一次文档修改，本次未重新查询远端上传状态。
+
+## 9. 代码索引：采集、算法、评估、人工核对和图表
+
+以下按当前工作目录中的实际实现整理。`scripts/` 通常是命令行入口，`utils/` 是入口调用的功能实现，`cfg/` 是参数，`tests/` 是验证代码。这里同时列出研究过程中新增的工具和沿用、修改的基础代码，不能把全部文件都算作从零新增。
+
+### 9.1 最常用的入口
+
+| 要找什么 | 首先看哪个文件 |
+|---|---|
+| 打开实时追踪窗口，按 R 开始/停止记录 | [scripts/sensor_live.py](../../scripts/sensor_live.py) |
+| 实际保存原始图像、逐帧数据及事件 | [utils/sensor_recording.py](../../utils/sensor_recording.py) |
+| 原方法的固定阈值检测、点匹配和滤波 | [utils/proc_utils.py](../../utils/proc_utils.py) |
+| 新方法的局部自适应阈值检测 | [utils/sensor_adaptive_detection.py](../../utils/sensor_adaptive_detection.py) |
+| 用同一录像比较原、新方法 | [scripts/compare_adaptive_recording.py](../../scripts/compare_adaptive_recording.py) |
+| 单段录像的自动评估 | [scripts/evaluate_recording.py](../../scripts/evaluate_recording.py) |
+| 按实验编号启动人工核对 | [scripts/review_experiment.py](../../scripts/review_experiment.py) |
+| 汇总人工核对后的两种方法指标 | [scripts/summarize_adaptive_reviews.py](../../scripts/summarize_adaptive_reviews.py) |
+
+### 9.2 相机、参考点和录像保存
+
+| 文件 | 关键入口 / 作用 |
+|---|---|
+| [scripts/sensor_live.py](../../scripts/sensor_live.py) | 实时采集主程序。调用相机、预处理、检测、匹配、滤波及显示；处理 R 录制开关、1/2 干扰事件、Q 退出；把每帧数据交给 `ExperimentRecorder`。 |
+| [utils/sensor_recording.py](../../utils/sensor_recording.py) | `ExperimentRecorder` 负责创建录像目录、写入原始 PNG、帧/轨迹/候选点 CSV、事件、元数据、参考点及追踪初始状态；`source_snapshot` 保存相关源码快照。 |
+| [utils/sensor_io.py](../../utils/sensor_io.py) | `SensorConfig` 读取配置；`SensorCamera` 打开相机；`FramePreprocessor` 处理去畸变等公共预处理；`make_detector` 创建原方法检测器。 |
+| [scripts/capture_reference.py](../../scripts/capture_reference.py) | 采集并保存参考点的命令行入口。 |
+| [utils/sensor_reference.py](../../utils/sensor_reference.py) | `ReferenceCollector` 及参考点保存、读取功能，为 marker 编号和位移计算提供初始位置。 |
+| [utils/sensor_ui.py](../../utils/sensor_ui.py) | 显示 marker、位移箭头和预览等界面功能。此文件保留的 `DisplacementRecorder` 不是当前实时窗口保存完整原始 PNG 录像的入口。 |
+| [cfg/sensor/standalone.yaml](../../cfg/sensor/standalone.yaml) | 当前独立采集配置：设备、分辨率、帧率请求、marker 数量、检测参数、匹配距离、参考点及输出路径。当前为20个 marker、匹配距离参数10像素；实际采集帧率以录像时间戳为准。 |
+| [cfg/sensor/intrinsics_rational.yaml](../../cfg/sensor/intrinsics_rational.yaml) | 相机内参和畸变参数，供公共预处理使用。 |
+
+保存的是相机读取后的原始图像，尚未叠加圆圈、编号或箭头，之后可以反复离线运行不同算法。按 R 开始录制时保存当时的追踪状态，并不重新初始化追踪。停止录制会结束数据写入，**不会自动运行后面的全部评估与多段汇总程序**。
+
+### 9.3 原算法和改进算法
+
+| 文件 / 函数或类 | 负责的阶段 |
+|---|---|
+| [utils/proc_utils.py](../../utils/proc_utils.py)：`get_default_tacthru_tracker` | 原检测方法：灰度化、固定阈值处理（默认阈值200，TOZERO）、归一化，再用 blob 检测及面积、形状等条件筛选候选点。 |
+| 同文件：`match_keypoints` | 将候选点与各 marker 的已有位置进行距离约束下的一对一匹配。距离门限决定哪些匹配允许被接受。 |
+| 同文件：`KeypointsKFProcessor` | 维护 marker 身份、有效标记和滤波位置，计算相对初始参考点的位移；未匹配时保留的位置不等于有效检测。 |
+| 同文件：`marker_lexsort`、`keypoints_to_array` | 参考点排序及检测结果转换等辅助功能。 |
+| [utils/sensor_adaptive_detection.py](../../utils/sensor_adaptive_detection.py)：`make_adaptive_detector` | 新检测方法：灰度化后使用局部高斯自适应阈值，再使用 blob 检测及相应筛选。当前研究参数为 `block_size=31`、`c=5`。 |
+| [scripts/compare_adaptive_recording.py](../../scripts/compare_adaptive_recording.py)：`compare_recording` | 读取同一份录像，分别运行 baseline 和 adaptive，保存两套逐帧输出、指标及比较结果。 |
+
+**当前改进主要发生在检测阶段，原、新方法共用匹配和滤波核心。** 离线比较从相同的已保存追踪初始状态开始，按顺序处理全部帧，之后才按阶段统计。实时采集默认使用原方法。LD01 使用 `--detector adaptive`，录制时的轨迹与候选来自自适应检测器，具体模式见各段 `metadata.json`。光流和大位移专项改进尚未实现。
+
+### 9.4 自动评估、完整性检查和时间开销
+
+| 文件 | 关键入口 / 计算内容 |
+|---|---|
+| [scripts/check_recording.py](../../scripts/check_recording.py) | `check_recording` 检查图像与表格完整性；可选择回放核对，检查保存的数据能否复现。 |
+| [scripts/evaluate_recording.py](../../scripts/evaluate_recording.py) | `evaluate_recording` 是单段原始录像自动评估入口，读取录制时保存的数据；支持静止时间段、连续稳定帧数及回放检查等选项。 |
+| [utils/sensor_evaluation.py](../../utils/sensor_evaluation.py) | `evaluate_tables` 汇总有效率、全点有效/失效、候选点、耗时等；`loss_episodes` 统计连续丢失；`recovery_metrics` 根据事件统计恢复；`stationary_metrics` 计算指定静止时间段的位置波动；`distribution` 给出均值、P50、P95、最大值等分布摘要。 |
+| [utils/experiment_metrics.py](../../utils/experiment_metrics.py) | `recorded_window` 计算指定帧区间的完整指标，包括逐 marker 位移、相邻有效帧位置变化等；`recovery_after_boundary` 根据实际干扰结束边界计算恢复和恢复后持续有效情况。 |
+| [scripts/compare_adaptive_recording.py](../../scripts/compare_adaptive_recording.py) | 在同一录像上重新运行两种方法，输出各自 `frames.csv`、`tracks.csv`、`candidates.csv`、`metrics.json`，以及 `comparison.json`、`summary.csv`、`report.txt`；也负责重复计时和来源核验。 |
+
+单段评估中的按键事件时间与正式汇总采用的实际干扰帧边界要区分：正式实验边界配置位于 [visual_boundaries/](results/visual_boundaries/)。自动有效率表示程序认为有效的比例，真实正确率仍需人工核对。
+
+两种方法的离线时间比较默认重复3次、使用单 OpenCV 线程并交替方法顺序。报告分别列检测/匹配/滤波耗时及公共预处理耗时；这些不是包含相机读取、PNG解码和网页显示的端到端实时速度。具体归档采用的计时参数和范围以对应 `comparison.json` 为准。
+
+### 9.5 抽样、网页人工核对和中心点辅助指标
+
+| 文件 | 关键入口 / 作用 |
+|---|---|
+| [scripts/review_experiment.py](../../scripts/review_experiment.py) | 根据 DS01、P01 等实验编号找到录像、阶段边界和算法输出，选择原方法或新方法并启动核对。开发集和留出集指向各自输出目录。 |
+| [scripts/review_recording.py](../../scripts/review_recording.py) | 本地网页服务入口，提供帧图像、参考图、标注读写和报告；`ReviewImages` 负责生成与算法坐标一致的图像。 |
+| [utils/sensor_review.py](../../utils/sensor_review.py) | `visual_phase_plan` 按实际阶段生成5/20/5抽样计划，干扰内分散覆盖时间区间；`ReviewSession` 管理计划、已保存标注、续标和来源检查；`metrics` 计算人工核对结果；`localization_metrics` 计算真实中心标注的定位误差。 |
+| [utils/review_ui.html](../../utils/review_ui.html) | 浏览器界面：参考图与当前帧、marker 选择、正确/漏跟等判断、真实中心点击、缩放及保存状态提示。 |
+
+原、新方法使用相同抽样帧，标注分别保存，原标注不会因为切换新方法而被覆盖。标注通过网页操作保存到本地文件，可以续标；应以页面保存成功提示为准。中心点是可选的辅助信息：四段开发录像已标中心，六段留出录像只做人工核对判断，不要求补中心。没有中心标注时，定位误差应保持缺失，不能解释成0像素。
+
+### 9.6 多段指标汇总、归档和汇报图表
+
+| 文件 | 输入、输出与用途 |
+|---|---|
+| [scripts/summarize_tracking_experiments.py](../../scripts/summarize_tracking_experiments.py) | 汇总原方法的 B01、DS01、P01 录像与人工核对；归档来源和标签，输出整段、分阶段、逐 marker、恢复及分组指标。对应结果见 [original_tracking_20261211/](results/original_tracking_20261211/)。 |
+| [scripts/benchmark_tracking.py](../../scripts/benchmark_tracking.py) | 按正式清单重放两种算法，使用 `--profile` 单独测各模块耗时。 |
+| [scripts/summarize_tracking_benchmark.py](../../scripts/summarize_tracking_benchmark.py) | 校验计时前后输出，汇总自动指标、组间比较和 LD01 匹配诊断。[实验方法与复现命令](2026-12-13_automatic_benchmark.md) |
+| [scripts/summarize_adaptive_reviews.py](../../scripts/summarize_adaptive_reviews.py) | `summarize` 汇总两种方法的自动指标、人工标签和辅助定位误差，支持 development / holdout；`paired_labels` 对照同一点帧的判断变化，`paired_center_difference` 比较中心误差。输出完整 CSV/JSON、来源记录及人工标注归档。当前结果见 [开发修正版](results/adaptive_reviewed_20261212_corrected/) 和 [六段留出归档](results/adaptive_holdout_reviewed_20261212/)。 |
+| [scripts/build_progress_visuals.py](../../scripts/build_progress_visuals.py) | `extract`、`build` 生成汇报用实例图、正确率和耗时比较图，以及三页 PDF；输出见 [progress_visuals_20261212/](results/progress_visuals_20261212/)。 |
+
+现有三页汇报以四段开发结果为主，属于当时的汇报快照；不能因为六段留出标注已完成，就认为旧 PDF 已自动更新成全部十段的最终图表。实验报告 Markdown 也不是停止录制后自动全部重写，指标归档与文字报告需分别整理。
+
+### 9.7 从录制到汇总的调用关系
+
+```text
+实时采集：scripts/sensor_live.py
+  ├─ utils/sensor_io.py：相机和公共预处理
+  ├─ utils/proc_utils.py：原检测、匹配、滤波
+  ├─ utils/sensor_ui.py：窗口和箭头
+  └─ utils/sensor_recording.py：保存 PNG、CSV、事件及初始状态
+
+保存的录像
+  ├─ scripts/check_recording.py：完整性 / 回放核对
+  ├─ scripts/evaluate_recording.py → utils/sensor_evaluation.py：原记录自动评估
+  └─ scripts/compare_adaptive_recording.py：两种方法离线比较
+       ├─ utils/proc_utils.py：原检测 + 共用匹配和滤波
+       └─ utils/sensor_adaptive_detection.py：新检测
+
+录像 + 原/新方法输出 + 实际阶段边界
+  └─ scripts/review_experiment.py → scripts/review_recording.py
+       ├─ utils/sensor_review.py：抽样、标注持久化、人工指标
+       └─ utils/review_ui.html：人工操作界面
+
+完整自动数据 + 人工核对结果
+  ├─ scripts/summarize_tracking_experiments.py：原方法汇总
+  ├─ scripts/summarize_adaptive_reviews.py：两方法配对汇总
+  │    └─ utils/experiment_metrics.py：分阶段和恢复等完整指标
+  └─ scripts/build_progress_visuals.py：阶段汇报图表
+```
+
+### 9.8 配套说明与验证代码
+
+使用说明：[独立采集说明](../standalone_sensor_zh.md)、[录像与评估说明](../recording_zh.md)、[自适应方法人工核对说明](../adaptive_review_zh.md)。独立采集说明中的早期示例参数可能与当前配置不同，例如 marker 数量应以当前配置及实际参考点为准。
+
+| 验证文件 | 对应模块 |
+|---|---|
+| [tests/test_standalone_sensor.py](../../tests/test_standalone_sensor.py) | 独立采集、配置、参考点和基础追踪相关行为 |
+| [tests/test_sensor_recording.py](../../tests/test_sensor_recording.py) | 录像保存与数据一致性 |
+| [tests/test_sensor_evaluation.py](../../tests/test_sensor_evaluation.py) | 自动评估指标 |
+| [tests/test_experiment_metrics.py](../../tests/test_experiment_metrics.py) | 分阶段指标和恢复统计 |
+| [tests/test_sensor_adaptive_detection.py](../../tests/test_sensor_adaptive_detection.py) | 自适应检测器 |
+| [tests/test_sensor_review.py](../../tests/test_sensor_review.py) | 抽样、人工核对、保存及中心指标 |
+| [tests/test_adaptive_review_summary.py](../../tests/test_adaptive_review_summary.py) | 两方法人工结果汇总 |
+
+本次只补充代码索引，没有修改采集、检测、追踪、评估或标注逻辑。

@@ -11,7 +11,8 @@ import cv2
 import numpy as np
 
 from utils.proc_utils import KeypointsKFProcessor
-from utils.sensor_io import FramePreprocessor, SensorCamera, SensorConfig, make_detector
+from utils.sensor_adaptive_detection import make_tracking_detector
+from utils.sensor_io import FramePreprocessor, SensorCamera, SensorConfig
 from utils.sensor_reference import load_reference
 from utils.sensor_recording import ExperimentRecorder
 from utils.sensor_ui import ensure_gui, preview_frame
@@ -20,6 +21,8 @@ from utils.sensor_ui import ensure_gui, preview_frame
 def main():
     parser = argparse.ArgumentParser(description="单传感器实时 marker 跟踪及像素位移")
     parser.add_argument("--config", default=str(Path(__file__).resolve().parents[1] / "cfg/sensor/standalone.yaml"))
+    parser.add_argument("--detector", choices=("baseline", "adaptive"), default="baseline",
+                        help="baseline 使用配置中的固定阈值（默认），adaptive 使用高斯自适应阈值 31×31、C=5")
     parser.add_argument("--record", action="store_true", help="启动后立即保存原始 PNG、追踪 CSV 和实验快照")
     parser.add_argument("--headless", action="store_true", help="不打开图形窗口；可配合 --record 使用")
     parser.add_argument("--max-frames", type=int, help="处理指定帧数后退出")
@@ -29,8 +32,13 @@ def main():
         parser.error("--max-frames 必须大于 0")
     config = SensorConfig(args.config)
     preprocess = FramePreprocessor(config)
-    detector = make_detector(config, preprocess)
-    print(f"配置有效；跟踪图像 {preprocess.output_size}；预期 {config.num_kpts} 个 marker")
+    detector_spec = {"name": args.detector}
+    label = args.detector
+    if args.detector == "adaptive":
+        detector_spec.update(block_size=31, c=5.0)
+        label = f"adaptive {detector_spec['block_size']}x{detector_spec['block_size']} C={detector_spec['c']:g}"
+    detector = make_tracking_detector(config, preprocess, detector_spec)
+    print(f"配置有效；检测器 {label}；跟踪图像 {preprocess.output_size}；预期 {config.num_kpts} 个 marker")
     if args.check_config:
         return
     reference, reference_metadata = load_reference(config, preprocess)
@@ -42,7 +50,7 @@ def main():
     print("R：开始/停止完整记录；1/2：标记干扰开始/结束；Q/Esc：退出。位移单位为处理后图像的像素。")
     recorder = None
     record_requested = args.record
-    window = "Sensor live: markers | detector"
+    window = f"Sensor live: markers | {label}"
     frame_index = 0
     fps = 0.0
     previous = None
@@ -52,7 +60,8 @@ def main():
             while args.max_frames is None or frame_index < args.max_frames:
                 if record_requested and recorder is None:
                     # Snapshot BEFORE processing the first saved frame, including mid-run R starts.
-                    recorder = ExperimentRecorder(config, preprocess, reference, reference_metadata, tracker)
+                    recorder = ExperimentRecorder(config, preprocess, reference, reference_metadata, tracker,
+                                                  detector_spec=detector_spec)
                     print(f"开始记录：{recorder.path}")
                 raw = camera.read()
                 if raw is None:
@@ -94,7 +103,7 @@ def main():
                         config,
                         [
                             status,
-                            f"Detected {len(result['all_kpts'])} | Recording: {'ON' if recorder else 'OFF'}",
+                            f"{label} | Detected {len(result['all_kpts'])} | Recording: {'ON' if recorder else 'OFF'}",
                             "R record/stop | 1/2 interference start/end | Q quit",
                         ],
                         reference=reference,
